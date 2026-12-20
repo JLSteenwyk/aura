@@ -14,16 +14,24 @@
 <a href="../../Start-here.html" class="setup">← Studio</a>
 </header>
 <main class="page reader">
-<aside class="side"><div class="pin"><div class="label">Studio notes</div><nav aria-label="On this page" class="page-toc"><a href="#local-checks-on-20-december-2026">Local checks on 20 December 2026</a><a href="#four-independent-trials">Four independent trials</a><a href="#run-locally">Run locally</a><a href="#package-a-local-copy">Package a local copy</a><a href="#reproduce-the-artwork">Reproduce the artwork</a><a href="#manual-review-by-a-second-person">Manual review by a second person</a></nav><div class="doc-links"><a class="doc-action" href="../../Start-here.html#brief">Build a brief ↗</a></div></div></aside>
+<aside class="side"><div class="pin"><div class="label">Studio notes</div><nav aria-label="On this page" class="page-toc"><a href="#local-checks-on-20-december-2026">Local checks on 20 December 2026</a><a href="#board-studio-checks">Board Studio checks</a><a href="#five-independent-trials">Five independent trials</a><a href="#run-locally">Run locally</a><a href="#package-a-local-copy">Package a local copy</a><a href="#reproduce-the-artwork">Reproduce the artwork</a><a href="#manual-review-by-a-second-person">Manual review by a second person</a></nav><div class="doc-links"><a class="doc-action" href="../../Start-here.html#brief">Build a brief ↗</a></div></div></aside>
 <article id="text">
 <h1 id="how-aura-is-tested">How Aura is tested</h1>
 <p>A good result uses the right evidence, makes a visible choice and survives a real application. A passing script tells us only about the conditions it measures. The examples are here so another designer can challenge the judgment.</p>
 <h2 id="local-checks-on-20-december-2026">Local checks on 20 December 2026</h2>
 <p>The complete and skills-only packages were unpacked into fresh directories. Codex CLI 0.179.0 reported all 28 skills enabled with interface metadata in a clean user directory and in the working installation. Claude Code 2.1.345 recognized all 28 in its strict local plugin check. These checks demonstrate discovery and loading of descriptions. Actual routing depends on the request and the host.</p>
 <p>The Foldline board and the small-logo raster were rebuilt from an extracted kit. Both matched the supplied PNGs byte for byte on the same system. An additional offline Playwright WebKit 27.2 check covered the front page, mobile skill navigation, all six Nightjar detail views, the Foldline board, manual and guide, the press report and local SVG imports in the two editors. This is a sample on a second engine. It does not predict every browser or device.</p>
-<h2 id="four-independent-trials">Four independent trials</h2>
+<h2 id="board-studio-checks">Board Studio checks</h2>
+<ul>
+<li>The <a href="../../tests/test_board.py">editor tests</a> open a fresh offline browser, load a logo, illustration and face, import evidence, edit a color, undo and redo, save a project, start again and reopen the selected files. They exercise keyboard controls and narrow screens, compare the master's six regions against the individual renderings and inspect the actual browser ZIP contents.</li>
+<li>Two and three project comparisons check copy consistency and reject duplicate proofs. The tests confirm a selected file can be reopened separately. A requested byte ceiling, an invalid path or a changed source fingerprint must stop delivery without leaving a partial folder.</li>
+<li>The <a href="../../tests/test_studio.py">custom layout tests</a> check stretched images on the master and explicit lettering samples on multiple artboards. Transformed text, gradient grounds and photos still require inspection. The optional accessibility run covers the editor, project comparison, export controls and viewer.</li>
+<li>The <a href="../../tests/test_install.py">installer tests</a> exercise a verified upgrade, local edits, an interrupted update and readback. They use disposable copies only.</li>
+</ul>
+<p>Manual checks included a 360 px review of the demo, a second identity with a supplied lockup, mixed headline and separate desktop and phone screenshots, and packaging existing exports from four independent website studies. The first desktop placement cropped the leading characters on a wide capture. The revised version gives each device its own space and preserves the capture's width. The 33 source PNGs used to check gallery packaging remain outside the kit.</p>
+<h2 id="five-independent-trials">Five independent trials</h2>
 <p>These were formative AI trials with isolated inputs, separate from the authoring conversation. They test how another assistant interpreted the skill and the files it received. They cannot measure customer outcomes, taste or future automatic skill activation.</p>
-<div class="reader-table"><table aria-label="Four independent trials" role="table">
+<div class="reader-table"><table aria-label="Five independent trials" role="table">
 <thead role="rowgroup">
 <tr role="row">
 <th role="columnheader" scope="col">Starting material</th>
@@ -32,6 +40,14 @@
 </tr>
 </thead>
 <tbody role="rowgroup">
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Starting material</span>A fictional print workshop, existing logo and resolved tokens. Only <code>aura-board</code> available.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">What happened</span>The <a href="../../examples/foldline/studies/workshop.html">two resulting studies</a> preserved the original artwork and workshop copy. The assistant drew a roller and a folded-edge flower, tested them on passes and stopped for selection.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">What to watch next</span>Rehearse real production limits before calling the proposal printable.</td>
+</tr>
 <tr role="row">
 <td role="cell">
 <span aria-hidden="true" class="col-label">Starting material</span>A new intergenerational workshop, locked navy wordmark, a coffee roaster's guide admired for its captions. Only <code>aura</code> available.</td>

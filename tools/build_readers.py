@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import re
@@ -27,6 +28,8 @@ PAGES = {
     "credits": "CREDITS.md",
     "guide": "examples/foldline/guidelines.md",
     "website": "examples/website.md",
+    "board-studio": "skills/aura-board/references/studio.md",
+    "overtone": "examples/overtone/README.md",
     "rehearsal": "examples/foldline/studies/slide-test.md",
     "audit": "examples/foldline/studies/audit.md",
 }
@@ -147,6 +150,11 @@ def render(slug, source):
         start += "#" + slug
         url = escape(link_from(ROOT / "Start-here.html", row["url"]))
         action = f'<a class="doc-action" href="{url}">{escape(row["link"])} ↗</a><a class="doc-action" href="{start}">Get a prompt ↗</a>'
+    elif slug in {"board-studio", "overtone"}:
+        action = (
+            '<a class="doc-action" href="../../skills/aura-board/assets/studio/index.html">Open Board Studio ↗</a>'
+            '<a class="doc-action" href="../../skills/aura-board/assets/studio/index.html#overtone">Compare Overtone ↗</a>'
+        )
     elif slug in {"guide", "audit", "rehearsal"}:
         section = "Example / Foldline"
         action = '<a class="doc-action" href="../../examples/foldline/board.html">See the board ↗</a><a class="doc-action" href="../../output/pdf/Foldline.pdf">Open the PDF ↗</a>'
@@ -194,10 +202,50 @@ def render(slug, source):
 """
 
 
+def demo_source():
+    """Embed just the three fictional samples for direct file:// and standalone use."""
+    folder = ROOT / "examples/overtone"
+    spec = [
+        ("Soundcheck", "project.aura.json"),
+        ("House lights", "house-lights.json"),
+        ("Box office", "box-office.json"),
+    ]
+    projects = {}
+    for name, file in spec:
+        value = json.loads((folder / file).read_text(encoding="utf-8"))
+        for slot, attachment in value.get("assets", {}).items():
+            if (
+                slot != "visual"
+                or attachment.get("path") != "stage.svg"
+                or set(attachment) - {"path", "alt"}
+            ):
+                raise ValueError("Review attachments before adding them to the demo")
+            raw = (folder / "stage.svg").read_bytes()
+            value["assets"][slot] = {
+                "name": "stage.svg",
+                "alt": attachment["alt"],
+                "data": "data:image/svg+xml;base64,"
+                + base64.b64encode(raw).decode("ascii"),
+            }
+        projects[name] = value
+    return (
+        "// Generated from examples/overtone by tools/build_readers.py.\n"
+        "window.AuraDemo = "
+        + json.dumps(projects, ensure_ascii=False, indent=2)
+        + ";\n"
+    )
+
+
 def build(check=False):
     if not check:
         OUT.mkdir(parents=True, exist_ok=True)
     stale = []
+    demo = ROOT / "skills/aura-board/assets/studio/demo.js"
+    if check:
+        if not demo.is_file() or demo.read_text(encoding="utf-8") != demo_source():
+            stale.append("Board Studio example")
+    else:
+        demo.write_text(demo_source(), encoding="utf-8")
     for slug, source in FILES.items():
         result = render(slug, source)
         path = OUT / (slug + ".html")

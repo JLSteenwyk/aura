@@ -1,6 +1,6 @@
 # Install Aura
 
-Unzip one archive first. Open the extracted `Aura` folder for the full kit or `Aura-skills` for the skills-only copy. The 28 folders in `skills/` contain one project guide and 27 specialists. Each works independently. Use the main `aura` folder to get the shared reference notes and optional command-line tools.
+Start with a local copy of the private repository or unzip one archive. With repository access, `gh repo clone JLSteenwyk/aura` creates the full project. Open the extracted `Aura` folder for the full kit or `Aura-skills` for the skills-only copy. The 28 folders in `skills/` contain one project guide and 27 specialists. Each works independently. Use the main `aura` folder to get the shared reference notes and optional command-line tools.
 
 From this folder in Terminal, inspect the plan, then install. Python 3.9 or later suffices for the installer. There are no package downloads.
 
@@ -20,7 +20,22 @@ python3 tools/install.py --skill aura --skill aura-board --skill aura-guidelines
 
 You can also copy any skill folder intact into a configured [Agent Skills](https://agentskills.io/specification) directory. For a direct [Claude Code](https://code.claude.com/docs/en/skills) install, choose `--dest "$HOME/.claude/skills"`. Use one copy per host. Reload the host or open a new session if the skills do not appear.
 
+## Updating an earlier copy
+
+Keep the clean skills folder from the previous version. If you have the repository, you can extract a previous tag into a separate directory. The commands below use the first release as the baseline and run from the new kit root.
+
+```sh
+previous=$(mktemp -d)
+git archive v1.0.0 skills | tar -x -C "$previous"
+python3 tools/install.py --dry-run --upgrade-from "$previous/skills"
+python3 tools/install.py --upgrade-from "$previous/skills"
+```
+
+For an extracted kit, supply the previous kit's `skills` directory directly. Only installed copies that still match the old version can be replaced. Newly selected skills are added and identical ones are skipped. A changed file stops the update so you can compare your edits. The installer retains previous versions under `aura-backups` beside the installation directory and prints the location. No project folders need to be moved.
+
 ## First project
+
+You can [open Board Studio](skills/aura-board/assets/studio/index.html) directly in either kit. Start with **Try 3 directions** or **New**. The [editor guide](skills/aura-board/references/studio.md) includes the project format and export commands.
 
 Use `$aura` in Codex, or `/aura` in a direct Claude Code installation. Ask for one job with `$aura-board` or an equivalent specialist. For example, paste this in a chat with the skills available.
 

@@ -277,14 +277,14 @@ const auraCatalog = [
     "id": "aura-board",
     "title": "Identity board",
     "phase": "Deliver",
-    "summary": "Compose a visual overview of one identity with a readable sequence and individual exports.",
-    "lesson": "Six panels, six different jobs",
-    "result": "Foldline moves from the signature to a campaign, type and colors, then the printed pieces and the actual responsive shop page.",
-    "url": "examples/foldline/proof/board.png",
-    "link": "Open the full board",
+    "summary": "Turn a selected identity into an editable board, exact-size PNGs and an offline viewer.",
+    "lesson": "One concert across six panels",
+    "result": "Change Overtone’s headline and see it on a poster, record sleeve and screen. Compare the three directions or choose New to place your own logo and artwork.",
+    "url": "skills/aura-board/assets/studio/index.html",
+    "link": "Open Board Studio",
     "prompt": "$aura-board Use my selected direction for a six-panel identity board. Show the mark, campaign idea, type, palette, physical applications and web page. Include the editable master, individual panels and a 1600 × 2000 px portrait PNG.",
     "check": "Check the sequence as a thumbnail. Open each panel and inspect the smallest label and original mark.",
-    "tags": "brand board six panels mood layout showcase visual overview PNG brand identity dimensions portrait wide"
+    "tags": "brand board identity page six panels mood layout showcase visual overview PNG brand identity dimensions portrait wide editor studio artboard mockup"
   },
   {
     "id": "aura-guidelines",

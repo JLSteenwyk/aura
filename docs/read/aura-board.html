@@ -14,48 +14,77 @@
 <a href="../../Start-here.html#aura-board" class="setup">← Back to skill</a>
 </header>
 <main class="page reader">
-<aside class="side"><div class="pin"><div class="label">Skill / $aura-board</div><nav aria-label="On this page" class="page-toc"><a href="#give-each-panel-a-job">Give each panel a job</a><a href="#make-the-proof-do-work">Make the proof do work</a><a href="#choose-the-image-dimensions">Choose the image dimensions</a><a href="#review-the-files">Review the files</a></nav><div class="doc-links"><a class="doc-action" href="../../examples/foldline/proof/board.png">Open the full board ↗</a><a class="doc-action" href="../../Start-here.html#aura-board">Get a prompt ↗</a></div></div></aside>
+<aside class="side"><div class="pin"><div class="label">Skill / $aura-board</div><nav aria-label="On this page" class="page-toc"><a href="#decide-what-can-change">Decide what can change</a><a href="#find-the-idea-before-the-grid">Find the idea before the grid</a><a href="#choose-a-production-path">Choose a production path</a><a href="#give-each-panel-a-job">Give each panel a job</a><a href="#choose-the-dimensions">Choose the dimensions</a><a href="#inspect-and-hand-over">Inspect and hand over</a></nav><div class="doc-links"><a class="doc-action" href="../../skills/aura-board/assets/studio/index.html">Open Board Studio ↗</a><a class="doc-action" href="../../Start-here.html#aura-board">Get a prompt ↗</a></div></div></aside>
 <article id="text">
 <h1 id="aura-identity-board">Aura · Identity board</h1>
-<p>Make the identity recognizable as a whole and useful panel by panel. Start with one chosen direction or documented brand. Verify whether supplied visual references govern the presentation, the subject or both. Preserve fixed artwork. If the request is collaborative discovery for a new identity, show two or three small visual routes on the same content and wait before building the final board. For an existing brand, proceed with the faithful study. For an independent draft, label the choice as a proposal.</p>
+<p>Deliver the actual artwork. A board lets someone recognize a brand at a glance. A cover makes a single opening statement. A guide teaches another person how to make the next piece. Match the request and stop at its intended boundary.</p>
+<h2 id="decide-what-can-change">Decide what can change</h2>
+<ul>
+<li><strong>Existing brand.</strong> Read the nearest relevant brand record, the actual marks and the supplied site or files. Confirm which site is the subject and which references describe layout. Find a specific cue worth carrying through, such as an italic interruption, a product silhouette or a distinctive crop. Preserve exact language, logo proportions, colors and type roles that are documented. Identify your own additions in the notes. Proceed with a faithful study.</li>
+<li><strong>Partial identity.</strong> Lock the supplied pieces. Name the open decision. When a mark is missing, use an honest typeset name for a study. Ask for an original if fidelity depends on it. Never redraw a definitive mark from memory.</li>
+<li><strong>New identity or material redesign.</strong> Show <strong>two or three</strong> visual directions using matched real content and the same two applications. State the gain and cost of each, recommend one, then pause for selection <strong>before a complete board</strong>. A user who delegates the choice or asks for an independent finished draft can receive the full proposal now. Keep the unchosen options separate.</li>
+<li><strong>Adaptation.</strong> Keep the original intact. Work from its layers or cleanly separable panels. If only one flattened image exists, fit it on a deliberate ground. Honor the requested count and sizes.</li>
+</ul>
+<h2 id="find-the-idea-before-the-grid">Find the idea before the grid</h2>
+<p>Decide what a customer will recognize and what they need to do. Look at the first and smallest encounters side by side. Derive a graphic move from the subject and make it recur with a change of scale or function. A record groove can become the large poster drawing, then shrink to a ticket edge. A printer can show two real inks overlapping on a proof slip. Write the equivalent for this particular brand.</p>
+<p>Cover the name with your hand. If you could swap in a peer's name without changing anything else, revisit the imagery, wording or composition. Remove flourishes that exist only to fill a tile. Alternate quieter areas with one strong visual event. Vary the scale, density, light and use of the edge. Rehearse one difficult crop or long name early.</p>
+<h2 id="choose-a-production-path">Choose a production path</h2>
+<ol>
+<li><strong>Editable six-panel study.</strong> Open <a href="../../skills/aura-board/assets/studio/index.html">Board Studio</a> locally, or read <a href="board-studio.html">the project format and commands</a> and use <a href="../../skills/aura-board/scripts/board.py">board.py</a> to build the files yourself. Use this for a lockup, headline, two type roles, four swatches, physical application and screen. Start from a fresh project for a real subject. Load its actual logo, licensed faces, art and relevant captures. The built-in drawings are starting points for exploration. Replace any unrelated device. A supplied application photograph replaces the illustrated scene.</li>
+<li><strong>Custom composition.</strong> Choose native artwork or HTML for bespoke pacing, complex typography, exact page reconstruction, unusual panel counts or objects. Start from <a href="../../skills/aura-board/assets/grid.css">grid.css</a> only if appropriate. With Aura installed, use the sibling <code>aura/scripts/studio.py</code> and optionally <code>board.py gallery</code> to retain the original PNGs in an offline viewer. A single <code>&lt;main data-board&gt;</code> with six direct <code>&lt;section data-panel=&quot;Descriptive label&quot;&gt;</code> children at <code>--width 1440 --scale 2</code> gives a 2880 × 2482 master plus six 1376 × 774 panels. On a separate sized layout add <code>data-frame=&quot;identity&quot;</code> and <code>data-alt</code>. Use <code>data-zone</code> on groups that should stay apart and <code>data-read=&quot;headline&quot;</code> or <code>data-read=&quot;label&quot;</code> on critical text.</li>
+</ol>
+<p>Do not make the user populate a tool when the inputs are available to you. Preserve the editable source and show the rendered proof. In a mixed request, reuse the same artwork and decisions across the guide, cover and applications.</p>
 <h2 id="give-each-panel-a-job">Give each panel a job</h2>
-<p>Use a two-column, three-row composition of landscape panels with even neutral gutters when the user wants the six-panel showcase. Choose an editorial sequence that reflects what needs proving.</p>
 <div class="reader-table"><table aria-label="Give each panel a job" role="table">
 <thead role="rowgroup">
 <tr role="row">
-<th role="columnheader" scope="col">Sequence</th>
-<th role="columnheader" scope="col">Reading path</th>
+<th role="columnheader" scope="col">Question</th>
+<th role="columnheader" scope="col">Visible proof</th>
 </tr>
 </thead>
 <tbody role="rowgroup">
 <tr role="row">
 <td role="cell">
-<span aria-hidden="true" class="col-label">Sequence</span>Application first</td>
+<span aria-hidden="true" class="col-label">Question</span>What should I recognize?</td>
 <td role="cell">
-<span aria-hidden="true" class="col-label">Reading path</span>Isolated lockup → expressive campaign line → collateral detail → responsive web example → weighted palette → small mark in daily use</td>
+<span aria-hidden="true" class="col-label">Visible proof</span>Original lockup with deliberate clear space and a ground that preserves its edges.</td>
 </tr>
 <tr role="row">
 <td role="cell">
-<span aria-hidden="true" class="col-label">Sequence</span>Standards first</td>
+<span aria-hidden="true" class="col-label">Question</span>What is being said?</td>
 <td role="cell">
-<span aria-hidden="true" class="col-label">Reading path</span>Cover → mark variants and exclusion → type specimen → role-based swatches → poster series → homepage</td>
+<span aria-hidden="true" class="col-label">Visible proof</span>A real headline, precise line breaks and an image or gesture connected to the offer.</td>
 </tr>
 <tr role="row">
 <td role="cell">
-<span aria-hidden="true" class="col-label">Sequence</span>Hybrid</td>
+<span aria-hidden="true" class="col-label">Question</span>How does it sound in type?</td>
 <td role="cell">
-<span aria-hidden="true" class="col-label">Reading path</span>Mark → signature gesture → type and voice → color pairings → physical piece → screen or service moment</td>
+<span aria-hidden="true" class="col-label">Visible proof</span>Identifiable glyphs with role and face labels. Show an accent in its actual word.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Question</span>Which colors work together?</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Visible proof</span>Exact values, useful foregrounds and weight by use. Label proposed names separately from official ones.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Question</span>What can I hold?</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Visible proof</span>A plausible object for this audience, with legible applied art, coherent lighting and believable material. Check the flat art first.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Question</span>What can I do?</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Visible proof</span>A page, transaction, sign or service moment with a real action. Preserve original captures. Distinguish a proposed screen.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Vary full bleed and empty space, reading distance, light and dark, scale and density. Keep the gutters quiet. Eliminate decorative card frames and repeated presentation chrome unless they belong to the subject. Use the brand's actual words, a working date, product name or clear specimen label. Check that details carry across the ticket, announcement and page.</p>
-<h2 id="make-the-proof-do-work">Make the proof do work</h2>
-<p>A type specimen should reveal real words, figures, roles and weights. A palette should show useful combinations and exact known values. A logo study should demonstrate a genuine constraint, such as a reversed icon at small size. A mockup should show a plausible object with correct artwork placement. Test the brand where it has little room as well as where it can be expressive.</p>
-<p>Build with editable text and precise logo assets. Use art-directed imagery and preserve original proportions. For the full Aura installation see <code>aura/references/production.md</code>. Its renderer can export HTML sections marked <code>data-panel</code> as a board and individual images. An equivalent native design tool works independently.</p>
-<p>For a precise starting grid, copy <a href="../../skills/aura-board/assets/grid.css">grid.css</a> into the working project. Use a single <code>&lt;main data-board&gt;</code> with six direct <code>&lt;section data-panel=&quot;Descriptive label&quot;&gt;</code> children. Set <code>--mat</code> to the gutter color. Design each panel in its own container. At <code>--width 1440 --scale 2</code> the grid yields a 2880 × 2482 composite and six 1376 × 774 images. Adapt the proportions if the brief requires it.</p>
-<h2 id="choose-the-image-dimensions">Choose the image dimensions</h2>
-<p>Keep the original master. Include a <strong>1600 × 2000 px</strong> portrait PNG with the board by default. Respect explicit sizes, image counts and master-only requests. For an adaptation of existing work, return just the requested variants and preserve the originals.</p>
-<div class="reader-table"><table aria-label="Choose the image dimensions" role="table">
+<p>Change the order or subjects when the work calls for it. A service may benefit from a case file and an appointment reminder. A product may lead with its silhouette. Keep internal QA, evidence and process text out of the artwork.</p>
+<h2 id="choose-the-dimensions">Choose the dimensions</h2>
+<p>Keep the master and include one <strong>1600 × 2000</strong> portrait PNG by default. A specific count, size or master-only request takes precedence. Recompose from source.</p>
+<div class="reader-table"><table aria-label="Choose the dimensions" role="table">
 <thead role="rowgroup">
 <tr role="row">
 <th role="columnheader" scope="col">Arrangement</th>
@@ -68,41 +97,42 @@
 <td role="cell">
 <span aria-hidden="true" class="col-label">Arrangement</span>Portrait</td>
 <td role="cell">
-<span aria-hidden="true" class="col-label">Each PNG</span>1600 × 2000 · 4∶5</td>
+<span aria-hidden="true" class="col-label">Each PNG</span>1600 × 2000</td>
 <td role="cell">
-<span aria-hidden="true" class="col-label">Composition</span>Two columns and three rows. Give a photograph extra width by taking space from its neighbor. Stack swatches if their labels compete.</td>
+<span aria-hidden="true" class="col-label">Composition</span>Two columns by three rows. Give a photograph space by varying the split.</td>
 </tr>
 <tr role="row">
 <td role="cell">
 <span aria-hidden="true" class="col-label">Arrangement</span>Wide</td>
 <td role="cell">
-<span aria-hidden="true" class="col-label">Each PNG</span>1600 × 900 · 16∶9</td>
+<span aria-hidden="true" class="col-label">Each PNG</span>1600 × 900</td>
 <td role="cell">
-<span aria-hidden="true" class="col-label">Composition</span>Three columns and two rows. Reset the reading order and line breaks.</td>
+<span aria-hidden="true" class="col-label">Composition</span>Three columns by two rows. Reconsider the reading order.</td>
 </tr>
 <tr role="row">
 <td role="cell">
 <span aria-hidden="true" class="col-label">Arrangement</span>Pair</td>
 <td role="cell">
-<span aria-hidden="true" class="col-label">Each PNG</span>1200 × 1350 · 8∶9</td>
+<span aria-hidden="true" class="col-label">Each PNG</span>1200 × 1350</td>
 <td role="cell">
-<span aria-hidden="true" class="col-label">Composition</span>Lead with the overview. Follow with an application or related sheet. Preview both together at 16∶9.</td>
+<span aria-hidden="true" class="col-label">Composition</span>One overview, then an application. Check them together.</td>
 </tr>
 <tr role="row">
 <td role="cell">
 <span aria-hidden="true" class="col-label">Arrangement</span>Four</td>
 <td role="cell">
-<span aria-hidden="true" class="col-label">Each PNG</span>1600 × 900 · 16∶9</td>
+<span aria-hidden="true" class="col-label">Each PNG</span>1600 × 900</td>
 <td role="cell">
-<span aria-hidden="true" class="col-label">Composition</span>Build four independent images for a two-by-two view. For example, combine the signature and headline, show the object, pair type with color, then show the screen.</td>
+<span aria-hidden="true" class="col-label">Composition</span>Signature with headline, physical piece, type with color, digital example. Preview two by two.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Use the editable art. Shift the focal point, preserve logo and object proportions, and move or combine panels before shrinking text. If only a flattened board exists, fit it intact on a designed ground or work from cleanly separable panels. Avoid stretching and trimming meaningful edges.</p>
-<p>For a separate sized layout, add <code>data-frame=&quot;identity&quot;</code> to the <code>data-board</code> element in a copy. The supplied grid fills the viewport and switches to three columns for wide sheets. Compose each child in its own container. In the full suite, <code>studio.py frames</code> captures the complete sheet, while <code>studio.py render</code> retains the original board and panel workflow. Native artboards at the same final dimensions also work.</p>
-<h2 id="review-the-files">Review the files</h2>
-<p>Measure the smaller labels at the size someone will actually see them. Include the swatch values themselves. A label that qualifies as large type on the export can become ordinary text in a reduced board. Aim for at least 4.5 to 1 on such labels. Where the color block will not support it, put the label on a quiet adjacent strip and retain the swatch. For textured or photographic backgrounds check the weakest area behind the lettering.</p>
-<p>Inspect the composite and any ordered set around 360 px wide. Open individual exports at full size. Confirm each file’s pixel dimensions, byte count and edges. In a browser align the export grid to whole pixels. Correct spills, tiny labels, accidental seams, lost contrast and stale artwork in source. Separate upload images from the editable master, panel proofs and source notes. Label variants by dimensions and number sets in reading order. A visual demonstration cannot establish formal approval.</p>
+<h2 id="inspect-and-hand-over">Inspect and hand over</h2>
+<ol>
+<li>Read the image at about 360 px across before zooming. Check the mark, headline, swatch codes and action. If the accent disappears, simplify its surroundings. If labels crowd, stack them or move them onto a clear strip. Aim for at least 4.5 to 1 contrast on small labels. Inspect the weakest point behind text on imagery.</li>
+<li>Open the exported files at full size. Check glyphs, registration marks, dates, edges, object perspective, source proportions, clipping and seams. Review any reported warnings, fix the source and render again. Confirm dimensions, ordering and any requested byte ceiling. Inspect a pair or quartet both assembled and separately.</li>
+<li>Lead with the requested image or comparison, then a viewer and download when useful. Separate editable work, raw assets and private observations from finished images. Note the source, one consequential design choice, any substitutes and any unresolved permission or approval. A study is a proposal until accepted.</li>
+</ol>
 
 <div class="closing"><a href="../../skills/aura-board/SKILL.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
 </article>

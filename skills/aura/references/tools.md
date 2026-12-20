@@ -46,6 +46,18 @@ python scripts/evidence.py "$P/evidence/home" "$P/evidence/article" --out "$P/ev
 
 Substitute a real first-party page and article in these commands. URLs saved in the observations omit query strings and fragments. Note any meaningful state or locale separately in a private record.
 
+## From evidence to an editable board
+
+With `aura-board` installed next to `aura`, see [Board Studio](../../aura-board/references/studio.md). Run these examples from the `aura` folder. `P` is an absolute path to the project. The first command reads local evidence, the second renders a project you have prepared, and the third packages separate custom layouts and a master. Each has a different purpose.
+
+```sh
+uv run --script ../aura-board/scripts/board.py inspect "$P/evidence/home/observations.json" "$P/evidence/article/observations.json" --out "$P/candidates"
+uv run --script ../aura-board/scripts/board.py render "$P/project.json" --out "$P/review"
+uv run --script ../aura-board/scripts/board.py gallery "$P/images/proof.json" "$P/board-01/proof.json" --name "Independent study" --out "$P/gallery"
+```
+
+Read `candidates.json` for the role, source, headline context and glyphs. Select the values manually and supply permitted artwork. The board and gallery folder each contain a checked viewer and `images.zip`. A project saved by Board Studio can embed original files. Keep that separate from a shareable image export.
+
 ## Render
 
 For trusted, locally authored HTML use local files, relative paths and `data-panel` on each independent section. Do not run untrusted input code. External requests are disabled. Keep independent panels unnested. The renderer adds `data-aura-export` to the root HTML element after the page loads. Use `html[data-aura-export]` in CSS for exact artboard sizes or to hide controls outside the artwork. Keep a shared source for the preview and export. A single `data-board` wrapper can define the composite crop. Use `data-zone` on sibling groups that must stay disjoint. For intentionally cropped type only, mark that specific element `data-bleed`. Avoid sticky elements, in-page scrollers, dynamic dates and autoplay animations. Keep meaningful static states under reduced motion.
@@ -56,6 +68,12 @@ uv run --script scripts/studio.py render "$P/manual.html" --book --width 1280 --
 ```
 
 `--width` controls CSS viewport pixels. `--scale` affects PNG density. The tool checks missing resources, common text bounds, marked overlaps and document width. It saves the composite or book, numbered PNGs and `proof.json`. Compare each `pixelSize` with its intended size and read `notices`. Fractional panel edges can admit gutter pixels as a browser rounds the crop outward. Use whole CSS pixel positions and sizes at the export width, choose a compatible scale, then inspect the four edges of each PNG. For print, match the CSS `@page` size to one fixed panel, zero margins and no outer gutters. Set page breaks between sections. The helper checks count and page geometry. Print-style screenshots are not PDF renders. Inspect the actual PDF pages independently, for example with `pdftoppm -png -scale-to 1200 book.pdf page`. See [production](production.md) for visual review.
+
+### Inspect the smallest lettering
+
+Mark critical text with `data-read="headline"` or `data-read="label"`. The browser records the local CSS size and estimates its size on a 360 px wide composite in `readings` within the corresponding panel or frame. It flags headlines under 11 px and labels under 8 px for review. These thresholds are working prompts. A transformed run requires a visual check. Contrast is reported only for simple opaque text on its own solid fill. A null value means inspect the painted result. Mark the text itself, especially when a child uses a different font.
+
+The custom renderer checks stretched image boxes, including on master panels. Use the original proportions or a deliberate fit. New PNG proofs include SHA-256 values and file lengths to catch stale assets during packaging.
 
 ## Exact image dimensions
 

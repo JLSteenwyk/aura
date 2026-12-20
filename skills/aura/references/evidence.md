@@ -21,6 +21,10 @@ Record the version, retrieval date, state, source location and limits close to e
 4. Trace recurring vocabulary, the lead promise and evidence. Identify the likely buyer but call it inferred unless documented. Sample a second state, such as a service error or help link, before claiming a universal tone.
 5. Explain exceptions. If editorial articles use a serif but the homepage uses a sans heading, retain two recipes. If a source deck prescribes an older blue, keep the old rule, newer observation and owner's decision separate.
 
+When type changes within a headline, capture the exact span and its full line. The observer marks sampled accents with `accentOf` and can attach an image's `sourceHint`. These are leads. Inspect the original file and check the signature for legal marks, baseline, color variants and a clear background. Check glyph counts before calling a fallback for spaces or punctuation a second brand face. The observer marks common dialogs and consent panels separately. Check the page state before using a prominent button as evidence for the primary action.
+
+In a site-to-board handoff, retain the page, viewport and role behind each selected value. The optional Board Studio importer can summarize the saved captures or resolved tokens. Exclude one-off badges and toolbars. Confirm which original files may travel with the editable source before sharing it.
+
 **Output example.** “The mobile page uses a 16 px sans headline. The desktop sample is 22 px. Both are observations of this component. The type ramp between those widths is unknown.” Link the source, date and locator. Do not manufacture a fluid interpolation rule.
 
 ## If the client supplies only part of the identity

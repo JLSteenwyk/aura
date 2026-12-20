@@ -26,6 +26,8 @@ Write the durable core first. Freeze dates, times, prices, availability, link de
 
 Compose from the original art independently for each format. For a feed, check the center crop in the profile grid. For a vertical story, move type clear of the interface and give the bottom action room. For a wide preview, shift the focal point and rewrite the line breaks. If asked for a carousel, show the hook, a specific example, its consequence and a useful next step. Number files in order and keep a meaningful first frame.
 
+With an existing Board Studio project, `aura-board/scripts/board.py render` accepts `--set portrait`, `--set wide`, `--set pair` or `--set four`. If a sibling layout contains more detail, use that native source and package the requested proofs in reading order. Check that the second member of a pair adds a new encounter. In a quartet give each frame one clear job. Leave unrequested formats in the working folder.
+
 ## Test in the feed
 
 Render at actual export size and inspect at a small phone or thumbnail scale, both in isolation and near adjacent posts. Use temporary overlay guides for real controls and remove them from delivery. Look for edge collisions, hidden faces or products, unintended line breaks, repeated filler and an action that the channel cannot perform. Compare copy against the source after adapting it. Keep punctuation usable in screen readers. Supply short outcome-oriented alt text per informative frame, including essential on-image wording.

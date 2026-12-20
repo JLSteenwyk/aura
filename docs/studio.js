@@ -95,10 +95,11 @@
     if(study){
       parts.push(reference?'Return a short, sourced study of the reference and how it might help my project. Stop before design work.':studyOnly[route]);
     }else{
-      if(route==='new') parts.push('Show me two or three distinct visual directions using the same real content. Pause for my choice before building the final materials.');
+      if(route==='new') parts.push('Show me two or three distinct visual directions using the same real content on a prominent piece and its smallest use. Pause for my choice before building the final materials.');
       if(route==='assets'||reference) parts.push('If a new visual direction is needed, show two or three comparable proofs and pause for my choice. Otherwise continue with the established identity.');
       const outcome=outcomes[$('outcome').value];
       parts.push((route==='new'?'After I choose, '+outcome.replace(/^Make/,'make'):outcome)+(route==='site'&&!reference?' Label proposed applications as studies.':''));
+      if(hasBoard)parts.push('Carry one distinctive idea from the source through two applications. Give me a finished preview and editable source. Keep the original fonts and raw evidence out of the image download.');
       if(hasBoard)parts.push(layouts[sizing.value]+(sizing.value==='master'?'':' Preserve the master, recompose for the chosen size and check the final pixels and phone preview.'));
     }
     $('compose-text').textContent='$aura '+parts.join('\n\n');

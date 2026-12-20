@@ -37,6 +37,15 @@ Specialists are optional siblings under `skills/`. Open the named `SKILL.md` rel
 | Explain | `aura-board` makes a visual overview. `aura-guidelines` adds practical rules and tokens. `aura-book` expands to a manual. See [artwork and delivery](references/production.md). |
 | Maintain | `aura-critique` judges the design. `aura-audit` checks stated rules. `aura-tokens` translates values into code. `aura-assets` checks handoff files. |
 
+## From a site or files to a board
+
+For an “identity page” or a board in this series, a single visual overview is usually the useful first result. A cover is one opening statement. A guide adds rules another person can apply. Use the existing series to infer delivery dimensions and level of craft, then find the subject's own graphic idea.
+
+1. Find the most revealing choice in the source. Compare the exact word where a face changes, the mark against its ground and an ordinary transaction. Record the evidence behind the choice and one constraint it creates.
+2. Draw a hero and its smallest use. Check whether the same idea survives without a caption. If the only connection between panels is a repeated logo, return to the source for a stronger relationship.
+3. When `aura-board` is installed, use its `references/studio.md` for an editable local project, matched directions or an offline gallery of custom exports. Choose the production path based on the brand. A distinctive object or an unusual grid can warrant original HTML, vector art, photography or a 3D scene. Reuse real assets, keep evidence private and preserve editability.
+4. Inspect one actual failure case before handoff. Try a phone-width crop, a long name or a light mark on paper. Correct the underlying source and re-export only the requested formats.
+
 ## Carry decisions forward
 
 For a reusable project, see [brand memory](references/memory.md). Use one local record per subject. Track evidence separately from selection and permission. Keep proposed directions apart from approved values. Include a rejected idea's reason so it does not return in the next round. Preserve the original work during changes. A one-off answer can carry its short brief in the conversation.

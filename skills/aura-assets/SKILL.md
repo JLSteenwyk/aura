@@ -15,6 +15,12 @@ Choose formats for the target. Retain paths in vector marks and preserve an edit
 
 Keep references, browser captures, rejected routes, unpublished material, system files and private metadata out of handoff archives. Public display does not establish permission to redistribute. For unavailable assets, give the authoritative link and acquisition or substitution guidance. Include license notices for bundled fonts. Never silently outline a file someone needs to edit.
 
+## Separate working and presentation files
+
+Open a saved `.aura.json` only as working material. It may contain the full logo, original photography and licensed font bytes. Confirm permission for each before giving the source to someone else. Give a viewer the cleared PNGs, accurate descriptions and a short status note. Check the filenames, visible details and credits too.
+
+For a custom Aura board, the optional sibling `aura-board/scripts/board.py gallery` accepts the exact `proof.json` files from `studio.py frames` and `render`. Use a public-facing name and note, then check the extracted gallery. The tool preserves the PNG bytes and checks available dimensions and digests. Keep the raw observations and unselected studies elsewhere.
+
 ## Validate the handoff
 
 Reopen standalone SVGs without project styles. Check intrinsic dimensions, viewBox, external references, color, counters, edge clipping and alpha over contrasting backgrounds. Inspect raster exports at 1×. Verify PDF text, links, page order and placed size when relevant. Check actual effective resolution against supplier requirements before promising print readiness.

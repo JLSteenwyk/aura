@@ -6,8 +6,10 @@ Aura was developed with Codex as a local companion to Iris, Jacob L. Steenwyk’
 
 - **Aura.** The letterform, three optical studies and local guide were made for this project. [Canvas source](tools/halos.js) and [render script](tools/render_identity.py) describe the construction.
 - **Foldline.** Fictional printer. The F, original vector devices, signature typeset with Fraunces, fold studies, ink simulation and copy are examples. The [artwork script](tools/foldline_art.py) builds the masters. The [logo proof](skills/aura-logo/assets/proof/index.html) embeds three of those SVGs for local testing. It ships with the Bricolage Grotesque [font notice](skills/aura-logo/assets/proof/bricolage-OFL.txt). Approval records, workshop logistics, alternative businesses, customer circumstances and dates in that case are simulated. A digital simulation cannot certify ink on stock.
+- **Overtone.** A fictional listening room. The mark, wave drawing, [stage illustration](examples/overtone/stage.svg), ticket, display studies, record and screen compositions form an original design exercise. The [editor](skills/aura-board/assets/studio/index.html) uses local browser drawing and bundled fonts. No recording, venue booking or live shop is implied.
 - **Daymark.** Two fictional tea tins. The [label artwork](skills/aura-mockups/assets/wrap/art.js), [cylinder and lighting model](skills/aura-mockups/assets/wrap/scene.js) and [local editor](skills/aura-mockups/assets/wrap/index.html) were created for Aura. The standalone editor includes the same Bricolage Grotesque file and [license](skills/aura-mockups/assets/wrap/bricolage-OFL.txt). The package details and weights are illustrative.
 - **Nightjar.** Fictional bird walks. The poster artwork was developed during this project's earlier direction study. The pocket tickets extend the same artwork to a second size. Event information is illustrative. No direction is selected.
+- **Foldline workshop.** The [poster and pass studies](examples/foldline/studies/workshop.html) extend the fictional printer with a roller illustration and a flower derived from its mark. Both are proposals.
 - **Tacit Labs.** An independent study of a [public homepage](https://www.tacitlabs.co/) and [article](https://www.tacitlabs.co/blog/announcing-tacit-labs-series-a), observed 20 December 2026 UTC. The kit contains [the observations](examples/website.md) and an illustrative type comparison. Commercial type files, private presentation references and raw captures are excluded. No owner review or endorsement is implied.
 
 ## Type
@@ -20,6 +22,8 @@ Local web fonts are distributed with the corresponding SIL Open Font License 1.1
 | [Fraunces](https://fontsource.org/fonts/fraunces) | `@fontsource-variable/fraunces` 5.3.2 | [Project authors](examples/fonts/fraunces-OFL.txt) |
 | [DM Sans](https://fontsource.org/fonts/dm-sans) | `@fontsource-variable/dm-sans` 5.3.1 | [Project authors](examples/fonts/dm-sans-OFL.txt) |
 | [IBM Plex Mono](https://fontsource.org/fonts/ibm-plex-mono) | `@fontsource/ibm-plex-mono` 5.3.2 | [IBM](examples/fonts/ibm-plex-mono-OFL.txt) |
+
+The standalone Board Studio carries its own copies of the four faces with each license beside the matching file. Files added to a saved project by its user have their own usage terms. Check them separately.
 
 ## Figure and methods
 

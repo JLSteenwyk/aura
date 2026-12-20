@@ -13,6 +13,12 @@ Open the work at encounter size. For a sequence, inspect the first view before r
 
 Check the design against the intended audience, use and constraint. Inspect a thumbnail, normal view and a close detail. For a campaign, compare two channels and look for a shared decision beyond the logo. For a page, try its core task. A hero can be beautiful while its key date disappears or the first actionable verb sits below the fold.
 
+## Challenge the design
+
+Where relevant, cover the name and identify what still belongs to this brand. Look at a neighboring product without its caption. If either could use the other's artwork unchanged, identify a more specific source cue. Read the intended action, amount, date or other decisive fact aloud from the smallest output. Compare it to the source. Distinguish a hierarchy problem from an inaccurate claim.
+
+Use a board's `proof.json` or **Reading check** as a starting point. Verify the exact crop. A high contrast number can coexist with illegible six-pixel type. A transparent logo can disappear despite apparently correct colors. A device can hide half a headline while staying inside its panel. Document the visible consequence and inspect a corrected proof at the same size.
+
 ## Diagnose one cause
 
 Consider hierarchy, specificity, coherence, type rhythm, image treatment, usability and feasibility. Prioritize the failure with the clearest consequence. Distinguish direct observation, interpretation and recommendation. State what should survive the edit. Avoid grading a designer's taste on an invented scale.

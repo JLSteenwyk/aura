@@ -102,6 +102,11 @@ h1{font-size:clamp(8.2rem,20.7vw,20.5rem);font-weight:620;line-height:.86;letter
 .case-links>button{font-weight:490}
 .feature{display:grid;grid-template-columns:.78fr 1fr;gap:5.5%;margin-top:clamp(3.25rem,6.25vw,6.5rem);align-items:center;padding:3.75%;background:#e7e5f8}
 .feature-figure img{width:100%}
+.feature.board{grid-template-columns:.77fr 1.25fr;gap:5%;background:#e8e7f4}
+.feature.board .feature-figure{display:block;box-shadow:0 2px 5px #19133415,0 18px 29px #1913341a}
+.feature.board .case-links{font-size:1rem}
+.feature.board+.feature.product{margin-top:1.65rem}
+@media(max-width:960px){.feature.board{grid-template-columns:minmax(0,1fr);gap:1.6rem}.feature.board .feature-figure{max-width:none}.feature.board p{max-width:54ch}}
 .feature.product{background:#ece7dd;padding:0;align-items:center;grid-template-columns:1.11fr 1fr;gap:4.7%}
 .feature.product>div{padding:2rem 3rem 2rem 0}
 .feature.product .case-links{font-size:1rem}

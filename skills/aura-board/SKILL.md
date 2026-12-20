@@ -1,49 +1,58 @@
 ---
 name: aura-board
-description: Compose a six-panel brand board or adapt an existing identity presentation to exact portrait and wide dimensions, with logo, type, palette and real applications.
+description: Make, edit or resize an identity page, brand board, six-panel showcase or visual style tile from a website, existing assets or a selected direction. Use for exact PNG layouts, editable Board Studio projects, or packaging a custom board for offline review.
 ---
 
 # Aura · Identity board
 
-Make the identity recognizable as a whole and useful panel by panel. Start with one chosen direction or documented brand. Verify whether supplied visual references govern the presentation, the subject or both. Preserve fixed artwork. If the request is collaborative discovery for a new identity, show two or three small visual routes on the same content and wait before building the final board. For an existing brand, proceed with the faithful study. For an independent draft, label the choice as a proposal.
+Deliver the actual artwork. A board lets someone recognize a brand at a glance. A cover makes a single opening statement. A guide teaches another person how to make the next piece. Match the request and stop at its intended boundary.
+
+## Decide what can change
+
+- **Existing brand.** Read the nearest relevant brand record, the actual marks and the supplied site or files. Confirm which site is the subject and which references describe layout. Find a specific cue worth carrying through, such as an italic interruption, a product silhouette or a distinctive crop. Preserve exact language, logo proportions, colors and type roles that are documented. Identify your own additions in the notes. Proceed with a faithful study.
+- **Partial identity.** Lock the supplied pieces. Name the open decision. When a mark is missing, use an honest typeset name for a study. Ask for an original if fidelity depends on it. Never redraw a definitive mark from memory.
+- **New identity or material redesign.** Show **two or three** visual directions using matched real content and the same two applications. State the gain and cost of each, recommend one, then pause for selection **before a complete board**. A user who delegates the choice or asks for an independent finished draft can receive the full proposal now. Keep the unchosen options separate.
+- **Adaptation.** Keep the original intact. Work from its layers or cleanly separable panels. If only one flattened image exists, fit it on a deliberate ground. Honor the requested count and sizes.
+
+## Find the idea before the grid
+
+Decide what a customer will recognize and what they need to do. Look at the first and smallest encounters side by side. Derive a graphic move from the subject and make it recur with a change of scale or function. A record groove can become the large poster drawing, then shrink to a ticket edge. A printer can show two real inks overlapping on a proof slip. Write the equivalent for this particular brand.
+
+Cover the name with your hand. If you could swap in a peer's name without changing anything else, revisit the imagery, wording or composition. Remove flourishes that exist only to fill a tile. Alternate quieter areas with one strong visual event. Vary the scale, density, light and use of the edge. Rehearse one difficult crop or long name early.
+
+## Choose a production path
+
+1. **Editable six-panel study.** Open [Board Studio](assets/studio/index.html) locally, or read [the project format and commands](references/studio.md) and use [board.py](scripts/board.py) to build the files yourself. Use this for a lockup, headline, two type roles, four swatches, physical application and screen. Start from a fresh project for a real subject. Load its actual logo, licensed faces, art and relevant captures. The built-in drawings are starting points for exploration. Replace any unrelated device. A supplied application photograph replaces the illustrated scene.
+2. **Custom composition.** Choose native artwork or HTML for bespoke pacing, complex typography, exact page reconstruction, unusual panel counts or objects. Start from [grid.css](assets/grid.css) only if appropriate. With Aura installed, use the sibling `aura/scripts/studio.py` and optionally `board.py gallery` to retain the original PNGs in an offline viewer. A single `<main data-board>` with six direct `<section data-panel="Descriptive label">` children at `--width 1440 --scale 2` gives a 2880 × 2482 master plus six 1376 × 774 panels. On a separate sized layout add `data-frame="identity"` and `data-alt`. Use `data-zone` on groups that should stay apart and `data-read="headline"` or `data-read="label"` on critical text.
+
+Do not make the user populate a tool when the inputs are available to you. Preserve the editable source and show the rendered proof. In a mixed request, reuse the same artwork and decisions across the guide, cover and applications.
 
 ## Give each panel a job
 
-Use a two-column, three-row composition of landscape panels with even neutral gutters when the user wants the six-panel showcase. Choose an editorial sequence that reflects what needs proving.
-
-| Sequence | Reading path |
+| Question | Visible proof |
 | --- | --- |
-| Application first | Isolated lockup → expressive campaign line → collateral detail → responsive web example → weighted palette → small mark in daily use |
-| Standards first | Cover → mark variants and exclusion → type specimen → role-based swatches → poster series → homepage |
-| Hybrid | Mark → signature gesture → type and voice → color pairings → physical piece → screen or service moment |
+| What should I recognize? | Original lockup with deliberate clear space and a ground that preserves its edges. |
+| What is being said? | A real headline, precise line breaks and an image or gesture connected to the offer. |
+| How does it sound in type? | Identifiable glyphs with role and face labels. Show an accent in its actual word. |
+| Which colors work together? | Exact values, useful foregrounds and weight by use. Label proposed names separately from official ones. |
+| What can I hold? | A plausible object for this audience, with legible applied art, coherent lighting and believable material. Check the flat art first. |
+| What can I do? | A page, transaction, sign or service moment with a real action. Preserve original captures. Distinguish a proposed screen. |
 
-Vary full bleed and empty space, reading distance, light and dark, scale and density. Keep the gutters quiet. Eliminate decorative card frames and repeated presentation chrome unless they belong to the subject. Use the brand's actual words, a working date, product name or clear specimen label. Check that details carry across the ticket, announcement and page.
+Change the order or subjects when the work calls for it. A service may benefit from a case file and an appointment reminder. A product may lead with its silhouette. Keep internal QA, evidence and process text out of the artwork.
 
-## Make the proof do work
+## Choose the dimensions
 
-A type specimen should reveal real words, figures, roles and weights. A palette should show useful combinations and exact known values. A logo study should demonstrate a genuine constraint, such as a reversed icon at small size. A mockup should show a plausible object with correct artwork placement. Test the brand where it has little room as well as where it can be expressive.
-
-Build with editable text and precise logo assets. Use art-directed imagery and preserve original proportions. For the full Aura installation see `aura/references/production.md`. Its renderer can export HTML sections marked `data-panel` as a board and individual images. An equivalent native design tool works independently.
-
-For a precise starting grid, copy [grid.css](assets/grid.css) into the working project. Use a single `<main data-board>` with six direct `<section data-panel="Descriptive label">` children. Set `--mat` to the gutter color. Design each panel in its own container. At `--width 1440 --scale 2` the grid yields a 2880 × 2482 composite and six 1376 × 774 images. Adapt the proportions if the brief requires it.
-
-## Choose the image dimensions
-
-Keep the original master. Include a **1600 × 2000 px** portrait PNG with the board by default. Respect explicit sizes, image counts and master-only requests. For an adaptation of existing work, return just the requested variants and preserve the originals.
+Keep the master and include one **1600 × 2000** portrait PNG by default. A specific count, size or master-only request takes precedence. Recompose from source.
 
 | Arrangement | Each PNG | Composition |
 | --- | --- | --- |
-| Portrait | 1600 × 2000 · 4∶5 | Two columns and three rows. Give a photograph extra width by taking space from its neighbor. Stack swatches if their labels compete. |
-| Wide | 1600 × 900 · 16∶9 | Three columns and two rows. Reset the reading order and line breaks. |
-| Pair | 1200 × 1350 · 8∶9 | Lead with the overview. Follow with an application or related sheet. Preview both together at 16∶9. |
-| Four | 1600 × 900 · 16∶9 | Build four independent images for a two-by-two view. For example, combine the signature and headline, show the object, pair type with color, then show the screen. |
+| Portrait | 1600 × 2000 | Two columns by three rows. Give a photograph space by varying the split. |
+| Wide | 1600 × 900 | Three columns by two rows. Reconsider the reading order. |
+| Pair | 1200 × 1350 | One overview, then an application. Check them together. |
+| Four | 1600 × 900 | Signature with headline, physical piece, type with color, digital example. Preview two by two. |
 
-Use the editable art. Shift the focal point, preserve logo and object proportions, and move or combine panels before shrinking text. If only a flattened board exists, fit it intact on a designed ground or work from cleanly separable panels. Avoid stretching and trimming meaningful edges.
+## Inspect and hand over
 
-For a separate sized layout, add `data-frame="identity"` to the `data-board` element in a copy. The supplied grid fills the viewport and switches to three columns for wide sheets. Compose each child in its own container. In the full suite, `studio.py frames` captures the complete sheet, while `studio.py render` retains the original board and panel workflow. Native artboards at the same final dimensions also work.
-
-## Review the files
-
-Measure the smaller labels at the size someone will actually see them. Include the swatch values themselves. A label that qualifies as large type on the export can become ordinary text in a reduced board. Aim for at least 4.5 to 1 on such labels. Where the color block will not support it, put the label on a quiet adjacent strip and retain the swatch. For textured or photographic backgrounds check the weakest area behind the lettering.
-
-Inspect the composite and any ordered set around 360 px wide. Open individual exports at full size. Confirm each file’s pixel dimensions, byte count and edges. In a browser align the export grid to whole pixels. Correct spills, tiny labels, accidental seams, lost contrast and stale artwork in source. Separate upload images from the editable master, panel proofs and source notes. Label variants by dimensions and number sets in reading order. A visual demonstration cannot establish formal approval.
+1. Read the image at about 360 px across before zooming. Check the mark, headline, swatch codes and action. If the accent disappears, simplify its surroundings. If labels crowd, stack them or move them onto a clear strip. Aim for at least 4.5 to 1 contrast on small labels. Inspect the weakest point behind text on imagery.
+2. Open the exported files at full size. Check glyphs, registration marks, dates, edges, object perspective, source proportions, clipping and seams. Review any reported warnings, fix the source and render again. Confirm dimensions, ordering and any requested byte ceiling. Inspect a pair or quartet both assembled and separately.
+3. Lead with the requested image or comparison, then a viewer and download when useful. Separate editable work, raw assets and private observations from finished images. Note the source, one consequential design choice, any substitutes and any unresolved permission or approval. A study is a proposal until accepted.

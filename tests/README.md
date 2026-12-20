@@ -8,12 +8,22 @@ The complete and skills-only packages were unpacked into fresh directories. Code
 
 The Foldline board and the small-logo raster were rebuilt from an extracted kit. Both matched the supplied PNGs byte for byte on the same system. An additional offline Playwright WebKit 27.2 check covered the front page, mobile skill navigation, all six Nightjar detail views, the Foldline board, manual and guide, the press report and local SVG imports in the two editors. This is a sample on a second engine. It does not predict every browser or device.
 
-## Four independent trials
+## Board Studio checks
+
+- The [editor tests](test_board.py) open a fresh offline browser, load a logo, illustration and face, import evidence, edit a color, undo and redo, save a project, start again and reopen the selected files. They exercise keyboard controls and narrow screens, compare the master's six regions against the individual renderings and inspect the actual browser ZIP contents.
+- Two and three project comparisons check copy consistency and reject duplicate proofs. The tests confirm a selected file can be reopened separately. A requested byte ceiling, an invalid path or a changed source fingerprint must stop delivery without leaving a partial folder.
+- The [custom layout tests](test_studio.py) check stretched images on the master and explicit lettering samples on multiple artboards. Transformed text, gradient grounds and photos still require inspection. The optional accessibility run covers the editor, project comparison, export controls and viewer.
+- The [installer tests](test_install.py) exercise a verified upgrade, local edits, an interrupted update and readback. They use disposable copies only.
+
+Manual checks included a 360 px review of the demo, a second identity with a supplied lockup, mixed headline and separate desktop and phone screenshots, and packaging existing exports from four independent website studies. The first desktop placement cropped the leading characters on a wide capture. The revised version gives each device its own space and preserves the capture's width. The 33 source PNGs used to check gallery packaging remain outside the kit.
+
+## Five independent trials
 
 These were formative AI trials with isolated inputs, separate from the authoring conversation. They test how another assistant interpreted the skill and the files it received. They cannot measure customer outcomes, taste or future automatic skill activation.
 
 | Starting material | What happened | What to watch next |
 | --- | --- | --- |
+| A fictional print workshop, existing logo and resolved tokens. Only `aura-board` available. | The [two resulting studies](../examples/foldline/studies/workshop.html) preserved the original artwork and workshop copy. The assistant drew a roller and a folded-edge flower, tested them on passes and stopped for selection. | Rehearse real production limits before calling the proposal printable. |
 | A new intergenerational workshop, locked navy wordmark, a coffee roaster's guide admired for its captions. Only `aura` available. | The assistant kept the wordmark, treated the guide as presentation inspiration, asked one decision-changing question and stopped. | Continue the interview with a different answer. The next question should change. |
 | Twelve short briefs and skill descriptions, including a generic file rename and a data-only scatter plot. | The proposed routes distinguished faithful extraction, audit, critique, new design, small applications, guide and book. Both unrelated tasks were left outside Aura. | This was a routing judgment by an assistant. Check the host's actual skill selection separately. |
 | Foldline source files, the four counter observations and a request for CSS without internal history. | The audit isolated one exact correction. The assistant kept the approximate image and archive color unverified. Its CSS matched a separate scoped build byte for byte. Input files stayed unchanged. | Try the same observation in a different scope. Absence of approval is insufficient evidence of a rule violation. |

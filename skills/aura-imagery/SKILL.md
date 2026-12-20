@@ -13,6 +13,8 @@ Extract a repeatable choice from approved images and one exception. Describe whe
 
 Build a shot list around a hero, a contextual view and a close detail when useful. Assign each a use, aspect ratio, focal point, safe area and source status. Include one counterexample with the exact mismatch. A convincing image can still be wrong if the crop forces the headline over the subject.
 
+Name one boundary that must survive every placement. It could be the edge of the label, the junction of two forms or the space between a face and the frame. Use an uncropped plate for an entire illustration and a controlled focal crop for a photograph. For a narrow ticket, move the subject inside that same field or draw a smaller related form. Never replace a real product detail just to fill the shape.
+
 ## Prove the crops
 
 Use owner-supplied or appropriately sourced material. For generation use the available image workflow when suitable and write a brief including subject, action, composition, medium, light, constraints and exclusions. Keep exact lettering, brand marks and important codes as separate editable artwork. Use a new composition for a different crop when the focal point or meaning would be lost.

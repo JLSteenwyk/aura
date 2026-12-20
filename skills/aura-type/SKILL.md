@@ -13,6 +13,10 @@ Use a real title, a short paragraph, a date, a price or number, an action and th
 
 Fit two candidates to comparable **apparent** size, using x-height or cap height as a starting point. Compare line breaks at the intended measure. Choose another family only if it clarifies a role. Vary optical size and weight on the actual font when supported. Never simulate bold or italics to imply that an unavailable face exists.
 
+## Prove the exception
+
+For a mixed headline, set the real accent word inside a line. Compare its baseline, apparent size, italic overhang and spacing on both sides at phone and poster scale. Inspect apostrophes, currency, accented capitals, registration signs and numerals from the job. Separate a face used for an interruption from a face intended for paragraphs. In Board Studio, **Accent word** assigns the second face only to that word, shifting supporting copy back to the first. For several styles or case-sensitive treatments, set each run in editable source.
+
 ## Specify a system someone can set
 
 For each role give family and fallback, weight or axis settings, size with units, leading, tracking and column width. Show a hierarchy at both a generous and a cramped width. Check awkward short lines, widows, all-cap spacing, accents, descenders and rhythm between headings and body. Treat line-length suggestions as starting points. Read real paragraphs.

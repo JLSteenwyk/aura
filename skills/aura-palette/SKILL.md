@@ -13,6 +13,8 @@ Build a surface, primary text, secondary text, action, boundary and accent only 
 
 Show the colors in a real heading, paragraph, action, disabled or selected state as relevant. Test light and dark contexts separately. Reserve space for quiet surfaces. Reusing a campaign accent as both error and primary action can change meaning. Pair state or category with text, shape or pattern.
 
+For a board study, inspect the surfaces behind each swatch label. If a tool introduces pure black or white to preserve contrast, review that utility ink separately from the identity colors. Confirm the site or token value before assigning a name. A useful demonstration shows the action color doing its job on an actual control.
+
 ## Measure what touches
 
 For solid opaque sRGB pairs use the unrounded [WCAG contrast calculation](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). Check 4.5 to 1 for ordinary text, 3 to 1 for qualifying large text (18 pt regular or 14 pt bold) and 3 to 1 for necessary non-text cues against adjacent colors where applicable. Logos and decorative details have different scopes. Explicitly mark untested cases. Composite transparency on the actual layers first. For imagery and gradients inspect the weakest area behind the text across crops, states and breakpoints. A ratio for two endpoints is insufficient.

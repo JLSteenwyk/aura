@@ -430,6 +430,8 @@ class Experience(unittest.TestCase):
             "docs/read/aura-board.html",
             "docs/read/research.html",
             "docs/read/website.html",
+            "docs/read/board-studio.html",
+            "docs/read/overtone.html",
         ]:
             self.open(file)
             for spaced, widths in [

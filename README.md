@@ -2,13 +2,24 @@
 
 Design a brand from a brief, document one from a website, or put existing artwork to work. Aura includes a project guide and 27 independent skills. A project can begin with a single question or a nearly finished identity.
 
-**[Open the studio](Start-here.html)** · [Build a prompt](Start-here.html#brief) · [Browse the 28 skills](Start-here.html#skills) · [Install](INSTALL.md) · [Read the research](RESEARCH.md)
+**[Open Board Studio](skills/aura-board/assets/studio/index.html)** · [Explore Aura](Start-here.html) · [Build a prompt](Start-here.html#brief) · [Browse the 28 skills](Start-here.html#skills) · [Install](INSTALL.md) · [Read the research](RESEARCH.md)
+
+[![Aura Board Studio with an editable Overtone brief, a six-panel identity and three layout studies](examples/overtone/studio.png)](skills/aura-board/assets/studio/index.html)
+
+## Try it in a minute
+
+Download or clone the project, then open `Start-here.html` locally. The pages work offline after extraction. In **Board Studio**, select **Try 3 directions**. Compare the same concert on a poster and ticket, then choose **Open B** and change the headline. Switch to **Pair** to inspect the two sheets together.
+
+**Save project** keeps an editable file with the selected originals. **Export** produces PNGs or a ZIP with a local viewer. Keep the project private when it contains restricted source material. The editor uses the files on your device. It needs no server or Python installation.
+
+[Compare the three directions](skills/aura-board/assets/studio/index.html#overtone) · [Read the Overtone study](examples/overtone/README.md) · [View the portrait](examples/overtone/portrait.png) · [Editor and command reference](skills/aura-board/references/studio.md)
 
 ## See how it works
 
 | Start with | Try | Look for |
 | --- | --- | --- |
 | A new idea | [Nightjar](examples/nightjar/review.html) | Compare three posters and their tickets. Reveal the design notes, ask for a revision or choose a direction. Inspect the [editable artwork](examples/nightjar/directions.html). |
+| An existing mark and two inks | [Print workshop](examples/foldline/studies/workshop.html) | Compare a roller and a paper flower on matching posters and counter passes. The original mark stays fixed. |
 | Some fixed assets | [Foldline](examples/foldline/board.html) | Change the inks on the [shop page](examples/foldline/shop.html). Find the same idea on the [flat artwork](examples/foldline/flat.html) and in the [manual](examples/foldline/manual.html). |
 | A public brand | [Tacit Labs study](examples/website.md) | Compare the glyphs on a homepage and an article at two widths. Decide which conventions still need owner evidence. |
 
@@ -16,9 +27,9 @@ Design a brand from a brief, document one from a website, or put existing artwor
 
 **[Try an object with your own artwork](skills/aura-mockups/assets/wrap/index.html)**. Turn the Daymark tins to inspect the seam, switch to one tin and try a logo. You can open [the scene](examples/daymark/scene.png) or download the [first](examples/daymark/label-1.png) and [second](examples/daymark/label-2.png) labels as input examples. The editor works inside the standalone `aura-mockups` folder too.
 
-Nightjar, Foldline and Daymark are fictional. Tacit Labs is an independent, dated study. The [credits](CREDITS.md) identify the sources and limits of each example.
+Nightjar, Foldline, Overtone and Daymark are fictional. Tacit Labs is an independent, dated study. The [credits](CREDITS.md) identify the sources and limits of each example.
 
-## First run
+## Use the skills
 
 Open `Start-here.html` in a browser after extracting the full kit. It runs offline. Choose a starting point and output. For a website, specify whether it is the subject, creative inspiration or a layout reference, then paste the generated prompt into a conversation with the skills available. The builder keeps drafts only in the current page. Attach files or name their project folder in that conversation.
 
@@ -30,6 +41,12 @@ python3 tools/install.py
 ```
 
 Pick a single specialist with `--skill aura-board` or copy any skill folder intact. For a direct Claude Code installation, use `/aura`. To try the full kit as a local [Claude Code plugin](https://code.claude.com/docs/en/plugins), launch `claude --plugin-dir "/path/to/Aura"` and use `/aura:aura` or `/aura:aura-board`. Use one installation path per host. No hosted plugin or external account is required to browse the examples.
+
+## A website to an identity page
+
+1. Ask `$aura-extract` to identify the subject, inspect the page and document actual type, colors and artwork. The [evidence workflow](skills/aura/references/evidence.md) keeps positions and examples alongside the findings.
+2. Choose **New** in Board Studio. Import the saved observations or resolved tokens under **Palette**. Assign a color after checking its source. Place the original logo, permitted fonts and relevant images under **Artwork**. The assistant can also construct this [project directly](skills/aura-board/references/studio.md).
+3. Ask `$aura-board` to carry one distinctive idea into a physical and a digital encounter. For a custom object or layout, author it in its native format and package the finished PNGs in an offline viewer. For a new identity, compare the options before selecting a direction.
 
 ## Image dimensions
 

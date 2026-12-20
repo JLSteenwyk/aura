@@ -15,6 +15,12 @@ Develop **two or three** distinct premises by default. Sketch them separately be
 
 For a fictional dusk walk, one route can stage the landscape at twilight, one can turn sound into a graphic signal, and one can invite collecting natural history prints. At pocket size the landscape may need a silhouette, the graphic call may survive intact, and the specimen may need an abbreviated label. Build equivalents for the actual brief.
 
+## Make the difference visible
+
+Describe each proposal as an action the design takes. For a print workshop, a roller shows what a beginner does. A flower made from the logo's folded edge gives the participant a keepsake. Both should carry the same workshop name and time. Try swapping the type or removing the picture. If the premise survives only in its caption, redraw that option.
+
+For editable Board Studio projects, the optional sibling `aura-board/scripts/board.py compare` accepts two or three files and `--labels` in order. It checks the shared copy, renders a poster and small card per project, and keeps the full board for later. See `aura-board/references/studio.md`. The editor also accepts saved projects under **Compare → Compare files**. For another placement or a reviewer who needs notes and a reply draft, use the comparison page below. Avoid treating three built-in layout variations as three finished identities.
+
 ## Present the choice
 
 - Deliver real rendered alternatives with neutral labels and the same text in the same role. Use matched scale and equally considered applications. Include the second placement when it would change the recommendation. Keep loose tests visibly distinct from finished mockups.

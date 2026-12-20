@@ -14,6 +14,12 @@ Use a single visual idea at multiple scales. Decide what stays fixed, what can v
 
 For a commissioned direction, preserve conflicting references in the notes. Show how a rule works on the subject's content. Avoid forced dashboard chrome, identical boxes, invented geometry, pseudo-data, filler slogans, imaginary endorsements or unlabeled stock letters.
 
+## Choose the medium
+
+For a six-panel hybrid, the optional [Board Studio](../../aura-board/assets/studio/index.html) keeps the identity, hero, two type roles, four color roles, physical piece and screen in one editable project. Use [its project notes](../../aura-board/references/studio.md) for attachment slots, matched directions and a gallery command that accepts original Aura proofs. With the main skill alone, the HTML renderer and native art tools remain independent.
+
+Freeze one identifying detail across two real encounters. Try a narrow crop, a one-color proof or a captionless view. State which detail still works, what changed and why. If a supplied page is obscured by a phone, change the relative scale and space between the devices. If the print label vanishes under a highlight, adjust the light before darkening the artwork. If a three-dimensional scene is immaterial to the service, show a useful document or handoff instead.
+
 ## Sized images
 
 Keep the layout master. Unless the brief specifies another format, add one portrait board at **1600 × 2000 px**. A single wide sheet at **1600 × 900 px** can move from two columns of three to three columns of two. For a pair, place two **1200 × 1350 px** pieces side by side in the preview. For a set of four, preview **1600 × 900 px** images in two rows of two. Export each member separately. Use [exact image dimensions](tools.md#exact-image-dimensions) for the local HTML workflow.

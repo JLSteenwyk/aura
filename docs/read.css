@@ -70,3 +70,5 @@
   #text table{min-width:0;width:100%}
   .reader #text :is(td,th){min-width:0;overflow-wrap:anywhere}
 }
+
+#text img{display:block;max-width:100%;height:auto;margin:1.15rem 0 1.6rem}

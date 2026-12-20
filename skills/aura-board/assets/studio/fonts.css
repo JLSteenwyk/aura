@@ -1,0 +1,24 @@
+@font-face {
+  font-family: Bricolage;
+  font-weight: 200 800;
+  src: url('fonts/bricolage-grotesque-latin-standard-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 100 1000;
+  src: url('fonts/dm-sans-latin-standard-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  font-weight: 100 900;
+  src: url('fonts/fraunces-latin-full-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-weight: 400;
+  src: url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}

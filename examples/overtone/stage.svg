@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-labelledby="title">
+  <title id="title">A single microphone in two cones of light, framed by velvet curtains</title>
+  <defs>
+    <radialGradient id="room" cx=".5" cy=".61" r=".58">
+      <stop stop-color="#862937"/><stop offset=".68" stop-color="#40142c"/><stop offset="1" stop-color="#150f29"/>
+    </radialGradient>
+    <linearGradient id="light" x1="0" y1="0" x2=".15" y2="1">
+      <stop stop-color="#fff7d4"/><stop offset=".26" stop-color="#ffcd79"/>
+      <stop offset=".88" stop-color="#eb7053"/><stop offset="1" stop-color="#a43040"/>
+    </linearGradient>
+    <linearGradient id="velvet">
+      <stop stop-color="#271026"/><stop offset=".6" stop-color="#832339"/><stop offset=".85" stop-color="#641a30"/><stop offset="1" stop-color="#280c22"/>
+    </linearGradient>
+    <pattern id="fold" width="116" height="740" patternUnits="userSpaceOnUse">
+      <rect width="116" height="740" fill="url(#velvet)"/>
+    </pattern>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#9b3544"/><stop offset="1" stop-color="#200e27"/>
+    </linearGradient>
+    <linearGradient id="metal">
+      <stop stop-color="#34112c"/><stop offset=".22" stop-color="#ed9e68"/><stop offset=".32" stop-color="#ffde9f"/><stop offset=".6" stop-color="#d07550"/><stop offset="1" stop-color="#491629"/>
+    </linearGradient>
+    <g id="curtain">
+      <path d="M0 0h345Q289 320 192 495l38 245H0Z" fill="url(#fold)"/>
+      <path d="M345 0Q289 320 192 495l38 245" fill="none" stroke="#ff9054" stroke-width="4"/>
+    </g>
+    <g id="lamp">
+      <path d="M320 -74h55l384 634H411Z" fill="url(#light)" opacity=".83"/>
+      <ellipse cx="585" cy="560" rx="174" ry="23" fill="#fa965a"/>
+    </g>
+  </defs>
+  <path fill="url(#room)" d="M0 0h1200v740H0Z"/>
+  <path fill="url(#floor)" d="M0 530h1200v210H0Z"/>
+  <use href="#lamp"/><use href="#lamp" transform="translate(1200 0) scale(-1 1)" opacity=".78"/>
+  <ellipse cx="600" cy="564" rx="122" ry="18" fill="#ffcd86"/>
+  <use href="#curtain"/><use href="#curtain" transform="translate(1200 0) scale(-1 1)"/>
+  <g stroke="#291124" fill="#291124">
+    <path d="M598 554L558 740H634L604 554Z" opacity=".46" stroke="none"/>
+    <ellipse cx="600" cy="563" rx="50" ry="7"/>
+    <rect x="594" y="329" width="12" height="235" fill="url(#metal)"/>
+    <rect x="591" y="385" width="18" height="25" rx="4"/>
+    <path d="M566 260v36a34 34 0 0 0 68 0v-36" fill="none" stroke-width="10"/>
+    <g transform="rotate(-20 600 269)" stroke-width="4">
+      <rect x="575" y="224" width="50" height="86" rx="21" fill="url(#metal)"/>
+      <path d="M576 244h48m-49 10h50m-50 10h50m-50 10h50m-50 10h50m-45 10h40"/>
+    </g>
+  </g>
+  <path d="M0 674H1200V740H0Z" fill="#160d21"/>
+  <g fill="#ffb371">
+    <circle cx="60" cy="708" r="10"/><circle cx="180" cy="708" r="10"/><circle cx="300" cy="708" r="10"/><circle cx="420" cy="708" r="10"/><circle cx="540" cy="708" r="10"/>
+    <circle cx="660" cy="708" r="10"/><circle cx="780" cy="708" r="10"/><circle cx="900" cy="708" r="10"/><circle cx="1020" cy="708" r="10"/><circle cx="1140" cy="708" r="10"/>
+  </g>
+</svg>
