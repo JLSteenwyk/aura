@@ -21,6 +21,7 @@ MODES = (
     ("p", "Paragraph"),
     ("nav", "Navigation"),
     ("action", "Button or link"),
+    ("overlay", "Dialog or consent interface"),
 )
 
 
@@ -37,6 +38,10 @@ def px(value):
 def matches(row, kind):
     tag = row["tag"]
     if not row.get("example"):
+        return False
+    if kind == "overlay":
+        return bool(row.get("overlay"))
+    if row.get("overlay"):
         return False
     if kind == "accent":
         return bool(row.get("accentOf"))

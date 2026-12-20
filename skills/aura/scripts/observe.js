@@ -89,6 +89,8 @@
   // Keep the changed run and its surrounding line together as distinct evidence.
   const heading='h1,h2,h3,h4,[role=heading]';
   const emphasis=':is('+heading+') :is(span,i,em,b,strong,mark,small,a)';
+  // Separate overlays from page content even when their typography is identical.
+  const overlays='dialog,[role="dialog"],[role="alertdialog"],[aria-modal="true"],[id*="cookie-banner" i],[class*="cookie-banner" i],[class*="cookie-consent" i],[id*="cookieconsent" i],[id*="onetrust-banner" i],[class*="cky-consent" i]';
   for(const el of document.querySelectorAll(selectors+','+emphasis)){
     if(!visible(el))continue;
     const css=getComputedStyle(el), tag=el.localName, landmark=region(el);
@@ -109,11 +111,12 @@
     const language=shorten(el.closest("[lang]")?.lang,36);
     const layers=paint(el,b,styles);
     const role=shorten(el.getAttribute("role"),40);
-    const id=JSON.stringify([landmark,tag,role,language,writingSystems,styles,layers,!!accentOf]);
+    const overlay=!!el.closest(overlays);
+    const id=JSON.stringify([landmark,tag,role,language,writingSystems,styles,layers,!!accentOf,overlay]);
     const prior=seen.get(id);
     if(prior&&(prior.inViewport||!top)){prior.occurrences++;continue}
     seen.set(id,{tag,role,region:landmark,language,writingSystems,locator:locator(el),example,inViewport:top,
-        ...(accentOf?{accentOf}:{}),
+        ...(accentOf?{accentOf}:{}),...(overlay?{overlay}:{}),
         occurrences:(prior?.occurrences||0)+1,box:rect(b),styles,...layers});
   }
   const rank=r=>(r.tag==="h1"?8:0)+(r.inViewport?4:0)+(r.example?2:0)+(r.tag==="h2"?1:0)+(r.accentOf?3:0);

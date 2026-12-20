@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import struct
@@ -215,6 +216,8 @@ def measure_panel(png, panel, scale):
         raise ValueError("panel capture is not a PNG")
     actual = struct.unpack(">II", png[16:24])
     panel["pixelSize"] = list(actual)
+    panel["bytes"] = len(png)
+    panel["sha256"] = hashlib.sha256(png).hexdigest()
     expected = (round(panel["width"] * scale), round(panel["height"] * scale))
     edges = [
         panel["x"],
@@ -342,6 +345,10 @@ def render(browser, args, out, *, frame_size=None):
         if failures:
             raise ValueError("\n".join(dict.fromkeys(failures)))
         panels = proof["panels"]
+        for panel in panels:
+            for sample in panel.get("readings", []):
+                for issue in sample["issues"]:
+                    print(f"Review · {panel['label']} · {sample['label']} · {issue}")
         if frame_size:
             write_frames(
                 page, panels, out / f"{width}x{height}", frame_size, args.max_bytes
@@ -383,7 +390,12 @@ def render(browser, args, out, *, frame_size=None):
               })
             }"""):
                 raise ValueError("one or more panels extend beyond the capture area")
-            board.screenshot(path=out / "board.png", animations="disabled")
+            composite = board.screenshot(path=out / "board.png", animations="disabled")
+            proof["master"] = {
+                "pixelSize": list(struct.unpack(">II", composite[16:24])),
+                "bytes": len(composite),
+                "sha256": hashlib.sha256(composite).hexdigest(),
+            }
         proof["notices"] = []
         for i, frame in enumerate(page.locator("[data-panel]").all(), 1):
             png = frame.screenshot(

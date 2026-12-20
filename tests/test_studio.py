@@ -2,6 +2,7 @@
 
 import argparse
 import functools
+import hashlib
 import json
 import struct
 import sys
@@ -73,6 +74,50 @@ class Studio(unittest.TestCase):
         self.assertEqual(png_size(self.out / "board.png"), (1600, 450))
         self.assertEqual(png_size(self.out / "panel-02.png"), (800, 450))
 
+    def test_marked_lettering_and_master_checksums(self):
+        self.run_render(
+            draft=self.draft.replace(
+                "Hello",
+                '<b data-read="headline" style="color:white;background:#aaa;font-size:20px">Hello</b>'
+                '<span data-read style="display:block;transform:scale(.8);font-size:20px">Smaller</span>',
+            )
+        )
+        report = json.loads((self.out / "proof.json").read_text())
+        panel = report["panels"][0]
+        for key, filename in [(panel, "panel-01.png"), (report["master"], "board.png")]:
+            data = (self.out / filename).read_bytes()
+            self.assertEqual(key["sha256"], hashlib.sha256(data).hexdigest())
+            self.assertEqual(key["bytes"], len(data))
+            self.assertEqual(key["pixelSize"], list(png_size(self.out / filename)))
+        headline, transformed = panel["readings"]
+        self.assertEqual(headline["at360"], 9)
+        self.assertAlmostEqual(headline["contrast"], 2.323, places=2)
+        self.assertEqual(len(headline["issues"]), 2)
+        self.assertIsNone(transformed["at360"])
+        self.assertIsNone(transformed["contrast"])
+        self.assertNotIn("readings", report["panels"][1])
+
+    def test_declared_labels_at_more_than_one_size(self):
+        self.render_sizes(
+            "<!doctype html><style>*{margin:0}main{width:100vw;height:100vh}</style>"
+            '<main data-frame="specimen"><b data-read="label" data-zone="Stamp" '
+            'style="font-size:25px;background:linear-gradient(#fff,#000)">Issue one</b></main>',
+            [(800, 700), (1600, 900)],
+        )
+        report = json.loads((self.out / "proof.json").read_text())
+        large, small = [f["frames"][0]["readings"][0] for f in report["sizes"].values()]
+        self.assertEqual(
+            (large["label"], large["at360"], large["contrast"]), ("Stamp", 11.25, None)
+        )
+        self.assertFalse(large["issues"])
+        self.assertTrue(small["issues"])
+
+    def test_reject_stretched_master(self):
+        photo = '<img width="180" height="60" alt="Square" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2290%22 height=%2290%22/%3E">'
+        with self.assertRaisesRegex(ValueError, "stretches image"):
+            self.run_render(draft=self.draft.replace("Hello", photo))
+        self.assertFalse(self.out.exists())
+
     def render_sizes(self, html, sizes, limit=None):
         self.source.write_text(html, encoding="utf-8")
         args = SimpleNamespace(
@@ -126,15 +171,19 @@ class Studio(unittest.TestCase):
             ('<section data-frame="../name">A</section>', "data-frame name", None),
             ('<section data-frame="one">A</section>', "limit is 1", 1),
             (
-                '<section data-frame="bad"><img width="180" height="60" alt="Square" '
-                'src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 '
-                'width=%2290%22 height=%2290%22/%3E"></section>',
+                (
+                    '<section data-frame="bad"><img width="180" height="60" alt="Square" '
+                    'src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 '
+                    'width=%2290%22 height=%2290%22/%3E"></section>'
+                ),
                 "stretches image",
                 None,
             ),
             (
-                '<section data-frame="one">A</section><section style="margin-top:-20px" '
-                'data-frame="two">B</section>',
+                (
+                    '<section data-frame="one">A</section><section style="margin-top:-20px" '
+                    'data-frame="two">B</section>'
+                ),
                 "overlaps frame",
                 None,
             ),
@@ -287,6 +336,7 @@ class Studio(unittest.TestCase):
         </style><img alt=""><h1>Hello</h1>
         <h3>The sound <span>of</span> space</h3>
         <h3>The sound <span style="font-family:serif;font-style:italic">of</span> time</h3>
+        <aside role="dialog" aria-label="Cookies"><button>Manage preferences</button></aside>
         <a href="guide.html">Brand guidelines</a>
         <p lang="en">Good morning</p><p lang="fr">Bonjour</p>
         <p style="background-color:rgba(45,54,18,.4)">Translucent</p>
@@ -327,6 +377,10 @@ class Studio(unittest.TestCase):
             self.assertEqual(
                 view["artwork"][0]["sourceHint"], url.replace("board.html", "art.svg")
             )
+            overlays = [row for row in view["samples"] if row.get("overlay")]
+            self.assertEqual([r["example"] for r in overlays], ["Manage preferences"])
+            self.assertFalse(evidence.matches(overlays[0], "action"))
+            self.assertTrue(evidence.matches(overlays[0], "overlay"))
             accents = [row for row in view["samples"] if "accentOf" in row]
             self.assertEqual(
                 [(r["example"], r["accentOf"]) for r in accents],
