@@ -765,7 +765,7 @@
       name.maxLength = 32;
       name.oninput = () => {
         labels[i] = name.value.trim();
-        paint();
+        paint(selected, name);
       };
       const choose = button(
         'Open ' + key,
@@ -782,26 +782,51 @@
     const views = $('round-views');
     let selected = -1;
     const tabs = ['All', ...states.map((_, i) => String.fromCharCode(65 + i))].map((key, i) => {
-      const tab = button(key, () => {
-        selected = i - 1;
-        paint();
-      });
+      const tab = button(key, () => paint(i - 1));
       tab.setAttribute('aria-label', i ? 'View ' + key : 'All directions');
       return tab;
     });
     views.replaceChildren(...tabs);
-    let last, resize;
-    const refresh = () => resize?.();
-    window.addEventListener('resize', refresh);
-    function paint() {
+    let proof;
+    const stage = $('round-art');
+    const preview = AuraDraw.canvas(1, 1);
+    preview.setAttribute('role', 'img');
+    stage.replaceChildren(preview);
+    // Fit to the actual stage, including after controls or labels wrap.
+    function resize() {
+      if (!proof) return;
+      const room = stage.clientWidth,
+        height = stage.clientHeight;
+      if (!room || !height) return;
+      const { surface } = proof;
+      const ratio = surface.width / surface.height;
+      const w = Math.min(room, Math.floor(height * ratio));
+      preview.style.width = w + 'px';
+      choices.style.setProperty('--proof-width', w + 'px');
+      preview.width = Math.round(w * Math.min(devicePixelRatio || 1, 3));
+      preview.height = Math.round(preview.width / ratio);
+      downsample(surface, preview);
+    }
+    const refresh = new ResizeObserver(resize);
+    function paint(target, edited) {
       try {
         AuraExport.matched(states, labels);
-        tabs.forEach((t, i) => t.setAttribute('aria-pressed', selected === i - 1));
-        group.forEach((option, i) => (option.hidden = selected >= 0 && selected !== i));
-        const { surface } =
-          selected < 0 ? B.compare(states, labels) : B.draw(states[selected], 'direction');
-        surface.setAttribute('role', 'img');
-        surface.setAttribute(
+        for (const input of choices.querySelectorAll('[aria-invalid]')) {
+          input.removeAttribute('aria-invalid');
+          input.removeAttribute('aria-describedby');
+        }
+        const changed = !proof || selected !== target;
+        if (changed) {
+          const next = target < 0 ? B.compare(states, labels) : B.draw(states[target], 'direction');
+          if (proof) proof.surface.width = proof.surface.height = 1;
+          proof = next;
+          selected = target;
+          tabs.forEach((t, i) => t.setAttribute('aria-pressed', selected === i - 1));
+          group.forEach((option, i) => (option.hidden = selected >= 0 && selected !== i));
+        } else if (edited && selected < 0) {
+          proof.rename(labels);
+        }
+        preview.setAttribute(
           'aria-label',
           states[0].value.name +
             ' comparison. ' +
@@ -809,44 +834,37 @@
             '. ' +
             states[0].value.headline
         );
-        // Downsample deliberately when several posters share a phone screen.
-        const preview = AuraDraw.canvas(1, 1);
-        resize = () => {
-          const stage = $('round-art'),
-            room = stage.clientWidth;
-          if (!room) return;
-          const ratio = surface.width / surface.height;
-          const w = Math.min(room, Math.round(innerHeight * 0.565 * ratio));
-          preview.style.width = w + 'px';
-          preview.width = Math.round(w * Math.min(devicePixelRatio || 1, 3));
-          preview.height = Math.round(preview.width / ratio);
-          downsample(surface, preview);
-        };
-        preview.setAttribute('role', 'img');
-        preview.setAttribute('aria-label', surface.getAttribute('aria-label'));
-        $('round-art').replaceChildren(preview);
-        resize();
-        if (last) last.width = 1;
-        last = surface;
-        note.textContent = labels.length + ' directions on a matching poster and card';
+        const help = 'Rename a direction or open it to edit the board.';
+        note.classList.remove('problem');
+        if (note.textContent !== help) note.textContent = help;
         save.disabled = false;
+        if (changed || (edited && selected < 0)) resize();
       } catch (e) {
+        if (edited) {
+          edited.setAttribute('aria-invalid', 'true');
+          edited.setAttribute('aria-describedby', note.id);
+        } else {
+          choices.querySelector('[aria-invalid]')?.focus();
+        }
+        note.classList.add('problem');
         note.textContent = e.message;
         save.disabled = true;
       }
     }
     dialog.showModal();
-    paint();
+    paint(-1);
+    refresh.observe(stage);
     let busy = false;
     dialog.oncancel = (e) => {
       if (busy) e.preventDefault();
     };
     dialog.onclose = () => {
       for (const s of states)
-        for (const asset of Object.values(s.assets)) if (asset.face) document.fonts.delete(asset.face);
-      window.removeEventListener('resize', refresh);
-      if (last) last.width = last.height = 1;
-      $('round-art').replaceChildren();
+        for (const asset of Object.values(s.assets))
+          if (asset.face) document.fonts.delete(asset.face);
+      refresh.disconnect();
+      if (proof) proof.surface.width = proof.surface.height = 1;
+      stage.replaceChildren();
       choices.replaceChildren();
       views.replaceChildren();
       save.onclick = dialog.onclose = dialog.oncancel = null;
@@ -855,12 +873,14 @@
       const controls = dialog.querySelectorAll('button,input');
       controls.forEach((el) => (el.disabled = true));
       busy = true;
+      note.classList.remove('problem');
       note.textContent = 'Preparing proofs…';
       try {
         const entries = await AuraExport.studyPack(states, labels);
         download(await AuraExport.zip(entries), P.slug(states[0].value.name) + '-directions.zip');
         note.textContent = 'ZIP ready. Extract it to open the viewer.';
       } catch (e) {
+        note.classList.add('problem');
         note.textContent = e.message;
       } finally {
         busy = false;
@@ -960,9 +980,9 @@
         message(e);
       }
     };
-    new ResizeObserver(fit).observe($('stage'));
     await load(P.templates(true));
     if (location.hash === '#overtone') await tryDemo();
+    new ResizeObserver(fit).observe($('stage'));
     document.documentElement.dataset.ready = 'true';
   }
   window.auraReady = start();

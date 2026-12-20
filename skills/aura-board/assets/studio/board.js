@@ -337,21 +337,29 @@
     }
     return out;
   }
-  function comparison(c, entries) {
-    const paper = '#E8E6E2',
-      ink = '#191920',
-      w = entries.length * 776 + 72,
-      h = 1530;
-    box(c, 0, 0, w, h, paper);
-    for (const [i, { design: d, label: name }] of entries.entries()) {
-      const x = 52 + i * 776,
-        y = 132,
-        W = 744;
-      const cap = { family: 'DM Sans', weight: 600 };
-      label(c, String.fromCharCode(65 + i) + '   /   ' + name, cap, x, 51, W, 48, ink, {
+  // Names occupy their own band above the artwork. Reuse the posters and
+  // tickets when the reviewer edits a label.
+  function comparisonNames(c, names) {
+    box(c, 0, 0, c.canvas.width, 120, '#E8E6E2');
+    const cap = { family: 'DM Sans', weight: 600 };
+    names.forEach((name, i) => {
+      const line = String.fromCharCode(65 + i) + '   /   ' + name;
+      label(c, line, cap, 52 + i * 776, 51, 744, 48, '#191920', {
         size: 41,
         spacing: -0.015,
       });
+    });
+  }
+  function comparison(c, entries) {
+    box(c, 0, 0, c.canvas.width, c.canvas.height, '#E8E6E2');
+    comparisonNames(
+      c,
+      entries.map((entry) => entry.label)
+    );
+    for (const [i, { design: d }] of entries.entries()) {
+      const x = 52 + i * 776,
+        y = 132,
+        W = 744;
       d.report.regions.push({ name: 'poster', x, y, width: W, height: 770 });
       cut(c, x, y, W, 770, () => poster(c, d, W, 770));
       d.report.regions.push({ name: 'card', x: x + 44, y: 1052, width: W - 88, height: 285 });
@@ -368,9 +376,10 @@
       design: design(state, state.value.style, report),
       label: labels[i],
     }));
-    comparison(surface.getContext('2d', { alpha: false }), entries);
+    const ctx = surface.getContext('2d', { alpha: false });
+    comparison(ctx, entries);
     report.issues = [...report.issues];
-    return { surface, report };
+    return { surface, report, rename: (names) => comparisonNames(ctx, names) };
   }
   function draw(state, kind, style = state.value.style, target) {
     if (!Object.hasOwn(formats, kind)) throw Error('Unknown size.');

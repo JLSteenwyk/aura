@@ -229,20 +229,17 @@
       <div id="notes"></div>
     </dialog>
     <dialog id="round" aria-labelledby="round-title">
-      <div class="row head">
-        <h2 id="round-title">Compare saved directions</h2>
-        <button class="close" aria-label="Close">×</button>
+      <div class="round-toolbar">
+        <h2 id="round-title">Compare directions</h2>
+        <div id="round-views" class="segment" role="group" aria-label="Inspect a direction"></div>
+        <div class="round-actions">
+          <button id="round-download" type="button" class="primary">Export ZIP</button>
+          <button class="close" aria-label="Close">×</button>
+        </div>
       </div>
-      <p class="hint">
-        Name the directions for review. Open a study to keep working on it, or export all the proofs.
-      </p>
-      <div id="round-views" class="segment" role="group" aria-label="Inspect a direction"></div>
       <div id="round-art"></div>
       <div id="round-choices"></div>
-      <div class="row round-actions">
-        <span id="round-note" role="status"></span>
-        <button id="round-download" type="button" class="primary">Export ZIP</button>
-      </div>
+      <p id="round-note" class="hint" role="status"></p>
     </dialog>
     <dialog id="download" aria-labelledby="export-title">
       <div class="row head">

@@ -886,56 +886,88 @@ dialog :is(td, th):first-child {
   color: var(--violet);
 }
 #round {
-  max-width: min(94vw, 1080px, 124svh);
-  padding: 20px 25px;
+  max-width: min(94vw, 1080px, max(742px, 108svh));
+  height: min(870px, 61vw + 193px);
+  max-height: 94svh;
+  padding: 16px 20px;
+}
+#round[open] {
+  display: grid;
+  grid-template-rows: auto minmax(145px, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+}
+.round-toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.round-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+#round-views {
+  width: fit-content;
+}
+#round-views button {
+  min-width: 44px;
+}
+#round-download {
+  justify-self: end;
+  white-space: nowrap;
 }
 #round-art {
-  display: grid;
-  place-items: center;
-  min-height: 70px;
+  position: relative;
   background: #e8e6e2;
-  margin-block: 17px;
+  min-width: 0;
 }
 #round-art canvas {
+  position: absolute;
+  inset: 0;
+  margin: auto;
   width: auto;
-  max-height: 57svh;
+  height: auto;
   max-width: 100%;
+  max-height: 100%;
 }
 #round-choices {
   display: flex;
-  justify-content: space-around;
-  gap: 10px;
+  width: min(100%, max(604px, var(--proof-width, 100%)));
+  margin-inline: auto;
+  justify-content: center;
+  gap: 12px;
 }
 .round-option {
   display: flex;
   gap: 8px;
-  max-width: 30%;
+  flex: 1 1 0;
+  max-width: 328px;
   align-items: center;
   min-width: 0;
 }
-.round-option button,
-.round-actions button {
+.round-option button {
   white-space: nowrap;
 }
-.round-actions {
-  border-top: 1px solid var(--line);
-  padding-top: 13px;
-  margin-top: 15px;
-  color: var(--muted);
-  font-size: 13px;
+#round-note {
+  margin: 0;
+  text-align: center;
+}
+#round-note.problem {
+  color: #9e2817;
 }
 @media (max-width: 820px) {
-  #round-choices {
-    flex-direction: column;
-  }
-  .round-option {
-    max-width: none;
-  }
   #round {
-    padding: 14px;
+    padding: 13px;
   }
-  .round-actions button {
-    padding: 9px 10px;
+  #round[open] {
+    gap: 10px;
+  }
+  #round-download,
+  .round-option button {
+    padding: 8px 10px;
   }
   #chooseStudies {
     width: auto;
@@ -944,24 +976,47 @@ dialog :is(td, th):first-child {
     max-width: 200px;
   }
 }
+@media (max-width: 650px) {
+  #round {
+    height: min(710px, 105vw + 209px);
+  }
+  .round-toolbar {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: 'title title close' 'views export export';
+    gap: 8px 4px;
+  }
+  .round-actions {
+    display: contents;
+  }
+  #round-title {
+    grid-area: title;
+  }
+  #round-views {
+    grid-area: views;
+  }
+  #round-download {
+    grid-area: export;
+  }
+  .round-toolbar .close {
+    grid-area: close;
+  }
+  #round-choices {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .round-option {
+    max-width: none;
+    flex: auto;
+  }
+}
 @media (max-width: 350px) {
   #chooseStudies {
     font-size: 11px;
   }
-}
-#round-views {
-  margin: 12px auto 0;
-  width: fit-content;
-}
-#round-views button {
-  min-width: 44px;
-}
-#round-art {
-  margin-top: 10px;
-}
-#round-art canvas {
-  max-width: 100%;
-  height: auto;
+  #round-views button {
+    min-width: 39px;
+    padding-inline: 7px;
+  }
 }
 
 @media (max-width: 767px) {

@@ -419,6 +419,85 @@ class Editor(unittest.TestCase):
         )
         self.assertTrue(all(pos == -1 for pos in result.values()), result)
 
+    def test_direction_controls_and_preview_fit_together(self):
+        p = self.page
+        p.click("#overtone")
+        expect(p.locator("#round")).to_be_visible()
+        for width, height in [
+            (1440, 900),
+            (1280, 720),
+            (1024, 660),
+            (800, 720),
+            (680, 610),
+            (375, 667),
+            (320, 568),
+            (852, 393),
+        ]:
+            p.set_viewport_size({"width": width, "height": height})
+            for view in ("All directions", "View A"):
+                with self.subTest(width=width, height=height, view=view):
+                    p.get_by_role("button", name=view, exact=True).click()
+                    stats = p.evaluate("""async()=>{
+                      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+                      const el=document.querySelector('#round');
+                      const c=el.querySelector('canvas'), r=c.getBoundingClientRect();
+                      const actions=el.querySelectorAll('button,input');
+                      return {x:el.scrollWidth-el.clientWidth,y:el.scrollHeight-el.clientHeight,
+                        ratio:r.width/r.height*c.height/c.width, width:r.width,
+                        visible:[...actions].filter(a=>a.getClientRects().length).every(a=>{
+                          const b=a.getBoundingClientRect();
+                          return b.top>=0&&b.bottom<=innerHeight&&b.left>=0&&b.right<=innerWidth;
+                        })};
+                    }""")
+                    self.assertEqual((stats["x"], stats["y"]), (0, 0))
+                    self.assertTrue(stats["visible"])
+                    self.assertAlmostEqual(stats["ratio"], 1, delta=0.01)
+                    if (width, height, view) == (1280, 720, "All directions"):
+                        self.assertGreaterEqual(stats["width"], 700)
+
+    def test_direction_name_edits_match_a_fresh_render(self):
+        result = self.page.evaluate("""async()=>{
+          const states = await Promise.all(Object.values(AuraDemo).map(v=>AuraProject.prepare(v)));
+          states.forEach(s=>AuraProject.use(s));
+          const results=[];
+          for (const count of [2,3]){
+            const projects=states.slice(0,count);
+            const proof=AuraBoard.compare(projects,Object.keys(AuraDemo).slice(0,count));
+            const labels=['Encore','The last show','Fanfare'].slice(0,count);
+            const png=()=>proof.surface.toDataURL();
+            const before=png();
+            proof.rename(labels);
+            const after=png();
+            const clean=AuraBoard.compare(projects,labels).surface.toDataURL();
+            results.push([before!==after,after===clean]);
+          }
+          return results;
+        }""")
+        self.assertEqual(result, [[True, True], [True, True]])
+
+    def test_fix_invalid_direction_name_before_switching_views(self):
+        p = self.page
+        p.click("#overtone")
+        first = p.get_by_label("Direction A name")
+        first.fill(" HOUSE LIGHTS ")
+        save = p.locator("#round-download")
+        expect(save).to_be_disabled()
+        expect(first).to_have_attribute("aria-invalid", "true")
+        expect(p.locator("#round-note")).to_contain_text("different name")
+        p.get_by_role("button", name="View B").click()
+        expect(first).to_be_focused()
+        expect(p.get_by_role("button", name="All directions")).to_have_attribute(
+            "aria-pressed", "true"
+        )
+        first.fill("Sound field")
+        expect(save).to_be_enabled()
+        expect(p.locator("#round-choices [aria-invalid]")).to_have_count(0)
+        expect(p.locator("#round-art canvas")).to_have_attribute(
+            "aria-label", re.compile("Sound field")
+        )
+        p.get_by_role("button", name="View B").click()
+        expect(p.locator("#round-choices input:visible")).to_have_value("House lights")
+
     def test_study_demo_and_combined_previews(self):
         p = self.page
         p.goto((STUDIO / "index.html").as_uri() + "?review=1#overtone")

@@ -11,6 +11,7 @@ The Foldline board and the small-logo raster were rebuilt from an extracted kit.
 ## Board Studio checks
 
 - The [editor tests](test_board.py) open a fresh offline browser, load a logo, illustration and face, import evidence, edit a color, undo and redo, save a project, start again and reopen the selected files. They exercise keyboard controls and narrow screens, compare the master's six regions against the individual renderings and inspect the actual browser ZIP contents.
+- The comparison window is checked with the full set and an individual study from 320 × 568 to 1440 × 900, including short laptop screens. Editing the labels must produce the same PNG as drawing the full comparison again. Duplicate names keep export disabled until corrected.
 - Two and three project comparisons check copy consistency and reject duplicate proofs. The tests confirm a selected file can be reopened separately. A requested byte ceiling, an invalid path or a changed source fingerprint must stop delivery without leaving a partial folder.
 - The [custom layout tests](test_studio.py) check stretched images on the master and explicit lettering samples on multiple artboards. Transformed text, gradient grounds and photos still require inspection. The optional accessibility run covers the editor, project comparison, export controls and viewer.
 - The [installer tests](test_install.py) exercise a verified upgrade, local edits, an interrupted update and readback. They use disposable copies only.
