@@ -1,0 +1,103 @@
+{
+  "panels": [
+    {
+      "index": 1,
+      "label": "Signature",
+      "x": 22,
+      "y": 20,
+      "width": 688,
+      "height": 387,
+      "pixelSize": [
+        1376,
+        774
+      ]
+    },
+    {
+      "index": 2,
+      "label": "Campaign",
+      "x": 730,
+      "y": 20,
+      "width": 688,
+      "height": 387,
+      "pixelSize": [
+        1376,
+        774
+      ]
+    },
+    {
+      "index": 3,
+      "label": "Type",
+      "x": 22,
+      "y": 427,
+      "width": 688,
+      "height": 387,
+      "pixelSize": [
+        1376,
+        774
+      ]
+    },
+    {
+      "index": 4,
+      "label": "Color and overprint",
+      "x": 730,
+      "y": 427,
+      "width": 688,
+      "height": 387,
+      "pixelSize": [
+        1376,
+        774
+      ]
+    },
+    {
+      "index": 5,
+      "label": "A booklet, sample card and ticket",
+      "x": 22,
+      "y": 834,
+      "width": 688,
+      "height": 387,
+      "pixelSize": [
+        1376,
+        774
+      ]
+    },
+    {
+      "index": 6,
+      "label": "Digital application",
+      "x": 730,
+      "y": 834,
+      "width": 688,
+      "height": 387,
+      "pixelSize": [
+        1376,
+        774
+      ]
+    }
+  ],
+  "source": "board.html",
+  "width": 1440,
+  "scale": 2.0,
+  "browser": "156.0.8078.4",
+  "loadedFonts": [
+    [
+      "Fraunces",
+      "100 900",
+      "normal"
+    ],
+    [
+      "Fraunces",
+      "100 900",
+      "italic"
+    ],
+    [
+      "DM Sans",
+      "100 1000",
+      "normal"
+    ],
+    [
+      "IBM Plex Mono",
+      "400",
+      "normal"
+    ]
+  ],
+  "notices": []
+}

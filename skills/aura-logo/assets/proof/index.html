@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Aura · Logo proof</title>
+<link rel="stylesheet" href="proof.css">
+<script src="demo.js" defer></script><script src="proof.js" defer></script>
+</head>
+<body>
+<header><div class="stamp"><svg aria-hidden="true" width="36" height="34" viewBox="0 0 96 90"><path fill="currentColor" fill-rule="evenodd" d="M48 2C63 2 72 18 81 32C90 46 100 62 90 77C80 91 65 86 48 86C27 86 11 92 4 74C-3 58 8 42 17 29C27 14 33 2 48 2ZM48 27C42 27 39 32 34 40C28 49 26 54 30 60C33 65 40 64 48 64C57 64 62 65 66 59C70 54 67 47 62 39C57 31 55 27 48 27Z"/></svg>Aura</div>
+<div class="code wide">Logo proof &nbsp; / &nbsp; 01</div><a href="#reading">Read the proof ↓</a></header>
+<main>
+<div class="intro"><h1>At small sizes</h1><p>When does the narrowest gap close? Compare two marks in the same square. Start at normal zoom, then inspect the pixels.</p></div>
+<noscript>Enable JavaScript to use this local proof.</noscript>
+<div class="tools">
+<div class="sizes" role="group" aria-label="Size to inspect">
+<label for="size">Test size</label>
+<input type="range" id="size" min="12" max="64" step="1" value="16"><output for="size" id="size-label">16 px</output>
+<div class="pills">
+<button type="button" data-size="16" aria-pressed="true">16</button>
+<button type="button" data-size="24" aria-pressed="false">24</button>
+<button type="button" data-size="32" aria-pressed="false">32</button>
+</div></div>
+<div class="paper" role="group" aria-label="Proof background">
+<label for="color">Surface</label>
+<button type="button" data-paper="#fff5df" aria-label="Oat" aria-pressed="true"></button>
+<button type="button" data-paper="#ffffff" aria-label="White" aria-pressed="false"></button>
+<button type="button" data-paper="#241e32" aria-label="Ink" aria-pressed="false"></button>
+<input id="color" value="#fff5df" type="color" aria-label="Custom surface">
+<span id="color-label" class="code">#FFF5DF</span></div>
+</div>
+<div id="cards"></div>
+<div class="actions"><div class="left"><button id="demo" class="link">Restore Foldline</button><button class="link" id="name">Try the full name</button></div><button id="save" class="solid" disabled>Save proof PNG ↓</button></div>
+<p id="msg" role="status">Preparing the Foldline example…</p>
+<section id="reading" aria-labelledby="how">
+<h2 id="how">Read the proof</h2>
+<div><h3>At a glance</h3><p>The top strip shows live images fitted inside square boxes at 16, 24, 32 and 64 CSS pixels. A long name must fit the same width. Set your browser to 100% zoom and check your actual device.</p></div>
+<div><h3>Under the lens</h3><p>The lower pair shows a separate 1× raster at your chosen size and a magnification of those same pixels. Compare the vertical gap in Foldline’s two Fs at 16 px. Font rendering, display density and placement can change the result.</p></div>
+<div><h3>Bring your own</h3><p>Use a self-contained, static SVG, PNG, JPEG or WebP file. For one logo, clear the other slot. Supply a reversed master to test it on dark surfaces. The proof preserves the artwork, including any padding. Files stay in this tab.</p></div>
+</section>
+</main>
+<footer><span>Foldline is a fictional printer.</span><span>A screen check cannot set a production minimum.</span></footer>
+<template id="card">
+<section class="card">
+<div class="head"><h2><span class="flag"></span><span class="filename"></span></h2>
+<div class="pick"><button type="button" class="choose">Choose file</button><button type="button" class="clear link">Clear</button>
+<input type="file" hidden accept="image/svg+xml,image/png,image/jpeg,image/webp"></div></div>
+<div class="filled">
+<div class="strip"></div>
+<div class="pair">
+<figure><div class="well"><canvas class="actual" width="16" height="16" role="img"></canvas></div><figcaption></figcaption></figure>
+<figure><div class="well"><canvas class="zoom" width="16" height="16" role="img"></canvas></div><figcaption></figcaption></figure>
+</div></div>
+<p class="blank" hidden>Choose a second file to compare.</p>
+</section>
+</template>
+</body>
+</html>

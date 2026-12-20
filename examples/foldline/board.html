@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foldline · Identity proof</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="board.css">
+<body><main data-board aria-label="Foldline, a fictional two-ink print shop">
+<section class="open paper" data-panel="Signature">
+  <img src="art/foldline-reverse.svg" alt="Foldline">
+</section>
+<section class="statement paper" data-panel="Campaign">
+  <img class="mark" src="art/mark.svg" alt="Foldline">
+  <span class="label">Open press&nbsp; /&nbsp; No. 01</span>
+  <h1>Two inks.<br><em>Three<br>colors.</em></h1>
+  <div class="hero-flower"><img src="art/flower.svg" alt="A third, dark color appears where pine leaves overlap coral petals."></div>
+  <div class="schedule">Saturday&nbsp; 10:30&nbsp; /&nbsp; Studio 4</div>
+</section>
+<section class="specimen" data-panel="Type">
+  <div class="row bar"><span class="label">Type specimen</span><img class="mini" src="art/mark.svg" alt="Foldline"></div>
+  <div class="display">Aa<em>&amp;</em></div>
+  <article><div class="label">01&nbsp; /&nbsp; Display</div><h2>Fraunces</h2>
+  <div class="label">02&nbsp; /&nbsp; Reading</div><p>DM Sans</p>
+  <div class="label">03&nbsp; /&nbsp; Details</div><div class="mono">IBM Plex Mono</div></article>
+  <footer class="row"><p>Make a little noise on paper.</p><div class="label">0123456789&nbsp; ?!</div></footer>
+</section>
+<section class="inks paper" data-panel="Color and overprint">
+  <div class="row bar"><span class="label">Ink &amp; paper</span><span class="label">02 inks&nbsp; /&nbsp; 01 stock</span></div>
+  <div class="screen riso" role="img" aria-label="Two overlapping circular swatches demonstrate a simulated third color"><i></i><i></i></div>
+  <span class="registration left"></span><span class="registration right"></span>
+  <footer class="row"><div>Pine<span>#0C3F32</span></div><div>Oat<span>#FFF5DF</span></div><div>Coral<span>#FC5B42</span></div></footer>
+</section>
+<section class="desk paper" data-panel="A booklet, sample card and ticket">
+  <div data-piece="cover"></div>
+  <div data-piece="card"></div>
+  <div data-piece="ticket"></div>
+</section>
+<section class="online paper" data-panel="Digital application">
+  <div class="browser"><div class="chrome"><i></i><i></i><i></i></div>
+  <iframe inert tabindex="-1" title="Foldline ink demo, desktop preview" src="shop.html"></iframe></div>
+  <div class="mobile"><iframe inert tabindex="-1" title="Foldline ink demo, phone preview" src="shop.html"></iframe></div>
+</section>
+</main>
+<script src="objects.js"></script>
+<script src="paper.js"></script>
+<script>
+function fitScreens(){
+  document.querySelectorAll('iframe').forEach(frame=>{
+    const style=getComputedStyle(frame.parentElement)
+    const w=parseFloat(style.width)-parseFloat(style.borderLeftWidth)-parseFloat(style.borderRightWidth)
+    frame.style.transform='scale('+w/frame.offsetWidth+')'
+  })
+}
+const screenObserver=new ResizeObserver(fitScreens)
+document.querySelectorAll('.browser,.mobile').forEach(el=>screenObserver.observe(el))
+addEventListener('resize',fitScreens)
+addEventListener('load',fitScreens)
+fitScreens()
+</script>
+</body></html>

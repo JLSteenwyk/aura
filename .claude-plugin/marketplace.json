@@ -1,0 +1,12 @@
+{
+  "name": "aura",
+  "owner": {"name": "Aura"},
+  "metadata": {"description": "Local brand identity tools and design skills."},
+  "plugins": [
+    {
+      "name": "aura",
+      "source": "./",
+      "description": "Design and use brand identities from a brief, a website or existing files."
+    }
+  ]
+}

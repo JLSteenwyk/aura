@@ -1,0 +1,61 @@
+{
+  "brand": "foldline",
+  "edition": "2",
+  "scope": "counter",
+  "findings": [
+    {
+      "token": "counter.badge",
+      "at": "Pickup slip, collection number",
+      "method": "source",
+      "value": "#FC5B42",
+      "decision": "pickup",
+      "expected": "#0C3F32",
+      "status": "deviation",
+      "reason": "inspect value or unit mismatch"
+    },
+    {
+      "token": "role.surface",
+      "at": "Pickup slip, paper",
+      "method": "source",
+      "value": "#FFF5DF",
+      "decision": "identity",
+      "expected": "#FFF5DF",
+      "status": "pass",
+      "reason": "exact value match"
+    },
+    {
+      "token": "color.pine",
+      "at": "JPEG preview, bottom left",
+      "method": "approximate",
+      "value": "#0D3E34",
+      "decision": "identity",
+      "expected": "#0C3F32",
+      "status": "unverified",
+      "reason": "approximate evidence"
+    },
+    {
+      "token": "campaign.blue",
+      "at": "Archive announcement, title",
+      "method": "computed",
+      "value": "#3659E6",
+      "decision": null,
+      "expected": null,
+      "status": "unverified",
+      "reason": "no approved baseline"
+    }
+  ],
+  "notSampled": [
+    "color.coral",
+    "color.oat",
+    "duration.press",
+    "font.label",
+    "font.text",
+    "font.title",
+    "line.reading",
+    "role.accent",
+    "role.copy",
+    "role.ink",
+    "space.unit",
+    "weight.text"
+  ]
+}

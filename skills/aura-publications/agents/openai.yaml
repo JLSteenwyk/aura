@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Publications"
+  short_description: "Design reports and editorial brand applications"
+  default_prompt: "Use $aura-publications to design a report cover and interior spread that carry the brand through dense information."

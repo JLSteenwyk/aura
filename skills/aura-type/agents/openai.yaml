@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Typography"
+  short_description: "Set a brand type system with real text"
+  default_prompt: "Use $aura-type to set my real content in a type specimen, including a phone layout and a fallback test."

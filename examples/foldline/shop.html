@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foldline · Two-ink proofing studio</title>
+<link rel="stylesheet" href="base.css">
+<style>
+body{max-width:1680px;margin:auto;padding:0 5vw}
+header{padding:2.4vw 0;border-bottom:1px solid}
+header img{width:clamp(120px,14vw,242px)}
+header nav{display:flex;gap:3vw;align-items:center}
+nav a{text-decoration:none;font-size:clamp(1rem,1.55vw,1.5rem)}
+a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.12fr 1fr;gap:3vw;align-items:center;padding:4.4vw 0}
+h1{font-size:clamp(3.2rem,8.6vw,9.5rem);margin:.19em 0 .25em}
+p{font-size:clamp(1rem,1.7vw,1.8rem);line-height:1.36;max-width:33ch}
+.label{font-size:clamp(.72rem,1.25vw,1.14rem);letter-spacing:.065em}
+.control{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:2.5vw}
+button{padding:.75em 1.3em;background:transparent;color:inherit;font:500 clamp(1rem,1.5vw,1.5rem) var(--text);cursor:pointer;border:1px solid;border-radius:10em}
+[aria-pressed=true]{background:var(--pine);color:var(--oat);border-color:var(--pine);font-weight:730}
+[aria-pressed=true]:focus-visible{outline-color:var(--pine)}
+button:hover{box-shadow:0 0 0 2px var(--pine)}
+.proof{aspect-ratio:1;position:relative;background:#f6e9c9;overflow:hidden;isolation:isolate;container-type:inline-size;box-shadow:0 1px 0 #19231c33}
+.proof img{position:absolute;left:3.5%;top:2%;width:92%;mix-blend-mode:multiply}
+.registration{top:6%;left:6%}
+.registration:last-child{left:auto;right:6%;top:auto;bottom:6%}
+.note{border-block:1px solid;padding:2.7vw 0;display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+h2{font-size:clamp(2rem,4.6vw,5.7rem);letter-spacing:-.04em}
+footer{padding:2rem 0 3rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+@media(prefers-reduced-motion:no-preference){.proof img{transition:opacity var(--duration-press) ease-out}}
+@media(max-width:680px){
+ body{padding:0 6vw}header{padding:1.3rem 0}.hero,.note{display:block;padding:2rem 0}
+ .control{margin-top:1.4rem;gap:.4rem}button{padding:.57em .84em}
+ h1{font-size:clamp(2.75rem,15vw,6rem)}h2{margin-bottom:.6em}.proof{margin-top:1.75rem}
+ nav a:first-child{display:none}.label{font-size:.8rem}header img{width:36vw}
+}
+@media(max-width:370px){button{padding:.62em}}
+</style>
+<body id="top">
+<header class="row"><img src="art/foldline.svg" alt="Foldline"><nav><a href="#test">Try the inks</a><a href="#visit">Visit the press ↘</a></nav></header>
+<main>
+<div class="hero" id="test">
+<div>
+<div class="label">Print studio &nbsp; / &nbsp; Open press</div>
+<h1>Two inks.<br><em>Three colors.</em></h1>
+<p>Print one layer over another. See what happens where they meet.</p>
+<div class="control" role="group" aria-label="Ink layers">
+<button data-ink="0" aria-pressed="false">Pine</button>
+<button data-ink="1" aria-pressed="false">Coral</button>
+<button data-ink="2" aria-pressed="true">Both inks</button>
+</div></div>
+<figure class="proof riso" role="img" aria-label="A coral flower with pine leaves and a darker center where both inks meet.">
+<span class="registration"></span>
+<img src="art/plate-pine.svg" alt=""><img src="art/plate-coral.svg" alt="">
+<span class="registration"></span></figure>
+</div>
+<div class="note" id="visit"><h2>Pull a proof.</h2><p>Try the real inks at our Saturday open press. Bring a sketch to Studio 4 at 10:30. A screen can only approximate the printed color.</p></div>
+</main>
+<footer><span>Foldline · Fictional workshop</span><a href="#top">Back to the inks ↑</a></footer>
+<script src="paper.js"></script>
+<script>
+const controls=[...document.querySelectorAll('[data-ink]')], proof=document.querySelector('.proof')
+const desc=['A pine-green stem, leaves and flower center.','A ring of coral petals.','A coral flower with pine leaves and a darker center where both inks meet.']
+controls.forEach((item,i)=>item.addEventListener('click',()=>{
+  controls.forEach(button=>button.setAttribute('aria-pressed',button===item))
+  proof.querySelectorAll('img').forEach((layer,n)=>layer.style.opacity=i===2||n===i?1:0)
+  proof.setAttribute('aria-label',desc[i])
+}))
+</script>
+</body></html>

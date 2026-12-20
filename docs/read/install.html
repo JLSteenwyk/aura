@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install Aura · Aura</title>
+<link rel="icon" href="../../brand/mark.svg">
+<link rel="stylesheet" href="../aura.css"><link rel="stylesheet" href="../read.css">
+</head>
+<body id="top">
+<a class="skip" href="#text">Skip to text</a>
+<header class="page rail">
+<a href="../../Start-here.html" class="stamp"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Studio"><a href="setup.html">Guide</a><a href="../../Start-here.html#work">Examples</a><a href="../../Start-here.html#skills">Skills</a><a href="research.html">Research</a></nav>
+<a href="../../Start-here.html" class="setup">← Studio</a>
+</header>
+<main class="page reader">
+<aside class="side"><div class="pin"><div class="label">Studio notes</div><nav aria-label="On this page" class="page-toc"><a href="#first-project">First project</a></nav><div class="doc-links"><a class="doc-action" href="../../Start-here.html#brief">Build a brief ↗</a></div></div></aside>
+<article id="text">
+<h1 id="install-aura">Install Aura</h1>
+<p>Unzip one archive first. Open the extracted <code>Aura</code> folder for the full kit or <code>Aura-skills</code> for the skills-only copy. The 28 folders in <code>skills/</code> contain one project guide and 27 specialists. Each works independently. Use the main <code>aura</code> folder to get the shared reference notes and optional command-line tools.</p>
+<p>From this folder in Terminal, inspect the plan, then install. Python 3.9 or later suffices for the installer. There are no package downloads.</p>
+<pre tabindex="0"><code class="language-sh">python3 tools/install.py --dry-run
+python3 tools/install.py
+</code></pre>
+<p>The installer writes to <code>$CODEX_HOME/skills</code> or <code>~/.codex/skills</code> when that variable is unset. Choose the directory your host reads with <code>--dest</code>. Existing, identical folders are skipped. If a selected folder differs, the whole install stops before copying. Back up and compare your edits, or use a separate folder. There is no automatic overwrite.</p>
+<p>For a smaller selection, run this instead of the full install.</p>
+<pre tabindex="0"><code class="language-sh">python3 tools/install.py --list
+python3 tools/install.py --skill aura --skill aura-board --skill aura-guidelines
+</code></pre>
+<p>You can also copy any skill folder intact into a configured <a href="https://agentskills.io/specification">Agent Skills</a> directory. For a direct <a href="https://code.claude.com/docs/en/skills">Claude Code</a> install, choose <code>--dest &quot;$HOME/.claude/skills&quot;</code>. Use one copy per host. Reload the host or open a new session if the skills do not appear.</p>
+<h2 id="first-project">First project</h2>
+<p>Use <code>$aura</code> in Codex, or <code>/aura</code> in a direct Claude Code installation. Ask for one job with <code>$aura-board</code> or an equivalent specialist. For example, paste this in a chat with the skills available.</p>
+<blockquote>
+<p>$aura I have a name and a folded-paper logo for a print studio. Keep the logo intact. Interview me about our first customers, show me two or three visual directions on a poster and a ticket, and wait for my choice before making the board.</p>
+</blockquote>
+<p>The agent reads the supplied project files. Point it to the intended folder or public URL. For each subsequent session, keep that brand's record with its artwork. The <a href="tools.html">tool guide</a> covers optional Python and browser tools. The portable skills archive omits the gallery, examples and test suite.</p>
+<p>To remove a direct installation, move only the Aura directories you added out of the selected skills folder and reload your host. Keep your project work separate.</p>
+
+<div class="closing"><a href="../../INSTALL.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</article>
+</main>
+<footer class="page rail"><a class="stamp" href="../../Start-here.html"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Footer"><a href="install.html">Install</a><a href="testing.html">Testing</a><a href="credits.html">Credits</a></nav>
+</footer>
+</body>
+</html>

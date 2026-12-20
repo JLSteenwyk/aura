@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Extraction"
+  short_description: "Recover identity evidence from a site or file set"
+  default_prompt: "Use $aura-extract to document this brand from its public website and supplied materials. Show me what is confirmed, observed and unknown."

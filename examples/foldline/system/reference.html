@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foldline · approved / project</title><link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4% 6% 8%;max-width:80rem;font:100%/1.45 system-ui;color:#282527;background:#faf9f7}
+h1{font:normal clamp(2rem,7vw,5.8rem)/1 Georgia,serif;margin:1rem 0;letter-spacing:-.045em}h2{margin-top:2.5rem;font-size:1.15rem}
+article{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1rem 0;border-top:1px solid #c5c3bd;align-items:center}
+code,div,span,strong{overflow-wrap:anywhere}i{display:block;width:100%;height:3em;box-shadow:inset 0 0 0 1px #7774}
+small{display:block;font-size:.88rem;margin:.3rem 0;color:#585350}.example{padding:1rem;font-size:1.4rem}
+@media(max-width:560px){article{grid-template-columns:1fr}}
+</style><body><header>approved / project · 2</header><h1>Foldline</h1>
+<p>Values in this edition. Local font availability may change specimens. Pair checks cover declared solid sRGB colors only.</p><h2>Roles and values</h2>
+<article><div><strong>Coral ink</strong><small>color.coral · supplied · approved here</small></div><div><i style="background:var(--color-coral)"></i><code>&quot;#FC5B42&quot;</code></div></article>
+<article><div><strong>Oat paper</strong><small>color.oat · supplied · approved here</small></div><div><i style="background:var(--color-oat)"></i><code>&quot;#FFF5DF&quot;</code></div></article>
+<article><div><strong>Pine ink</strong><small>color.pine · supplied · approved here</small></div><div><i style="background:var(--color-pine)"></i><code>&quot;#0C3F32&quot;</code></div></article>
+<article><div><strong>Proof control response</strong><small>duration.press · proposed · approved here</small></div><div><code>{
+  &quot;value&quot;: 220,
+  &quot;unit&quot;: &quot;ms&quot;
+}</code></div></article>
+<article><div><strong>Job numbers</strong><small>font.label · proposed · approved here</small></div><div><span style="font-family:var(--font-label);font-size:1.55em">Foldline · 01239</span><br><code>[
+  &quot;IBM Plex Mono&quot;,
+  &quot;monospace&quot;
+]</code></div></article>
+<article><div><strong>Instructions</strong><small>font.text · proposed · approved here</small></div><div><span style="font-family:var(--font-text);font-size:1.55em">Foldline · 01239</span><br><code>[
+  &quot;DM Sans&quot;,
+  &quot;Arial&quot;,
+  &quot;sans-serif&quot;
+]</code></div></article>
+<article><div><strong>Display headlines</strong><small>font.title · proposed · approved here</small></div><div><span style="font-family:var(--font-title);font-size:1.55em">Foldline · 01239</span><br><code>[
+  &quot;Fraunces&quot;,
+  &quot;Georgia&quot;,
+  &quot;serif&quot;
+]</code></div></article>
+<article><div><strong>Body leading</strong><small>line.reading · proposed · approved here</small></div><div><code>1.45</code></div></article>
+<article><div><strong>Decorative ink only</strong><small>role.accent → color.coral · proposed · approved here</small></div><div><i style="background:var(--role-accent)"></i><code>&quot;#FC5B42&quot;</code></div></article>
+<article><div><strong>Paragraphs and captions</strong><small>role.copy → role.ink → color.pine · proposed · approved here</small></div><div><i style="background:var(--role-copy)"></i><code>&quot;#0C3F32&quot;</code></div></article>
+<article><div><strong>Primary lettering</strong><small>role.ink → color.pine · proposed · approved here</small></div><div><i style="background:var(--role-ink)"></i><code>&quot;#0C3F32&quot;</code></div></article>
+<article><div><strong>Reading surface</strong><small>role.surface → color.oat · proposed · approved here</small></div><div><i style="background:var(--role-surface)"></i><code>&quot;#FFF5DF&quot;</code></div></article>
+<article><div><strong>Grid step</strong><small>space.unit · proposed · approved here</small></div><div><code>{
+  &quot;value&quot;: 8,
+  &quot;unit&quot;: &quot;px&quot;
+}</code></div></article>
+<article><div><strong>Text weight</strong><small>weight.text · proposed · approved here</small></div><div><code>500</code></div></article>
+<h2>Declared pair checks</h2>
+<article><div>Body on paper<small>text · 10.9317 to 1 · Pass at 4.5 to 1</small></div>
+        <div class="example" style="color:var(--role-copy);background:var(--role-surface)">Aa 0123</div></article>
+<article><div>Reverse lettering<small>text · 10.9317 to 1 · Pass at 4.5 to 1</small></div>
+        <div class="example" style="color:var(--role-surface);background:var(--role-ink)">Aa 0123</div></article></body></html>

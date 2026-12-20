@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Slides"
+  short_description: "Build a reusable branded presentation system"
+  default_prompt: "Use $aura-slides to create a branded slide template and test it with a title, a crowded example and a closing ask."

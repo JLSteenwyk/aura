@@ -1,0 +1,31 @@
+{
+  "brand":"Nightjar",
+  "edition":"Round 01",
+  "task":"You’re at a busy trailhead. Which dusk walk sign would you recognize from your ticket? Find the place and time. Tap a proof for detail.",
+  "primary":"Poster",
+  "secondary":"Ticket",
+  "directions":[
+    {
+      "name":"Last light",
+      "idea":"A bird crosses the last light above the trees. The landscape gives the invitation a specific place and mood.",
+      "cost":"The forest fades at pocket size. The ticket relies on the silhouette and moon.",
+      "primary":{"file":"proof/panel-01.png","alt":"Cream Nightjar lettering over a bird silhouetted against the moon and distant pines. Listen after dark. 18 May at 20:30, Pine Ridge."},
+      "secondary":{"file":"proof/panel-02.png","alt":"Nightjar ticket with a bird across an apricot moon. 18 May at 20:30, Pine Ridge."}
+    },
+    {
+      "name":"The call",
+      "idea":"The call becomes a black shape with repeated arcs. The same signal survives on a small ticket.",
+      "cost":"The location is less specific. The headline and directions have to carry the story.",
+      "primary":{"file":"proof/panel-03.png","alt":"Nightjar in black with a bird and radiating sound waves against acid yellow. Listen after dark. 18 May at 20:30, Pine Ridge."},
+      "secondary":{"file":"proof/panel-04.png","alt":"Nightjar ticket with a black bird and three arcs on yellow. 18 May at 20:30, Pine Ridge."}
+    },
+    {
+      "name":"Field notes",
+      "idea":"Two hatched feathers turn the walk into the first in a series of collectible field prints.",
+      "cost":"The fine marks reward close reading. At a distance the simplified feather has to do more work.",
+      "primary":{"file":"proof/panel-05.png","alt":"Nightjar in red over two hatched feathers on cream. Listen after dark. 18 May at 20:30, Pine Ridge."},
+      "secondary":{"file":"proof/panel-06.png","alt":"Nightjar ticket with one rust-red feather on cream paper. 18 May at 20:30, Pine Ridge."}
+    }
+  ],
+  "recommendation":{"number":2,"why":"The black bird and radiating call carry across both sizes with very little translation. I would test the ticket against the sign at the actual meeting point. If the invitation needs to sell the experience of dusk, I’d favor the landscape."}
+}

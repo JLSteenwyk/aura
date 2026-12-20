@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Creative directions"
+  short_description: "Compare visual concepts on identical content"
+  default_prompt: "Use $aura-directions to show me three genuinely different visual directions for this brief, then let me choose."

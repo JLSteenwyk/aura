@@ -1,0 +1,333 @@
+{
+  "format": "aura/1",
+  "id": "foldline",
+  "name": "Foldline",
+  "edition": "1",
+  "brief": {
+    "audience": "Independent event organizers ordering their first two-ink poster.",
+    "encounter": "A phone in the studio, then a pickup slip at the counter.",
+    "promise": "See the overlap of the two inks before ordering.",
+    "proof": "In this fictional example the shop supplies a physical swatch card.",
+    "constraints": [
+      "Retain the folded F.",
+      "Keep essential text in pine on oat or the reverse.",
+      "Use coral for expression, never for scheduling details."
+    ],
+    "avoid": [
+      "A guarantee that a screen matches the printed inks."
+    ],
+    "applications": [
+      "Swatch card",
+      "Workshop poster",
+      "Pickup slip",
+      "Order page"
+    ],
+    "questions": [
+      "Will a first-time buyer understand that the dark overlap is made by two inks?"
+    ]
+  },
+  "sources": {
+    "brief": {
+      "kind": "owner",
+      "locator": "Fictional owner brief, initial mark and inks",
+      "date": "2026-12-01"
+    },
+    "proof": {
+      "kind": "owner",
+      "locator": "Simulated design review, core system selected for the demonstration",
+      "date": "2026-12-01"
+    },
+    "desk": {
+      "kind": "owner",
+      "locator": "Simulated counter review, pickup materials only",
+      "date": "2026-12-01"
+    },
+    "layout": {
+      "kind": "study",
+      "locator": "Working design study, no customer research",
+      "date": "2026-12-01"
+    },
+    "site": {
+      "kind": "website",
+      "locator": "Sample shop page, phone width, announcement only",
+      "date": "2026-12-01"
+    }
+  },
+  "decisions": [
+    {
+      "id": "identity",
+      "source": "proof",
+      "scope": "project",
+      "state": "approved",
+      "note": "Earlier simulated colorway.",
+      "on": "2026-12-11",
+      "values": {
+        "color.pine": {
+          "type": "color",
+          "value": "#244537"
+        },
+        "color.oat": {
+          "type": "color",
+          "value": "#FFF5DF"
+        },
+        "color.coral": {
+          "type": "color",
+          "value": "#FC5B42"
+        },
+        "role.ink": {
+          "type": "color",
+          "value": "{color.pine}"
+        },
+        "role.surface": {
+          "type": "color",
+          "value": "{color.oat}"
+        },
+        "role.accent": {
+          "type": "color",
+          "value": "{color.coral}"
+        },
+        "role.copy": {
+          "type": "color",
+          "value": "{role.ink}"
+        },
+        "font.title": {
+          "type": "fontFamily",
+          "value": [
+            "Fraunces",
+            "Georgia",
+            "serif"
+          ]
+        },
+        "font.text": {
+          "type": "fontFamily",
+          "value": [
+            "DM Sans",
+            "Arial",
+            "sans-serif"
+          ]
+        },
+        "font.label": {
+          "type": "fontFamily",
+          "value": [
+            "IBM Plex Mono",
+            "monospace"
+          ]
+        },
+        "weight.text": {
+          "type": "fontWeight",
+          "value": 500
+        },
+        "space.unit": {
+          "type": "dimension",
+          "value": {
+            "value": 8,
+            "unit": "px"
+          }
+        },
+        "line.reading": {
+          "type": "number",
+          "value": 1.45
+        },
+        "duration.press": {
+          "type": "duration",
+          "value": {
+            "value": 220,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    {
+      "id": "pickup",
+      "source": "desk",
+      "scope": "counter",
+      "state": "approved",
+      "note": "Use the pickup badge only at the counter.",
+      "on": "2026-12-11",
+      "values": {
+        "counter.badge": {
+          "type": "color",
+          "value": "{role.ink}"
+        }
+      }
+    },
+    {
+      "id": "candidate",
+      "source": "layout",
+      "scope": "web",
+      "state": "pending",
+      "note": "Investigate the old announcement before reusing blue.",
+      "on": "2026-12-11",
+      "values": {
+        "campaign.blue": {
+          "type": "color",
+          "value": "#3659E6"
+        }
+      }
+    },
+    {
+      "id": "out",
+      "source": "brief",
+      "scope": "project",
+      "state": "declined",
+      "note": "Reject a script wordmark because the counter ticket needs quick recognition.",
+      "on": "2026-12-11",
+      "values": {}
+    }
+  ],
+  "tokens": {
+    "color.pine": {
+      "type": "color",
+      "value": "#244537",
+      "use": "Pine ink",
+      "origin": "supplied",
+      "source": "brief"
+    },
+    "color.oat": {
+      "type": "color",
+      "value": "#FFF5DF",
+      "use": "Oat paper",
+      "origin": "supplied",
+      "source": "brief"
+    },
+    "color.coral": {
+      "type": "color",
+      "value": "#FC5B42",
+      "use": "Coral ink",
+      "origin": "supplied",
+      "source": "brief"
+    },
+    "role.ink": {
+      "type": "color",
+      "value": "{color.pine}",
+      "use": "Primary lettering",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "role.surface": {
+      "type": "color",
+      "value": "{color.oat}",
+      "use": "Reading surface",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "role.accent": {
+      "type": "color",
+      "value": "{color.coral}",
+      "use": "Decorative ink only",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "role.copy": {
+      "type": "color",
+      "value": "{role.ink}",
+      "use": "Paragraphs and captions",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "font.title": {
+      "type": "fontFamily",
+      "value": [
+        "Fraunces",
+        "Georgia",
+        "serif"
+      ],
+      "use": "Display headlines",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "font.text": {
+      "type": "fontFamily",
+      "value": [
+        "DM Sans",
+        "Arial",
+        "sans-serif"
+      ],
+      "use": "Instructions",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "font.label": {
+      "type": "fontFamily",
+      "value": [
+        "IBM Plex Mono",
+        "monospace"
+      ],
+      "use": "Job numbers",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "weight.text": {
+      "type": "fontWeight",
+      "value": 500,
+      "use": "Text weight",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "space.unit": {
+      "type": "dimension",
+      "value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "use": "Grid step",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "line.reading": {
+      "type": "number",
+      "value": 1.45,
+      "use": "Body leading",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "duration.press": {
+      "type": "duration",
+      "value": {
+        "value": 220,
+        "unit": "ms"
+      },
+      "use": "Proof control response",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "counter.badge": {
+      "type": "color",
+      "value": "{role.ink}",
+      "use": "Collection number on the counter slip",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "campaign.blue": {
+      "type": "color",
+      "value": "#3659E6",
+      "use": "An old announcement, no evidence of system use",
+      "origin": "observed",
+      "source": "site"
+    }
+  },
+  "pairs": [
+    {
+      "id": "copy",
+      "fg": "role.copy",
+      "bg": "role.surface",
+      "role": "text",
+      "use": "Body on paper"
+    },
+    {
+      "id": "reverse",
+      "fg": "role.surface",
+      "bg": "role.ink",
+      "role": "text",
+      "use": "Reverse lettering"
+    },
+    {
+      "id": "badge",
+      "fg": "counter.badge",
+      "bg": "role.surface",
+      "role": "text",
+      "use": "Pickup badge"
+    }
+  ],
+  "assets": {}
+}

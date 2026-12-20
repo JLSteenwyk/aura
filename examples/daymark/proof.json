@@ -1,0 +1,17 @@
+{
+  "format": "aura/wrap/1",
+  "ground": "chalk",
+  "items": [
+    {
+      "angle": 0,
+      "demo": "Daymark / First Light",
+      "flat": "label-1.png"
+    },
+    {
+      "angle": 0,
+      "demo": "Daymark / Late Sun",
+      "flat": "label-2.png"
+    }
+  ],
+  "note": "Digital presentation. Confirm supplier dimensions and physical samples separately."
+}

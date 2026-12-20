@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aura · Asset kit · Aura</title>
+<link rel="icon" href="../../brand/mark.svg">
+<link rel="stylesheet" href="../aura.css"><link rel="stylesheet" href="../read.css">
+</head>
+<body id="top">
+<a class="skip" href="#text">Skip to text</a>
+<header class="page rail">
+<a href="../../Start-here.html" class="stamp"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Studio"><a href="setup.html">Guide</a><a href="../../Start-here.html#work">Examples</a><a href="../../Start-here.html#skills">Skills</a><a href="research.html">Research</a></nav>
+<a href="../../Start-here.html#aura-assets" class="setup">← Back to skill</a>
+</header>
+<main class="page reader">
+<aside class="side"><div class="pin"><div class="label">Skill / $aura-assets</div><nav aria-label="On this page" class="page-toc"><a href="#make-an-intentional-kit">Make an intentional kit</a><a href="#validate-the-handoff">Validate the handoff</a></nav><div class="doc-links"><a class="doc-action" href="../../examples/foldline/handoff/index.html">Inspect the counter kit ↗</a><a class="doc-action" href="../../Start-here.html#aura-assets">Get a prompt ↗</a></div></div></aside>
+<article id="text">
+<h1 id="aura-asset-kit">Aura · Asset kit</h1>
+<p>Start with the recipient and their actual uses. Identify the active version, source of truth, permitted variants, output sizes, backgrounds and production constraints. Work from a copy or new output folder. Preserve originals and maintain separate folders for each brand.</p>
+<h2 id="make-an-intentional-kit">Make an intentional kit</h2>
+<p>Inventory editable masters, approved derivatives, linked files, fonts, images, guidance, licenses and unresolved items. Check asset identity independently of its filename. Two identical names can hide different art. Two different names can be byte-identical. Deduplicate by content only when doing so preserves variant roles, links and credits.</p>
+<p>Choose formats for the target. Retain paths in vector marks and preserve an editable lettering source separately when permitted. Show positive, reverse and one-ink applications only when allowed. Avoid a combinatorial pile of speculative sizes. Give each file a purpose, for example <code>foldline-mark-reverse-32.png</code> for a specific dark placement. Include an index a recipient can understand without the design tool.</p>
+<p>Keep references, browser captures, rejected routes, unpublished material, system files and private metadata out of handoff archives. Public display does not establish permission to redistribute. For unavailable assets, give the authoritative link and acquisition or substitution guidance. Include license notices for bundled fonts. Never silently outline a file someone needs to edit.</p>
+<h2 id="validate-the-handoff">Validate the handoff</h2>
+<p>Reopen standalone SVGs without project styles. Check intrinsic dimensions, viewBox, external references, color, counters, edge clipping and alpha over contrasting backgrounds. Inspect raster exports at 1×. Verify PDF text, links, page order and placed size when relevant. Check actual effective resolution against supplier requirements before promising print readiness.</p>
+<p>List relative paths, format, dimensions where applicable, placement, status, source, rights and content digest. With the main Aura skill, <code>scripts/aura.py inventory</code> helps confirm local file integrity. Otherwise create a manifest in the project's format and verify the files against it. A checksum match establishes byte identity only.</p>
+<p>Package only the explicitly selected files. The optional <code>aura/scripts/aura.py pack</code> command archives an already curated directory, creates a separate file list and reopens a temporary copy. Never point it at an unreviewed project. Extract a copy into a fresh directory, check links and open the primary item offline. Record external dependencies. Return the verified kit, index and any exclusions. Sending it to others is a separate action.</p>
+
+<div class="closing"><a href="../../skills/aura-assets/SKILL.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</article>
+</main>
+<footer class="page rail"><a class="stamp" href="../../Start-here.html"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Footer"><a href="install.html">Install</a><a href="testing.html">Testing</a><a href="credits.html">Credits</a></nav>
+</footer>
+</body>
+</html>

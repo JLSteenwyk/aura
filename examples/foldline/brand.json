@@ -1,0 +1,459 @@
+{
+  "format": "aura/1",
+  "id": "foldline",
+  "name": "Foldline",
+  "edition": "2",
+  "brief": {
+    "audience": "Independent event organizers ordering their first two-ink poster.",
+    "encounter": "A phone in the studio, then a pickup slip at the counter.",
+    "promise": "See the overlap of the two inks before ordering.",
+    "proof": "In this fictional example the shop supplies a physical swatch card.",
+    "constraints": [
+      "Retain the folded F.",
+      "Keep essential text in pine on oat or the reverse.",
+      "Use coral for expression, never for scheduling details."
+    ],
+    "avoid": [
+      "A guarantee that a screen matches the printed inks."
+    ],
+    "applications": [
+      "Swatch card",
+      "Workshop poster",
+      "Pickup slip",
+      "Order page"
+    ],
+    "questions": [
+      "Will a first-time buyer understand that the dark overlap is made by two inks?"
+    ]
+  },
+  "sources": {
+    "brief": {
+      "kind": "owner",
+      "locator": "Fictional owner brief, initial mark and inks",
+      "date": "2026-12-01"
+    },
+    "proof": {
+      "kind": "owner",
+      "locator": "Simulated design review, core system selected for the demonstration",
+      "date": "2026-12-01"
+    },
+    "desk": {
+      "kind": "owner",
+      "locator": "Simulated counter review, pickup materials only",
+      "date": "2026-12-01"
+    },
+    "layout": {
+      "kind": "study",
+      "locator": "Working design study, no customer research",
+      "date": "2026-12-01"
+    },
+    "site": {
+      "kind": "website",
+      "locator": "Sample shop page, phone width, announcement only",
+      "date": "2026-12-01"
+    },
+    "art": {
+      "kind": "asset",
+      "locator": "art/ · original SVG masters for the Foldline demonstration",
+      "date": "2026-12-11",
+      "note": "Use within this fictional exercise. Font notices are in the sibling fonts directory."
+    }
+  },
+  "decisions": [
+    {
+      "id": "identity",
+      "source": "proof",
+      "scope": "project",
+      "state": "approved",
+      "note": "For this fictional study retain the folded F, live type and two-ink system.",
+      "on": "2026-12-11",
+      "values": {
+        "color.pine": {
+          "type": "color",
+          "value": "#0C3F32"
+        },
+        "color.oat": {
+          "type": "color",
+          "value": "#FFF5DF"
+        },
+        "color.coral": {
+          "type": "color",
+          "value": "#FC5B42"
+        },
+        "role.ink": {
+          "type": "color",
+          "value": "{color.pine}"
+        },
+        "role.surface": {
+          "type": "color",
+          "value": "{color.oat}"
+        },
+        "role.accent": {
+          "type": "color",
+          "value": "{color.coral}"
+        },
+        "role.copy": {
+          "type": "color",
+          "value": "{role.ink}"
+        },
+        "font.title": {
+          "type": "fontFamily",
+          "value": [
+            "Fraunces",
+            "Georgia",
+            "serif"
+          ]
+        },
+        "font.text": {
+          "type": "fontFamily",
+          "value": [
+            "DM Sans",
+            "Arial",
+            "sans-serif"
+          ]
+        },
+        "font.label": {
+          "type": "fontFamily",
+          "value": [
+            "IBM Plex Mono",
+            "monospace"
+          ]
+        },
+        "weight.text": {
+          "type": "fontWeight",
+          "value": 500
+        },
+        "space.unit": {
+          "type": "dimension",
+          "value": {
+            "value": 8,
+            "unit": "px"
+          }
+        },
+        "line.reading": {
+          "type": "number",
+          "value": 1.45
+        },
+        "duration.press": {
+          "type": "duration",
+          "value": {
+            "value": 220,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    {
+      "id": "pickup",
+      "source": "desk",
+      "scope": "counter",
+      "state": "approved",
+      "note": "Use the pickup badge only at the counter.",
+      "on": "2026-12-11",
+      "values": {
+        "counter.badge": {
+          "type": "color",
+          "value": "{role.ink}"
+        }
+      }
+    },
+    {
+      "id": "candidate",
+      "source": "layout",
+      "scope": "web",
+      "state": "pending",
+      "note": "Investigate the old announcement before reusing blue.",
+      "on": "2026-12-11",
+      "values": {
+        "campaign.blue": {
+          "type": "color",
+          "value": "#3659E6"
+        }
+      }
+    },
+    {
+      "id": "out",
+      "source": "brief",
+      "scope": "project",
+      "state": "declined",
+      "note": "Reject a script wordmark because the counter ticket needs quick recognition.",
+      "on": "2026-12-11",
+      "values": {}
+    }
+  ],
+  "tokens": {
+    "color.pine": {
+      "type": "color",
+      "value": "#0C3F32",
+      "use": "Pine ink",
+      "origin": "supplied",
+      "source": "brief"
+    },
+    "color.oat": {
+      "type": "color",
+      "value": "#FFF5DF",
+      "use": "Oat paper",
+      "origin": "supplied",
+      "source": "brief"
+    },
+    "color.coral": {
+      "type": "color",
+      "value": "#FC5B42",
+      "use": "Coral ink",
+      "origin": "supplied",
+      "source": "brief"
+    },
+    "role.ink": {
+      "type": "color",
+      "value": "{color.pine}",
+      "use": "Primary lettering",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "role.surface": {
+      "type": "color",
+      "value": "{color.oat}",
+      "use": "Reading surface",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "role.accent": {
+      "type": "color",
+      "value": "{color.coral}",
+      "use": "Decorative ink only",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "role.copy": {
+      "type": "color",
+      "value": "{role.ink}",
+      "use": "Paragraphs and captions",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "font.title": {
+      "type": "fontFamily",
+      "value": [
+        "Fraunces",
+        "Georgia",
+        "serif"
+      ],
+      "use": "Display headlines",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "font.text": {
+      "type": "fontFamily",
+      "value": [
+        "DM Sans",
+        "Arial",
+        "sans-serif"
+      ],
+      "use": "Instructions",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "font.label": {
+      "type": "fontFamily",
+      "value": [
+        "IBM Plex Mono",
+        "monospace"
+      ],
+      "use": "Job numbers",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "weight.text": {
+      "type": "fontWeight",
+      "value": 500,
+      "use": "Text weight",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "space.unit": {
+      "type": "dimension",
+      "value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "use": "Grid step",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "line.reading": {
+      "type": "number",
+      "value": 1.45,
+      "use": "Body leading",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "duration.press": {
+      "type": "duration",
+      "value": {
+        "value": 220,
+        "unit": "ms"
+      },
+      "use": "Proof control response",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "counter.badge": {
+      "type": "color",
+      "value": "{role.ink}",
+      "use": "Collection number on the counter slip",
+      "origin": "proposed",
+      "source": "layout"
+    },
+    "campaign.blue": {
+      "type": "color",
+      "value": "#3659E6",
+      "use": "An old announcement, no evidence of system use",
+      "origin": "observed",
+      "source": "site"
+    }
+  },
+  "pairs": [
+    {
+      "id": "copy",
+      "fg": "role.copy",
+      "bg": "role.surface",
+      "role": "text",
+      "use": "Body on paper"
+    },
+    {
+      "id": "reverse",
+      "fg": "role.surface",
+      "bg": "role.ink",
+      "role": "text",
+      "use": "Reverse lettering"
+    },
+    {
+      "id": "badge",
+      "fg": "counter.badge",
+      "bg": "role.surface",
+      "role": "text",
+      "use": "Pickup badge"
+    }
+  ],
+  "assets": {
+    "flower": {
+      "source": "art",
+      "location": "art/flower.svg",
+      "usage": "Complete simulated overprint",
+      "sharing": "include",
+      "sha256": "6a58849287775c1284c2c004b4f3b2d5893f87cdcfa7f157f449158c22feccf3"
+    },
+    "foldline-reverse": {
+      "source": "art",
+      "location": "art/foldline-reverse.svg",
+      "usage": "Primary signature on pine",
+      "sharing": "include",
+      "sha256": "fa96ce56c45c61731a96c95c6e1fa8b17c2296c7563530ea3c40c04c8f02b339"
+    },
+    "foldline": {
+      "source": "art",
+      "location": "art/foldline.svg",
+      "usage": "Primary signature on oat",
+      "sharing": "include",
+      "sha256": "d013242558a70cac144f7c500f6b47d742a1928cfa2527df283cbcd8f710c28f"
+    },
+    "icon-fold": {
+      "source": "art",
+      "location": "art/icon-fold.svg",
+      "usage": "Proofing tools · Fold",
+      "sharing": "include",
+      "sha256": "3b81b8d07c1f9e16a8c57b1fe061af3a0e1a100a1b0a461d1eae0ea01b3883b3"
+    },
+    "icon-ink": {
+      "source": "art",
+      "location": "art/icon-ink.svg",
+      "usage": "Proofing tools · Ink",
+      "sharing": "include",
+      "sha256": "39288d861ed0e32ee666094e3e21097ad8eea0fb7cf802c10bd869f6a6ddf3bb"
+    },
+    "icon-pickup": {
+      "source": "art",
+      "location": "art/icon-pickup.svg",
+      "usage": "Proofing tools · Pickup",
+      "sharing": "include",
+      "sha256": "dad0961e903bc535389aa0d99caebf3a81a22c751146d168166146fb02f66f1c"
+    },
+    "icon-proof": {
+      "source": "art",
+      "location": "art/icon-proof.svg",
+      "usage": "Proofing tools · Proof",
+      "sharing": "include",
+      "sha256": "c89a8310a8789fc0228085034443970c4c5b7b1789685ece432c3e4ce20cce72"
+    },
+    "icon-stock": {
+      "source": "art",
+      "location": "art/icon-stock.svg",
+      "usage": "Proofing tools · Stock",
+      "sharing": "include",
+      "sha256": "3a57e18b9062ecfd7862c440a5ced1adf942929597e82066bb1ca161b5becc94"
+    },
+    "icon-trim": {
+      "source": "art",
+      "location": "art/icon-trim.svg",
+      "usage": "Proofing tools · Trim",
+      "sharing": "include",
+      "sha256": "b597b0a959968a72b7ab5a867aa3df5d638cdde183e5365787318d368ef6f46e"
+    },
+    "mark-reverse": {
+      "source": "art",
+      "location": "art/mark-reverse.svg",
+      "usage": "Secondary F on pine",
+      "sharing": "include",
+      "sha256": "b2d91c6df3e2aeb6a62029607f2f860ce6620531a6764d890569f45d69417126"
+    },
+    "mark-small": {
+      "source": "art",
+      "location": "art/mark-small.svg",
+      "usage": "Small F for a 16 px square on oat",
+      "sharing": "include",
+      "sha256": "c436646c15f2a3630401f8396897b82d1676eccda53b26c13a50bcfd0489feba"
+    },
+    "mark": {
+      "source": "art",
+      "location": "art/mark.svg",
+      "usage": "Secondary F on oat",
+      "sharing": "include",
+      "sha256": "54c598d7414d6d46718d9b670fc7670f9135f4b5eb686902aaae52f00cd26b82"
+    },
+    "plate-coral": {
+      "source": "art",
+      "location": "art/plate-coral.svg",
+      "usage": "Coral petal layer",
+      "sharing": "include",
+      "sha256": "3228aa92227c1187bf16f530f9a29e63985cc323d1113c8b4aaa2c4ba4130772"
+    },
+    "plate-pine": {
+      "source": "art",
+      "location": "art/plate-pine.svg",
+      "usage": "Pine leaves and center",
+      "sharing": "include",
+      "sha256": "ec446163dd3cfde42c26050d73b1d0246853e904cff156b8f2cd8f374b4593ae"
+    },
+    "sun": {
+      "source": "art",
+      "location": "art/sun.svg",
+      "usage": "Overlapping petals for the campaign",
+      "sharing": "include",
+      "sha256": "2353afae3aa40158472b4515711db1d08f4f690b5d1f757dc48ecfaa6088d452"
+    },
+    "tile-quiet": {
+      "source": "art",
+      "location": "art/tile-quiet.svg",
+      "usage": "Muted repeat for a study margin",
+      "sharing": "include",
+      "sha256": "b31c59437ecebd4e62e0f5658b6b39ed19e988699167397e2c5a360b46533500"
+    },
+    "tile": {
+      "source": "art",
+      "location": "art/tile.svg",
+      "usage": "Full repeat for the sample back",
+      "sharing": "include",
+      "sha256": "1329d4f16a3a43e087766a51740d33afd3d09865ba3384ecbb6f79b24ddb939b"
+    }
+  }
+}

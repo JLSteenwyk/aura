@@ -1,0 +1,93 @@
+{
+  "panels": [
+    {
+      "index": 1,
+      "label": "Poster 1",
+      "x": 48,
+      "y": 172,
+      "width": 432,
+      "height": 570,
+      "pixelSize": [
+        864,
+        1140
+      ]
+    },
+    {
+      "index": 2,
+      "label": "Pocket ticket 1",
+      "x": 48,
+      "y": 756,
+      "width": 432,
+      "height": 104,
+      "pixelSize": [
+        864,
+        208
+      ]
+    },
+    {
+      "index": 3,
+      "label": "Poster 2",
+      "x": 504,
+      "y": 172,
+      "width": 432,
+      "height": 570,
+      "pixelSize": [
+        864,
+        1140
+      ]
+    },
+    {
+      "index": 4,
+      "label": "Pocket ticket 2",
+      "x": 504,
+      "y": 756,
+      "width": 432,
+      "height": 104,
+      "pixelSize": [
+        864,
+        208
+      ]
+    },
+    {
+      "index": 5,
+      "label": "Poster 3",
+      "x": 960,
+      "y": 172,
+      "width": 432,
+      "height": 570,
+      "pixelSize": [
+        864,
+        1140
+      ]
+    },
+    {
+      "index": 6,
+      "label": "Pocket ticket 3",
+      "x": 960,
+      "y": 756,
+      "width": 432,
+      "height": 104,
+      "pixelSize": [
+        864,
+        208
+      ]
+    }
+  ],
+  "source": "directions.html",
+  "width": 1440,
+  "scale": 2.0,
+  "browser": "156.0.8078.4",
+  "loadedFonts": [
+    [
+      "DM Sans",
+      "100 1000",
+      "normal"
+    ],
+    [
+      "IBM Plex Mono",
+      "400",
+      "normal"
+    ]
+  ],
+  "notices": []
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aura · Palette · Aura</title>
+<link rel="icon" href="../../brand/mark.svg">
+<link rel="stylesheet" href="../aura.css"><link rel="stylesheet" href="../read.css">
+</head>
+<body id="top">
+<a class="skip" href="#text">Skip to text</a>
+<header class="page rail">
+<a href="../../Start-here.html" class="stamp"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Studio"><a href="setup.html">Guide</a><a href="../../Start-here.html#work">Examples</a><a href="../../Start-here.html#skills">Skills</a><a href="research.html">Research</a></nav>
+<a href="../../Start-here.html#aura-palette" class="setup">← Back to skill</a>
+</header>
+<main class="page reader">
+<aside class="side"><div class="pin"><div class="label">Skill / $aura-palette</div><nav aria-label="On this page" class="page-toc"><a href="#assign-roles">Assign roles</a><a href="#measure-what-touches">Measure what touches</a></nav><div class="doc-links"><a class="doc-action" href="../../examples/foldline/studies/specimen.html#color">Change the ink and stock ↗</a><a class="doc-action" href="../../Start-here.html#aura-palette">Get a prompt ↗</a></div></div></aside>
+<article id="text">
+<h1 id="aura-palette">Aura · Palette</h1>
+<p>Start from color jobs. Retain exact locked values, color space and source. Separate printed or published specifications from sampled raster colors, proposed tints and CSS in use. Do not infer a swatch's importance from pixel area alone.</p>
+<h2 id="assign-roles">Assign roles</h2>
+<p>Build a surface, primary text, secondary text, action, boundary and accent only where the work needs them. Keep an identity swatch distinct from its use as ink, fill or focus. Anchor any ramp in the supplied value and check perceived order, hue shift and loss of chroma. OKLCH is useful for generating candidates. Check the target gamut and test the actual exported values. Avoid overwriting a fixed swatch to improve a neighboring role.</p>
+<p>Show the colors in a real heading, paragraph, action, disabled or selected state as relevant. Test light and dark contexts separately. Reserve space for quiet surfaces. Reusing a campaign accent as both error and primary action can change meaning. Pair state or category with text, shape or pattern.</p>
+<h2 id="measure-what-touches">Measure what touches</h2>
+<p>For solid opaque sRGB pairs use the unrounded <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG contrast calculation</a>. Check 4.5 to 1 for ordinary text, 3 to 1 for qualifying large text (18 pt regular or 14 pt bold) and 3 to 1 for necessary non-text cues against adjacent colors where applicable. Logos and decorative details have different scopes. Explicitly mark untested cases. Composite transparency on the actual layers first. For imagery and gradients inspect the weakest area behind the text across crops, states and breakpoints. A ratio for two endpoints is insufficient.</p>
+<p>When a pair fails, show the smallest viable repair. Keep the pink identity block, move the caption to ink, and retest. Do not silently alter a locked palette or promise comprehensive accessibility. For print, label RGB proofs as simulations and request the actual substrate, profile and proof before specifying a conversion.</p>
+<p>Deliver weighted swatches, role table, background pairings, intended uses, exceptions, measured outcomes and source values. With the main Aura skill, use <code>python scripts/aura.py contrast '#112233' '#ffffff'</code> from its folder or declare pairs in brand memory. For a scientific figure preserve Iris category assignments, axes and redundant cues.</p>
+
+<div class="closing"><a href="../../skills/aura-palette/SKILL.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</article>
+</main>
+<footer class="page rail"><a class="stamp" href="../../Start-here.html"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Footer"><a href="install.html">Install</a><a href="testing.html">Testing</a><a href="credits.html">Credits</a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Critique"
+  short_description: "Find the biggest design problem and test a fix"
+  default_prompt: "Use $aura-critique to review my design for its intended audience and show the smallest change that would improve it."

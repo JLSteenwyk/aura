@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foldline · How the brief became a brand</title>
+<link rel="stylesheet" href="study.css">
+<style>
+.block{grid-template-columns:1fr 1.76fr}
+blockquote{margin:0}
+.interview{border-left:1px solid;padding-left:2.1rem}
+.interview p{margin:.55rem 0 1.8rem}
+.interview h3{font-size:clamp(1.35rem,2vw,1.95rem)}
+.interview p:last-child{margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:1rem;text-align:left}
+td,th{vertical-align:top;padding:1rem 1.05rem 1rem 0;text-wrap:pretty;border-bottom:1px solid #0c3f3244}
+th{font-weight:660;padding-top:0}
+thead th{border-bottom:1px solid}
+tbody th{min-width:7rem;padding-top:1rem}
+tbody tr:last-child{background:#f2e6c6}
+tr th:first-child{padding-left:.6rem}
+.comparison p{margin-top:1.5rem}
+.claim{background:var(--pine);color:var(--oat);padding:clamp(1.5rem,3.3vw,3.5rem)}
+.claim h3{font:540 clamp(2rem,4.6vw,4.2rem)/.98 var(--title);letter-spacing:-.046em;max-width:14ch;margin:1.8rem 0 2.3rem}
+.claim p{font-size:1.12rem;max-width:40ch}
+.mood{border-top:1px solid;padding-top:3rem;margin-top:4.8rem}
+.mood h2{margin-bottom:2.2rem}
+.pins{background:#bdb39f;display:grid;grid-template-columns:1.42fr 1fr .97fr;grid-template-rows:18cqw 18cqw;gap:1.3cqw;padding:2.84cqw;container-type:inline-size}
+.pin{background:#fff8e6;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 .15cqw .15cqw #2f201c52,.05cqw .4cqw .6cqw #2f201c55}
+.paperfold{grid-row:span 2;display:grid;grid-template-columns:repeat(3,1fr)}
+.paperfold:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#4233211c 0,transparent 32%,#34241b3d 33.31%,#fff8 33.4%,#3a2f210e 55%,#3a2a2038 66.5%,#fffd 66.7%,#fffe 67%,#3a2f2112 72%,#3a2f2112);mix-blend-mode:multiply}
+.paperfold:before{content:"";position:absolute;inset:0;background:linear-gradient(10deg,#3d372a17 0%,transparent 55% 80%,#ffffff85)}
+.paperfold svg{position:absolute;width:103%;height:104%;top:-2%;left:-1%}
+.dots{background:#292134}
+.dots i{position:absolute;left:15%;top:16%;height:68%;aspect-ratio:1;border-radius:50%;background:#ff6263;mix-blend-mode:screen}
+.dots i+i{left:auto;right:15%;background:#00967d}
+.dottext{background:#dbe1c7;display:flex;align-items:center;padding:2cqw}
+.dottext img{width:40%;transform:rotate(-12deg);mix-blend-mode:multiply}
+.dottext img+img{margin-left:1.4cqw;width:65%;transform:rotate(14deg)}
+.schedule{padding:2cqw 2.25cqw;color:#302b27}
+.schedule div{display:flex;justify-content:space-between;border-top:.11cqw solid;padding:.71cqw 0;font:1.45cqw var(--mono)}
+.schedule div:nth-child(2){background:#ffd95d}
+.translation{background:var(--pine);color:var(--oat);padding:2.3cqw 2.5cqw}
+.translation .display{font-size:3.65cqw;margin:2.2cqw 0 1.4cqw}
+.translation img{width:2.6cqw}
+.translation span{font:1.3cqw var(--mono)}
+.translation .perforation{position:absolute;top:0;right:17%;bottom:0;border-left:.13cqw dashed}
+.captions{display:grid;grid-template-columns:repeat(3,1fr);gap:1.65rem;margin-top:1.85rem}
+.captions p{font-size:1rem}
+.note{margin-top:1.7rem}
+.voice{border-top:1px solid;display:grid;grid-template-columns:27% 1fr;gap:1rem;padding-block:1.25rem}
+.voice h3{margin:0}
+.voice blockquote{font:530 clamp(1.44rem,2.9vw,2.7rem)/1.08 var(--title);letter-spacing:-.035em}
+.voice p{margin-top:.75rem;font-size:1rem}
+.announce{position:relative;container-type:inline-size;aspect-ratio:2.2;overflow:hidden;background:#efe2bf}
+.announce img{position:absolute;left:4.6%;top:10%;width:18%}
+.announce .display{font-size:8.3cqw;position:absolute;left:4.4%;top:38%}
+.announce span{font:400 3.2cqw var(--mono);position:absolute;left:4.8%;bottom:13.4%}
+.announce .side{height:100%;width:32%;background:url(../art/tile.svg) center/24cqw;position:absolute;right:0}
+.announce.loud{background:var(--pine);color:var(--oat)}
+.loud .side{background:url(../art/plate-coral.svg) center/100% no-repeat;width:50%;right:-4%;top:0}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.compare p{font-size:1rem;margin-top:.9rem}
+.compare h3{margin:0 0 1rem}
+.compare .announce .side{display:none}
+.compare .announce .display{font-size:13.5cqw;left:6%;top:15%}
+.compare .announce span{bottom:17%;left:7%;font-size:4.5cqw}
+.compare .weak .display{top:20%;font-size:8cqw}
+.compare .weak span{font-size:5.7cqw;bottom:25%}
+#routes figure+figure{margin-top:1.85rem}
+@media(max-width:875px){.block{grid-template-columns:1fr}.interview{padding-left:1.15rem}.captions{grid-template-columns:1fr;gap:1rem}.voice{grid-template-columns:1fr}.pins{grid-template-rows:16cqw 16cqw}}
+@media(max-width:620px){
+  .compare{grid-template-columns:1fr;gap:1.5rem}
+  table,tbody,tr,td,th{display:block;width:100%;padding:0}
+  table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table tr{border-top:1px solid;padding:1rem}
+  tr th:first-child{padding:0 0 .3rem;font-size:1.12rem}
+  td,th{border:0;margin-bottom:.65rem}
+  td:last-child{margin-bottom:0}
+  td:before{display:block;content:attr(data-head);font-weight:620}
+  .pins{grid-template-columns:1fr 1fr;grid-template-rows:40cqw 31cqw 31cqw;gap:2.3cqw}
+  .paperfold{grid-column:span 2;grid-row:span 1}
+  .paperfold svg{top:-2%}
+  .schedule{padding:4cqw}.schedule div{padding:1.15cqw 0;font-size:2.4cqw}
+  .translation{padding:4cqw}.translation img{width:4cqw}
+  .translation .display{font-size:6.5cqw;margin:3cqw 0 2cqw}.translation span{font-size:2.05cqw}
+}
+</style>
+<body>
+<header><a href="../board.html"><img src="../art/foldline.svg" alt="Foldline board"></a><nav aria-label="Decisions"><a href="#interview">Brief</a><a href="#choice">Alternatives</a><a href="#promise">Promise</a><a href="#pins">References</a><a href="#voice">Voice</a><a href="#routes">Refresh</a></nav></header>
+<main>
+<div class="label">A fictional case &nbsp; / &nbsp; Strategy and art direction</div>
+<h1>Before the <em>first print.</em></h1>
+<p class="lead">An event organizer has a drawing and needs a short run of posters. What would help them decide whether to use two inks?</p>
+<section class="block" id="interview">
+<div class="explain"><div class="label">01 &nbsp; / &nbsp; Discovery</div><h2>Ask about a <em>decision.</em></h2>
+<p>These are illustrative interview turns with a fictional owner. The buyer’s motives still need real evidence.</p>
+<p><a href="../brand.json">Read the working record</a></p></div>
+<div class="interview">
+<h3>What does the buyer have to choose?</h3>
+<p>Our starting hypothesis is that first-time organizers are deciding whether the effect is worth a special print run. They first see a poster on a phone.</p>
+<h3>What can the studio show before they commit?</h3>
+<p>A two-layer screen preview and an ink sample on paper. The shop can demonstrate the overlap. Screen color alone cannot guarantee the result.</p>
+<h3>What has to stay?</h3>
+<p>The folded F, pine, coral and oat. Keep the practical details in pine on oat or the reverse. Give the illustration room to be loud.</p>
+</div></section>
+<section class="block" id="choice">
+<div class="explain"><div class="label">02 &nbsp; / &nbsp; Alternatives</div><h2>What else <em>might they do?</em></h2>
+<p>Compare the same moment. An organizer has the sketch on a phone and is deciding whether to order. These are hypothetical alternatives, without claims about real competitors.</p></div>
+<div class="comparison">
+<table aria-label="Three hypothetical options"><thead><tr><th scope="col">Route</th><th scope="col">What the buyer can inspect</th><th scope="col">What remains uncertain</th></tr></thead>
+<tbody>
+<tr><th scope="row">Post online</th><td data-head="What they can inspect">The existing image at phone size.</td><td data-head="Uncertainty">Whether a printed item is needed at all.</td></tr>
+<tr><th scope="row">Order a standard poster</th><td data-head="What they can inspect">A flat artwork preview, if offered.</td><td data-head="Uncertainty">How the chosen paper affects the result.</td></tr>
+<tr><th scope="row">Try Foldline</th><td data-head="What they can inspect">Each ink separately and together. An actual sample is available at the studio.</td><td data-head="Uncertainty">Whether the effect is worth the visit and the extra step.</td></tr>
+</tbody></table>
+<p class="remark"><strong>Test the assumption.</strong> Ask recent organizers what they did on their last job. If cost and turnaround rule out a visit, put those facts first and test a mailed sample.</p>
+</div></section>
+<section id="promise" class="block">
+<div class="explain"><div class="label">03 &nbsp; / &nbsp; Positioning</div><h2>Show the <em>difference.</em></h2><p>Make a promise that disappears if its proof disappears. “Beautiful prints” could fit every option. This line depends on being able to show both layers.</p></div>
+<div>
+<div class="claim"><div class="label">A first order</div><h3>See where the inks meet before you order.</h3><p>Switch between the two layers. Then check them together on a paper sample at the studio.</p></div>
+<p class="remark note"><strong>What would change the claim?</strong> Without access to a real proof, promise a preview only. If a first-time visitor calls the dark center a third ink, show the plates separately before offering the order.</p>
+</div></section>
+<section id="pins" class="mood">
+<div class="label">04 &nbsp; / &nbsp; Reference board</div><h2>Precise at the edges. <em>Loose in the middle.</em></h2>
+<div class="pins paper" role="img" aria-label="An original study combining a folded route map, overlapping lights, a timetable, two ink plates and an open press ticket.">
+<div class="pin paperfold">
+<svg viewBox="0 0 420 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><path fill="none" stroke="#c4d2ed" stroke-width="1.6" d="M0 14V0H14"/></pattern></defs>
+<rect width="420" height="420" fill="url(#grid)"/>
+<path fill="none" stroke="#386bb2" stroke-width="25" d="M-12 103Q96 183 107 138C152 -40 303 155 294 176C267 241 67 215 98 310C117 368 203 309 244 321C298 336 292 439 302 450"/>
+<path fill="none" stroke="#f76437" stroke-width="15" d="M61 -40V152L145 236V280L207 342H439"/>
+<path fill="none" stroke="#21302b" stroke-width="5.4" d="M-22 324L144 160H510"/>
+<g fill="#fff5df" stroke="#21302b" stroke-width="5"><circle cx="96" cy="207" r="10"/><circle cx="208" cy="160" r="10"/><circle cx="291" cy="160" r="10"/><circle cx="61" cy="151" r="10"/><circle cx="207" cy="342" r="10"/></g></svg>
+</div>
+<div class="pin dots"><i></i><i></i></div>
+<div class="pin schedule"><div><span>09:20</span>01</div><div><span>10:30</span>04</div><div><span>11:45</span>02</div><div><span>13:15</span>03</div></div>
+<div class="pin dottext"><img src="../art/plate-pine.svg" alt=""><img src="../art/plate-coral.svg" alt=""></div>
+<div class="pin translation"><img src="../art/mark-reverse.svg" alt=""><div class="display">Open press</div><span>Studio 4 &nbsp; / &nbsp; 10:30</span><div class="perforation"></div></div>
+</div>
+<div class="captions">
+<article><h3>Borrow the fold</h3><p>The map has three paper faces and a continuous line. Align a ticket stub with the last fold. Keep time and place together on the retained side.</p></article>
+<article><h3>Change the medium</h3><p>The lit circles get brighter where they meet. Ink on paper behaves differently. Translate the overlap with our two darker layers. Leave the glowing effect behind.</p></article>
+<article><h3>Keep the schedule</h3><p>The timetable pairs a departure with a platform. Put the room beside the time on our ticket. Leave route colors and railway symbols in the reference.</p></article>
+</div>
+<p class="remark note">All studies here were drawn for this exercise. The map and timetable are imaginary. Only the <a href="../art/plate-pine.svg">pine</a> and <a href="../art/plate-coral.svg">coral</a> plates and the <a href="../art/mark-reverse.svg">folded F</a> come from the shop artwork.</p>
+</section>
+<section class="block" id="voice">
+<div class="explain"><div class="label">05 &nbsp; / &nbsp; Voice</div><h2>One voice at <em>three moments.</em></h2><p>Name a physical thing. Use the verb the person behind the counter would use. Put the next step next to the reason. All event times are sample copy.</p></div>
+<div>
+<div class="voice"><h3>Welcome</h3><div><blockquote>Bring a sketch. We’ll try the inks together.</blockquote><p>Lower the cost of starting. A visitor can bring something unfinished.</p></div></div>
+<div class="voice"><h3>Choice</h3><div><blockquote>Try the coral layer on its own. Now print it over pine.</blockquote><p>Introduce a term through the action that explains it.</p></div></div>
+<div class="voice"><h3>Delay</h3><div><blockquote>Your prints need another day to dry. Pick them up on Friday after 2 pm.</blockquote><p>Skip the invitation. Give a confirmed time or say when you will know.</p></div></div>
+</div></section>
+<section id="critique" class="block">
+<div class="explain"><div class="label">06 &nbsp; / &nbsp; Critique</div><h2>At the <em>door.</em></h2><p>Imagine a first visit. The event and the room compete in the first sign. Keep the same facts and colors, let the room lead and repeat the glance from the end of the hall.</p></div>
+<div class="compare">
+<article><h3>Before</h3><div class="announce weak"><div class="display">Open press</div><span>Studio 4 &nbsp; / &nbsp; 10:30</span></div><p>The event wins the first glance.</p></article>
+<article><h3>Proposed edit</h3><div class="announce"><div class="display">Studio 4</div><span>Open press &nbsp; / &nbsp; 10:30</span></div><p>The place leads. On an invitation, the event may deserve that emphasis instead.</p></article>
+</div></section>
+<section id="routes" class="block">
+<div class="explain"><div class="label">07 &nbsp; / &nbsp; Rebrand</div><h2>How much <em>should change?</em></h2><p>These two alternatives are proposals for a future workshop sign. They share the full signature, name, room and time. The owner's attachment to the F is known. Public recognition has yet to be tested.</p>
+<p><strong>Start with the quieter sign.</strong> Pilot one entrance. Ask returning visitors where to go and what studio they expect to find. Test again with a new visitor.</p>
+<p>Keep the existing sign for reversal. If people hesitate, restore it and test a new hierarchy. Use remaining ticket stock through the pilot. Change the web header and next print run together after selection.</p></div>
+<div>
+<figure><div class="announce"><img src="../art/foldline.svg" alt="Foldline"><div class="display">Open press</div><span>Studio 4 &nbsp; / &nbsp; 10:30</span><div class="side"></div></div>
+<figcaption><strong>A · Retain the ticket.</strong> Keep the pale ground and turn the stub into a strip of pattern. This can be a single insert on existing stock. The small repeat needs a distance check.</figcaption></figure>
+<figure><div class="announce loud"><img src="../art/foldline-reverse.svg" alt="Foldline"><div class="display">Open press</div><span>Studio 4 &nbsp; / &nbsp; 10:30</span><div class="side"></div></div>
+<figcaption><strong>B · Lead with a bloom.</strong> Reverse the whole sign and enlarge the illustration. Test how the ink or paint covers a dark surface. This route may require replacing the panel.</figcaption></figure>
+</div></section>
+</main>
+<footer><a href="../manual.html">Identity manual</a><a href="../flat.html">Flat artwork</a><a href="specimen.html">Specimen drawer</a></footer>
+<script src="../paper.js"></script></body></html>

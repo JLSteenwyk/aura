@@ -1,0 +1,9 @@
+.DS_Store
+*.py[cod]
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+scratch/

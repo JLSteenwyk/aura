@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Positioning"
+  short_description: "Choose a promise the brand can support"
+  default_prompt: "Use $aura-position to find the strongest defensible position for this brand and show what evidence could change it."

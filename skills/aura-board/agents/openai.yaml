@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Identity board"
+  short_description: "Compose a six-panel identity board at the right size"
+  default_prompt: "Use $aura-board to create a six-panel identity board with an editable master, individual panels and a 1600 × 2000 px portrait PNG."

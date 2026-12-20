@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Guidelines"
+  short_description: "Deliver a practical guide, visual board and tokens"
+  default_prompt: "Use $aura-guidelines to turn this identity into a quick guide with a board, reusable tokens and realistic applications."

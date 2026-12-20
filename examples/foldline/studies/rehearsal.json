@@ -1,0 +1,49 @@
+[
+  {
+    "label": "Longer training title",
+    "target": ".type h2",
+    "replacement": "A practical guide to setting type for every invitation and pickup slip",
+    "maxLines": 1,
+    "avoid": [
+      ".type .lines"
+    ]
+  },
+  {
+    "label": "Short training title",
+    "target": ".type h2",
+    "replacement": "Type for a first visit",
+    "maxLines": 1,
+    "avoid": [
+      ".type .lines"
+    ]
+  },
+  {
+    "label": "A label with more digits",
+    "target": ".fix article:last-child strong",
+    "replacement": "018491743",
+    "maxLines": 1,
+    "avoid": [
+      ".fix article:last-child .slip span",
+      ".fix article:last-child .slip img"
+    ]
+  },
+  {
+    "label": "A short collection code",
+    "target": ".fix article:last-child strong",
+    "replacement": "492",
+    "maxLines": 1,
+    "avoid": [
+      ".fix article:last-child .slip span",
+      ".fix article:last-child .slip img"
+    ]
+  },
+  {
+    "label": "New instructional sentence",
+    "target": ".digital .columns article:first-child p",
+    "replacement": "Display both ink layers on the first visit. Label each color and announce the choice.",
+    "maxLines": 5,
+    "avoid": [
+      ".digital .tools"
+    ]
+  }
+]

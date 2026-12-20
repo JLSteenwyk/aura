@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nightjar · Three poster directions</title>
+<link rel="stylesheet" href="../fonts/fonts.css"><style>
+*{box-sizing:border-box}
+body{margin:0;color:#21201f;background:#efeeea;font-family:"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1440px;margin:auto;padding:42px 48px 48px}
+header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:31px;font-weight:500;letter-spacing:-1.15px}
+header span{font:14px "IBM Plex Mono",monospace;letter-spacing:-.4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+section{position:relative;overflow:hidden;container-type:inline-size;aspect-ratio:432/570}
+svg{width:100%;height:100%;position:absolute;inset:0}
+.grain{mix-blend-mode:overlay;opacity:.35;pointer-events:none}
+section div{position:absolute;text-align:center;left:0;width:100%}
+h2{font-size:23px;font-weight:500;letter-spacing:-.7px;margin:22px 0 8px;display:flex;align-items:center;gap:13px}
+h2 small{font:13px Menlo,monospace;letter-spacing:-.4px;color:#706f6a}
+p{font-size:16px;line-height:1.42;letter-spacing:-.15px;margin:0;max-width:40ch;color:#52514c}
+.a{background:#11182f;color:#ffedcd}
+.a .name{font:24cqw/1 "Times New Roman",serif;letter-spacing:-1.1cqw;top:9cqw;padding-right:1.5cqw}
+.a .title{font:italic 5.5cqw Georgia,serif;top:36cqw}
+.a .details{font:2.8cqw "Helvetica Neue",Arial;letter-spacing:.44cqw;bottom:6.5cqw}
+.b{background:#e2f545;color:#111610;font-family:"Helvetica Neue",Arial,sans-serif}
+.b .name{font-size:22.6cqw;letter-spacing:-1.55cqw;font-weight:700;line-height:1;top:2.2cqw;left:-.5cqw}
+.b .title{left:5.5cqw;bottom:6cqw;text-align:left;font-weight:700;font-size:9.5cqw;letter-spacing:-.62cqw;line-height:.91}
+.b .details{right:5.5cqw;left:auto;text-align:right;bottom:5.9cqw;font-size:3.4cqw;font-weight:600;line-height:1.18;letter-spacing:-.1cqw}
+.c{background:#f2e3c7;color:#942e1b}
+.c .top{font:bold 2.9cqw "Courier New",monospace;top:6cqw;letter-spacing:.25cqw}
+.c .name{top:13cqw;font: bold 18cqw/1 Georgia,serif;letter-spacing:-.95cqw;padding-right:1.3cqw}
+.c .title{top:102cqw;font:italic 6.8cqw Georgia}
+.c .details{font:bold 3.05cqw "Courier New",monospace;bottom:6cqw;letter-spacing:.08cqw}
+.c .fig{font:italic 3.4cqw Georgia;top:89cqw;left:25cqw}
+@media(max-width:1000px){.grid{grid-template-columns:1fr;gap:38px}main{max-width:560px;padding:30px 20px}h1{font-size:26px}header span{font-size:12px}}
+
+header,footer,h2,p,button{font-family:"DM Sans",Arial,sans-serif}
+header{display:grid;grid-template-columns:2fr auto;padding-bottom:22px;border-bottom:1px solid #7e7b73;align-items:end}
+header span,small{font-family:"IBM Plex Mono",monospace}
+header h1{font-size:clamp(1.7rem,3.3vw,3.2rem);letter-spacing:-.048em;line-height:1;font-weight:580;margin:.6rem 0 0}
+header span{color:#474640;font-size:.84rem;letter-spacing:-.01em}
+button{font-size:.97rem;border:1px solid;padding:.78em 1.3em;border-radius:2em;color:inherit;background:transparent;font-weight:600;cursor:pointer}
+button[aria-expanded=false]{background:#22211d;color:#fafbf9}
+button:focus-visible{outline:3px solid #303a95;outline-offset:5px}
+button:hover{text-decoration:underline}
+h2{font-weight:600;font-size:1.42rem;margin:1.33rem 0 .44rem}
+h2 small{color:#565550}
+p{color:#43433f;font-weight:440;letter-spacing:-.008em}
+a{color:inherit;text-underline-offset:3px}
+section,.pass{isolation:isolate}
+.pass{display:flex;position:relative;align-items:center;container-type:inline-size;height:auto;aspect-ratio:4.15;overflow:hidden;margin-top:.82rem}
+.pass svg{width:23%;margin-left:1.8%;height:100%}
+.pass .stub{width:70%;margin-left:27%;height:73%;padding:.33% 0 .4% 4.5%;display:flex;flex-direction:column;justify-content:space-evenly;border-left:1px dashed}
+.stub b{line-height:1;font-size:8cqw;letter-spacing:-.05em}
+.stub span{font:400 3.22cqw/1.12 'IBM Plex Mono',monospace;white-space:nowrap}
+.pass.a b{font:400 8.5cqw/.96 "Times New Roman",serif}
+.pass.b b{font-weight:700;letter-spacing:-.059em}
+.pass.c b{font:700 7.4cqw/.97 Georgia,serif}
+footer{padding:1.7rem 0 .5rem;border-top:1px solid #89877e;margin-top:2.3rem}
+footer p{font-size:1.08rem;max-width:77ch}
+footer p+p{font-size:.94rem;margin:1rem 0 0;color:#555349}
+body.blind .note{display:none}
+@media(max-width:1000px){header{display:flex;flex-flow:column;gap:1rem;align-items:start}}
+@media(max-width:460px){header h1{font-size:1.92rem}header span{font-size:.72rem}p{font-size:.98rem}h2{font-size:1.32rem}}
+html[data-aura-export] button{display:none}
+@media(width:1440px){
+ html[data-aura-export] header{height:102px}
+ html[data-aura-export] .pass{margin-top:14px;aspect-ratio:432/104}
+}
+</style>
+<main>
+<header><div><span>FICTIONAL BRIEF &nbsp; / &nbsp; GUIDED BIRD WALKS AT DUSK</span><h1>Nightjar &nbsp;·&nbsp; Three directions</h1></div><button type="button" aria-expanded="true">Hide notes</button></header>
+<div class="grid">
+<article>
+<section class="a" data-panel="Poster 1">
+<svg viewBox="0 0 432 570" role="img" aria-label="A nightjar in flight over a moonlit forest">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#10162f"/><stop offset=".38" stop-color="#333761"/><stop offset=".72" stop-color="#ca7b8d"/><stop offset="1" stop-color="#edab76"/></linearGradient>
+<linearGradient id="moon" x2=".3" y2="1"><stop stop-color="#ffeecc"/><stop offset="1" stop-color="#ffb372"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h432v570H0z"/>
+<g id="stars" fill="#fff2c4"></g><circle cx="222" cy="320" r="105" fill="url(#moon)"/>
+<g id="pines"></g>
+<g fill="#10132b" transform="translate(224 313) rotate(-12)">
+<path d="M-16 12C-54 6-83-5-117-49Q-121-57-116-54L-80-30Q-96-47-99-55Q-73-35-52-29Q-35-24-9-14Q2-29 18-20L31-14 19-12Q17-4 11 0Q26-3 46-29Q82-75 141-80Q109-67 104-56L136-67Q104-44 95-32L111-39Q88-5 57 12Q38 24 5 20L-57 48L-50 39L-71 43Z"/>
+<circle cx="13" cy="-16" r="1.65" fill="#ffe7b1"/>
+<path d="M43 3Q64-8 83-30Q58-13 43 3M-78-19Q-62 -4 -42-1Z" fill="#efad81"/>
+</g></svg>
+<div class="name">Nightjar</div><div class="title">Listen after dark.</div>
+<div class="details">18 MAY &nbsp; / &nbsp; 20:30 &nbsp; / &nbsp; PINE RIDGE</div>
+</section>
+<div class="pass a" data-panel="Pocket ticket 1">
+<svg viewBox="0 0 100 96" aria-hidden="true"><circle cx="50" cy="48" r="34" fill="#ffd499"/><path d="M5 34Q30 34 47 47Q53 39 56 44Q76 20 93 14Q77 43 51 54L35 66L37 60L27 61L43 52Q20 51 5 34Z" fill="#11182f"/></svg>
+<div class="stub"><b>Nightjar</b><span>18 MAY / 20:30 / PINE RIDGE</span></div></div>
+<div class="note"><h2><small>01</small> Last light</h2>
+<p>Lead with the pleasure of being out at dusk. The bird stands out against the moon. At icon size, the forest detail gets lost.</p></div>
+</article>
+<article>
+<section class="b" data-panel="Poster 2">
+<svg viewBox="0 0 432 570" role="img" aria-label="A graphic black bird calling in concentric sound waves">
+<g fill="none" stroke="#111610" stroke-width="14" id="sound"></g>
+<path fill="#111610" d="M-2 449V336Q56 320 91 247A79 79 0 0 1 232 219L284 243L225 248L271 279L209 264Q187 382 52 449Z"/>
+<path fill="#e2f545" d="M-8 380Q69 367 135 299Q90 387 -8 410Z"/>
+<circle cx="182" cy="223" r="25" fill="#e2f545"/><circle cx="188" cy="220" r="11" fill="#111610"/>
+<path stroke="#111610" stroke-width="3" d="M24 127H340M0 449H408"/>
+</svg>
+<div class="name">Nightjar</div>
+<div class="title">Listen<br>after dark.</div><div class="details">18 May<br>20:30<br>Pine Ridge</div>
+</section>
+<div class="pass b" data-panel="Pocket ticket 2">
+<svg viewBox="0 0 100 96" aria-hidden="true"><path d="M0 80Q16 62 18 42A17 17 0 0 1 52 42L66 47L50 49L62 57L44 52Q33 77 0 80Z" fill="currentColor"/><circle cx="40" cy="39" r="3.9" fill="#e2f545"/><path d="M68 36Q83 47 68 60M75 27Q101 47 75 69M82 18Q119 47 82 78" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+<div class="stub"><b>Nightjar</b><span>18 MAY / 20:30 / PINE RIDGE</span></div></div>
+<div class="note"><h2><small>02</small> The call</h2>
+<p>The birdcall doubles as a bold, compact mark. It reads quickly on a street poster or phone, though it gives less of a sense of place.</p></div>
+</article>
+<article>
+<section class="c" data-panel="Poster 3">
+<svg viewBox="0 0 432 570" role="img" aria-label="Two finely hatched feather specimens in the style of a field guide">
+<path d="M24 49H408M24 157H408M24 421H408M24 500H408" fill="none" stroke="currentColor"/>
+<g id="feather"></g>
+</svg>
+<div class="top">FIELD NOTES &nbsp; ✳ &nbsp; SERIES 01</div>
+<div class="name">Nightjar</div><div class="fig">Fig. 1</div>
+<div class="title">Listen after dark.</div><div class="details">18 MAY &nbsp; / &nbsp; 20:30 &nbsp; / &nbsp; PINE RIDGE</div>
+</section>
+<div class="pass c" data-panel="Pocket ticket 3">
+<svg viewBox="0 0 100 96" aria-hidden="true"><g transform="translate(49 54) rotate(36)"><path d="M0 27Q-23 20 -11 -6Q-5 -30 0 -45Q21 -10 14 10L10 7L12 17Q8 24 0 27" fill="currentColor"/><path d="M0 -33L0 29M0 -3L10 -14M0 10L10 0M0 15L-10 1M0 -5L-6 -15" stroke="#f2e3c7" stroke-width="2" fill="none"/><path d="M0 23L0 42" stroke="currentColor" stroke-width="2.5"/></g></svg>
+<div class="stub"><b>Nightjar</b><span>18 MAY / 20:30 / PINE RIDGE</span></div></div>
+<div class="note"><h2><small>03</small> Field notes</h2>
+<p>Turn each walk into a collectible field print. Fine ink lines reward a closer look on paper and need a simpler version for small screens.</p></div>
+</article>
+</div>
+<footer class="note"><p><b>My pick for a busy trailhead is 02.</b> The call stays recognizable on a pocket ticket, and the place and time are easy to find. Choose 01 if the invitation needs to sell the experience of dusk. Choose 03 if collecting a series is part of the appeal.</p>
+<p>Design judgment for this brief. No audience test or selection yet. Which idea should carry through to the identity board?</p></footer></main>
+<script>
+const button=document.querySelector('button')
+button.addEventListener('click',()=>{
+ const quiet=document.body.classList.toggle('blind')
+ button.setAttribute('aria-expanded',!quiet)
+ button.textContent=quiet?'Show notes':'Hide notes'
+})
+let seed=3814
+function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+let stars='',pines='',waves='',feathers=''
+for(let i=0;i<180;i++)stars+='<circle cx="'+rand()*432+'" cy="'+rand()*361+'" r="'+(.25+rand()*.85)+'" opacity="'+rand()+'"/>'
+for(const [k,color] of ['#5b4768','#393755','#1e213f','#101329'].entries()){
+ const y=x=>398+k*46-Math.cos(x/80+k*1.8)*27-Math.abs(x-212)*.18
+ let d='M-10 580'
+ for(let x=-10;x<454;x+=2){
+  const base=y(x),h=(rand()**2+.4)*(13+k*15),w=h*.16
+  d+='L'+(x-w)+' '+base
+  for(let j=0;j<14;j++){let s=(j%2?.55:1)*(1-j/15); d+='L'+(x-w*s)+' '+(base-h*(j/14))}
+  d+='L'+x+' '+(base-h)
+  for(let j=13;j>=0;j--){let s=(j%2?.55:1)*(1-j/15);d+='L'+(x+w*s)+' '+(base-h*j/14)}
+ }
+ pines+='<path d="'+d+'L450 580Z" fill="'+color+'"/>'
+}
+for(let r=44;r<320;r+=27){
+ const a=.72*r,b=.694*r
+ waves+='<path d="M'+(256+a)+' '+(249-b)+'A'+r+' '+r+' 0 0 1 '+(256+a)+' '+(249+b)+'"/>'
+}
+function feather(x,y,a,s){
+ let svg='<g transform="translate('+[x,y].join(' ')+') rotate('+a+') scale('+s+')" fill="#492f24">'
+ svg+='<path d="M0 0Q-18-125 22-278Q-14-126 4 0Z"/>'
+ for(let side of [-1,1]){
+  for(let i=0;i<331;i++){
+   const t=i/331,u=36+t*242,c=1-u/278,xx=-36*c*(1-c)+22*(1-c)**2+2*c
+   const w=(side===1?34:43)*Math.pow(Math.sin(Math.PI*Math.pow(t,.72)),.6)*Math.min(1,t*15+.08)
+   const slice=[.14,.48,.62,.82].some(z=>Math.abs(z-t+side*.037)<.004)
+   const wave=Math.cos(t*36+side*.3)+.4*Math.sin(t*82)
+   const thick=wave>.58?.43:1.18
+   const ex=xx+side*w*(slice?.55:.95+.05*rand()),ey=-u-w*(.68+t*.18)-rand()*2
+   svg+='<path d="M'+xx+' '+(-u)+' Q'+(xx+side*w*.8)+' '+(-u-w*.36)+' '+ex+' '+ey+'" fill="none" stroke="#483229" stroke-width="'+(thick*(.75+.5*rand()))+'"/>'
+  }
+ }
+ return svg+'</g>'
+}
+feathers=feather(78,396,31,.96)+feather(190,392,43,.80)
+for(let [id,val] of Object.entries({stars,pines,sound:waves,feather:feathers}))document.getElementById(id).innerHTML=val
+document.querySelectorAll('section').forEach((p,i)=>p.insertAdjacentHTML('beforeend','<svg class="grain" aria-hidden="true"><filter id="noise'+i+'"><feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#noise'+i+')"/></svg>'))
+</script></html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tacit Labs • A website study · Aura</title>
+<link rel="icon" href="../../brand/mark.svg">
+<link rel="stylesheet" href="../aura.css"><link rel="stylesheet" href="../read.css">
+</head>
+<body id="top">
+<a class="skip" href="#text">Skip to text</a>
+<header class="page rail">
+<a href="../../Start-here.html" class="stamp"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Studio"><a href="setup.html">Guide</a><a href="../../Start-here.html#work">Examples</a><a href="../../Start-here.html#skills">Skills</a><a href="research.html">Research</a></nav>
+<a href="../../Start-here.html" class="setup">← Studio</a>
+</header>
+<main class="page reader">
+<aside class="side"><div class="pin"><div class="label">Public site study</div><nav aria-label="On this page" class="page-toc"><a href="#one-question-changes-the-design">One question changes the design</a><a href="#what-the-images-added">What the images added</a><a href="#what-follows">What follows</a><a href="#repeat-the-observation">Repeat the observation</a></nav><div class="doc-links"><a class="doc-action" href="aura-extract.html">Read the skill ↗</a></div></div></aside>
+<article id="text">
+<h1 id="tacit-labs-a-website-study">Tacit Labs • A website study</h1>
+<p>An independent observation of <a href="https://www.tacitlabs.co/">tacitlabs.co</a> made on 20 December 2026 UTC. Two first-party pages, two browser widths and no owner-supplied manual in this exercise. This is evidence for a designer reconstructing those surfaces. The brand owner has not reviewed the study.</p>
+<h2 id="one-question-changes-the-design">One question changes the design</h2>
+<p><strong>Should the homepage and article use the same heading style?</strong> The rendered pages give a useful counterexample. The two headings share similar sizes at each width, yet the glyphs and line heights differ.</p>
+<div class="reader-table"><table aria-label="One question changes the design" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Source and role</th>
+<th role="columnheader" scope="col">Rendered typeface</th>
+<th role="columnheader" scope="col">At 1440 × 1000</th>
+<th role="columnheader" scope="col">At 390 × 844</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Source and role</span><a href="https://www.tacitlabs.co/">Homepage</a>, first <code>h1</code> in the hero</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Rendered typeface</span>Marcin Antique Standard Book</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">At 1440 × 1000</span>22.0 / 28.6 px</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">At 390 × 844</span>16.1 / 20.9 px</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Source and role</span><a href="https://www.tacitlabs.co/blog/announcing-tacit-labs-series-a">Announcement</a>, article <code>h1</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Rendered typeface</span>Merlo Original Regular</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">At 1440 × 1000</span>22.0 / 30.8 px</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">At 390 × 844</span>16.1 / 22.5 px</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Source and role</span>Header navigation on both pages, desktop link or phone menu label</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Rendered typeface</span>Marcin Antique Standard Book</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">At 1440 × 1000</span>14.0 / 19.6 px</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">At 390 × 844</span>12.0 / 16.8 px</td>
+</tr>
+</tbody>
+</table></div>
+<p>Values show font size / line height in CSS pixels, rounded for reading. In each sample the PostScript name reported by Chromium for those letters supported the family choice. Header text and article title data came from the individual elements. Inspecting the entire header would have mixed the title and date.</p>
+<h2 id="what-the-images-added">What the images added</h2>
+<ul>
+<li>The <a href="https://www.tacitlabs.co/">home</a> heading uses light <code>#F8F8EF</code> over a dark, textured image. Early capture showed a deceptively flat field. The later capture and foreground overlap flag are reasons to examine the local image. A contrast number calculated solely against the ancestor background would be misleading.</li>
+<li>The <a href="https://www.tacitlabs.co/blog/announcing-tacit-labs-series-a">article</a> title uses dark <code>#21201F</code> over a pale field. An editorial image sits below it. Wide screens have a separate section index on the left. The header collapses to a menu on the phone. The two captured surfaces are ordinary public views with reduced motion.</li>
+<li>The unexpanded navigation links illustrate a second trap. Their computed foreground can differ from their painted appearance after blending. Check the actual pixels before calling the header light-on-light.</li>
+</ul>
+<h2 id="what-follows">What follows</h2>
+<p><strong>Working interpretation.</strong> Use a restrained homepage title and a separate serif recipe for this kind of editorial article. Keep the texture in the image and the type easy to find. To produce a faithful study, retain the difference between the two heading roles. Ask for the authoritative artwork and font access before building a production kit. If a substitute is needed, compare line breaks and disclose the change.</p>
+<p><strong>Still open.</strong> Component breakpoints between these widths, a formal type scale, authorized logo variants, clearance rules, print colors and reuse rights remain unresolved. A second editorial page or official manual could change the interpretation. This sample says nothing about the approval state of a concept cover.</p>
+<h2 id="repeat-the-observation">Repeat the observation</h2>
+<p>From the <code>skills/aura</code> folder with the optional <a href="tools.html#observe-a-public-page">browser dependencies</a>, set <code>P</code> to a fresh local study directory. Each command creates one new output folder.</p>
+<pre tabindex="0"><code class="language-sh">uv run --script scripts/studio.py observe 'https://www.tacitlabs.co/' --out &quot;$P/home&quot;
+uv run --script scripts/studio.py observe 'https://www.tacitlabs.co/blog/announcing-tacit-labs-series-a' --out &quot;$P/article&quot;
+python scripts/evidence.py &quot;$P/home&quot; &quot;$P/article&quot; --out &quot;$P/index.html&quot;
+</code></pre>
+<p>Open <code>index.html</code>, compare the main headings, then choose the desktop measurement. Use <strong>Locate</strong> to see the text bounds in the screenshot. Switch to navigation to check whether the role is really equivalent. Keep the reports and screenshots internal. Compare the actual images, locators, <code>glyphFonts</code>, resolved styles and any notices. The site may have changed. The kit contains no Tacit artwork, captured text archive or commercial font files.</p>
+
+<div class="closing"><a href="../../examples/website.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</article>
+</main>
+<footer class="page rail"><a class="stamp" href="../../Start-here.html"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Footer"><a href="install.html">Install</a><a href="testing.html">Testing</a><a href="credits.html">Credits</a></nav>
+</footer>
+</body>
+</html>

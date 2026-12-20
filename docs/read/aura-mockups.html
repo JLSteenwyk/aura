@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aura · Mockups · Aura</title>
+<link rel="icon" href="../../brand/mark.svg">
+<link rel="stylesheet" href="../aura.css"><link rel="stylesheet" href="../read.css">
+</head>
+<body id="top">
+<a class="skip" href="#text">Skip to text</a>
+<header class="page rail">
+<a href="../../Start-here.html" class="stamp"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Studio"><a href="setup.html">Guide</a><a href="../../Start-here.html#work">Examples</a><a href="../../Start-here.html#skills">Skills</a><a href="research.html">Research</a></nav>
+<a href="../../Start-here.html#aura-mockups" class="setup">← Back to skill</a>
+</header>
+<main class="page reader">
+<aside class="side"><div class="pin"><div class="label">Skill / $aura-mockups</div><nav aria-label="On this page" class="page-toc"><a href="#design-the-flat-piece-first">Design the flat piece first</a><a href="#stage-the-object">Stage the object</a><a href="#a-straight-cylindrical-tin">A straight cylindrical tin</a><a href="#review-at-two-scales">Review at two scales</a></nav><div class="doc-links"><a class="doc-action" href="../../skills/aura-mockups/assets/wrap/index.html">Try your own artwork ↗</a><a class="doc-action" href="../../Start-here.html#aura-mockups">Get a prompt ↗</a></div></div></aside>
+<article id="text">
+<h1 id="aura-mockups">Aura · Mockups</h1>
+<p>Choose two constraints that reveal whether the identity travels, such as a two-ink ticket and a large window, or a soft fabric and a glossy carton. Honor a specified object. Use real dimensions or label the assumed scale. A phone floating beside a business card tells little about whether either works.</p>
+<h2 id="design-the-flat-piece-first">Design the flat piece first</h2>
+<p>Set the live area, safe area, fold, trim, seams, material, ink count and actual copy. Fit the real mark without warping it in the flat art. Work from a supplier drawing when available. A presentation approximation must not become a production dieline. Use plausible specimen copy with invented claims, addresses, barcodes and dates explicitly identified outside the artwork. Never substitute a decorative code for a working one.</p>
+<h2 id="stage-the-object">Stage the object</h2>
+<p>Pick a camera angle that reveals the relevant surface. Set a physical clue to scale. Use one coherent light direction and distinguish contact shadows from cast shadows. Paper needs an edge and a near-contact shadow. On a cylinder, account for compression toward the sides, surface occlusion and highlights. On fabric the ink follows the folds. For flat surfaces map artwork to the four true corners. A perspective transform changes the view of the object, not the underlying master.</p>
+<p>Place exact marks, copy and icons from editable source. If using a generated blank scene, inspect it for false lettering, implausible geometry or extra features before compositing. For clean technical proof a restrained straight-on scene is often more useful than simulated photography. Do not pass a visualization off as a photograph of a manufactured product.</p>
+<h2 id="a-straight-cylindrical-tin">A straight cylindrical tin</h2>
+<p>When this object fits the brief, use the bundled <a href="../../skills/aura-mockups/assets/wrap/index.html">local editor</a> or <a href="../../skills/aura-mockups/scripts/wrap.py">render script</a>. Keep its folder together. From this skill folder, with a local Playwright Chromium installation, substitute the actual art paths and fresh output paths.</p>
+<pre tabindex="0"><code class="language-sh">uv run --script scripts/wrap.py --art logo.svg --kind logo --paper '#FFF5DF' --ground moss --out first-look
+uv run --script scripts/wrap.py --art first.png --second second.png --kind wrap --second-angle 180 --out seam
+</code></pre>
+<p>The second example shows a rear view. Render both fronts first. A full wrap is a 2∶1 field, front centered and seam at the edges. Mismatched proportions add unprinted paper. A mark keeps its own ratio. The tool outputs 2000 × 1000 flat PNGs, a 2250 × 1800 scene and a working record. It retains neither editable lettering nor production specifications in those PNGs. Keep the source beside them. Inspect the outer quarters at several angles. The example art in <code>assets/wrap/art.js</code> belongs to fictional Daymark. Use <code>--demo</code> only for that example. See <code>--help</code> for angles, mark scale and grounds.</p>
+<h2 id="review-at-two-scales">Review at two scales</h2>
+<p>Compare the isolated artwork with the scene. Check reading order, apparent size, edge clearance, fold crossings, ink opacity, registration, surface continuity and objects hiding key text. Enlarge the smallest mark and inspect the tightest corner. Verify functional codes separately at intended size. For packaging, retain supplied required information and flag missing specifications.</p>
+<p>Deliver the hero scene, a detail if needed and the flat assets. Name assumptions, omitted production steps and the one test a fabricator should run. With the main Aura skill available, export separate <code>data-panel</code> surfaces using <code>scripts/studio.py render</code>. Otherwise save independent artboards from the chosen design tool.</p>
+
+<div class="closing"><a href="../../skills/aura-mockups/SKILL.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</article>
+</main>
+<footer class="page rail"><a class="stamp" href="../../Start-here.html"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Footer"><a href="install.html">Install</a><a href="testing.html">Testing</a><a href="credits.html">Credits</a></nav>
+</footer>
+</body>
+</html>

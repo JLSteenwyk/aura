@@ -1,0 +1,19 @@
+/* Aura review | foldline | project */
+:root {
+  --campaign-blue: #3659E6;
+  --color-coral: #FC5B42;
+  --color-oat: #FFF5DF;
+  --color-pine: #0C3F32;
+  --counter-badge: var(--role-ink);
+  --duration-press: 220ms;
+  --font-label: "IBM Plex Mono", monospace;
+  --font-text: "DM Sans", "Arial", sans-serif;
+  --font-title: "Fraunces", "Georgia", serif;
+  --line-reading: 1.45;
+  --role-accent: var(--color-coral);
+  --role-copy: var(--role-ink);
+  --role-ink: var(--color-pine);
+  --role-surface: var(--color-oat);
+  --space-unit: 8px;
+  --weight-text: 500;
+}

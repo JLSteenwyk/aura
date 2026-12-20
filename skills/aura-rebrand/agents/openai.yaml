@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Rebrand"
+  short_description: "Plan a refresh while preserving recognizable cues"
+  default_prompt: "Use $aura-rebrand to show a conservative refresh and a larger departure, with a plan for changing over."

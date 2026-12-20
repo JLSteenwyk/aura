@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Patterns"
+  short_description: "Make repeatable brand motifs and textures"
+  default_prompt: "Use $aura-patterns to design a signature repeating motif and show its seams, a quiet variant and a real application."

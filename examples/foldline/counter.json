@@ -1,0 +1,31 @@
+{
+  "brand": "foldline",
+  "edition": "2",
+  "scope": "counter",
+  "observations": [
+    {
+      "token": "counter.badge",
+      "at": "Pickup slip, collection number",
+      "method": "source",
+      "value": "#FC5B42"
+    },
+    {
+      "token": "role.surface",
+      "at": "Pickup slip, paper",
+      "method": "source",
+      "value": "#FFF5DF"
+    },
+    {
+      "token": "color.pine",
+      "at": "JPEG preview, bottom left",
+      "method": "approximate",
+      "value": "#0D3E34"
+    },
+    {
+      "token": "campaign.blue",
+      "at": "Archive announcement, title",
+      "method": "computed",
+      "value": "#3659E6"
+    }
+  ]
+}

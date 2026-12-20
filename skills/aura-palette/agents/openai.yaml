@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Palette"
+  short_description: "Design color roles and check usable pairings"
+  default_prompt: "Use $aura-palette to make a color system with roles, measured pairings and examples using my fixed brand colors."
