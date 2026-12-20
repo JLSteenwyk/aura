@@ -285,11 +285,13 @@ class Studio(unittest.TestCase):
         @media(max-width:500px){h1{font-size:18px}}
         img{position:absolute;pointer-events:none;left:0;top:0}
         </style><img alt=""><h1>Hello</h1>
+        <h3>The sound <span>of</span> space</h3>
+        <h3>The sound <span style="font-family:serif;font-style:italic">of</span> time</h3>
         <a href="guide.html">Brand guidelines</a>
         <p lang="en">Good morning</p><p lang="fr">Bonjour</p>
         <p style="background-color:rgba(45,54,18,.4)">Translucent</p>
         <section style="background-color:white"><p>&lt;em&gt;Sample&lt;/em&gt;</p></section>
-        <script>setTimeout(()=>document.images[0].src='art.svg',600)</script>""")
+        <script>setTimeout(()=>document.images[0].src='art.svg?size=300#red',600)</script>""")
         with ThreadingHTTPServer(
             ("127.0.0.1", 0), functools.partial(Handler, directory=self.tmp)
         ) as server:
@@ -322,6 +324,16 @@ class Studio(unittest.TestCase):
             self.assertEqual(rows["Bonjour"]["language"], "fr")
             self.assertEqual(rows["Good morning"]["language"], "en")
             self.assertEqual(view["artwork"][0]["naturalPixels"], [300, 200])
+            self.assertEqual(
+                view["artwork"][0]["sourceHint"], url.replace("board.html", "art.svg")
+            )
+            accents = [row for row in view["samples"] if "accentOf" in row]
+            self.assertEqual(
+                [(r["example"], r["accentOf"]) for r in accents],
+                [("of", "The sound of time")],
+            )
+            self.assertTrue(accents[0]["glyphFonts"])
+            self.assertEqual(accents[0]["styles"]["fontStyle"], "italic")
         self.assertTrue((self.out / "evidence.html").is_file())
         dest = self.tmp / "comparison.html"
         evidence.report([self.out, self.out], dest)
@@ -341,6 +353,9 @@ class Studio(unittest.TestCase):
             )
             self.assertEqual(page.locator("em").count(), 0)
             self.assertIn("<em>Sample</em>", page.text_content("main"))
+            page.select_option("#role", "accent")
+            self.assertEqual(page.locator("main .compare .pick:visible").count(), 4)
+            self.assertNotIn("size=300", page.text_content("main"))
             page.select_option("#role", "p")
             self.assertEqual(page.locator(".compare .pick:visible").count(), 4)
             page.select_option("#role", "h2")

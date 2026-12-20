@@ -16,6 +16,7 @@ from records import read, require
 HERE = Path(__file__).resolve().parent
 MODES = (
     ("h1", "Main heading"),
+    ("accent", "Accent within heading"),
     ("h2", "Section heading"),
     ("p", "Paragraph"),
     ("nav", "Navigation"),
@@ -37,6 +38,8 @@ def matches(row, kind):
     tag = row["tag"]
     if not row.get("example"):
         return False
+    if kind == "accent":
+        return bool(row.get("accentOf"))
     if kind == "nav":
         return tag in ("button", "a") and row.get("region") in (
             "nav",
@@ -116,6 +119,11 @@ def sample(row, key, view):
         "Check layers" if row["complexSurface"] else "Check painted pair"
     )
     count = row.get("occurrences", 1)
+    context = (
+        f'<dt>Accent within</dt><dd><bdi dir="auto">{text(row["accentOf"])}</bdi></dd>'
+        if row.get("accentOf")
+        else ""
+    )
     features = " · ".join(
         text(s[k])
         for k in (
@@ -136,7 +144,7 @@ def sample(row, key, view):
 <div>{trace(row, key, view)}</div></div>
 <details><summary>Source details · {text(count)} in group</summary>
 <dl>
-<dt>Font stack</dt><dd>{text(s["fontFamily"])}</dd>
+{context}<dt>Font stack</dt><dd>{text(s["fontFamily"])}</dd>
 <dt>Rendered</dt><dd>{fonts(row, True)}</dd>
 <dt>Type details</dt><dd>{features} · {text(note)} · {text(s.get("direction", ""))}</dd>
 <dt>CSS foreground</dt><dd>{text(s["color"])}</dd>
@@ -150,12 +158,17 @@ def asset(row, key, view):
     w, h = row["box"][2:]
     label = text(row.get("label") or "No label")
     note = ", ".join(map(text, row.get("paintHints") or [])) or "Inspect image"
+    source = (
+        f"<p>Source hint, parameters omitted</p><code>{text(row['sourceHint'])}</code>"
+        if row.get("sourceHint")
+        else ""
+    )
     return f"""<section class="sample" id="{key}">
 <div class="row">
 <div><span class="tag">{text(row.get("region", ""))} / {text(row["type"])}</span><bdi dir="auto">{label}</bdi></div>
 <div class="glyph"><span class="tag">{text(w)} × {text(h)} px</span>{note}</div>
 <div>{trace(row, key, view)}</div></div>
-<details><summary>Locator</summary><code>{text(row["locator"])}</code></details>
+<details><summary>Image details</summary><code>{text(row["locator"])}</code>{source}</details>
 </section>"""
 
 

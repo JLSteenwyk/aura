@@ -17,6 +17,16 @@
   const overlaps=(a,b)=>Math.min(a.right,b.right)>Math.max(a.left,b.left) &&
                         Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top);
   const shorten=(s,n)=>Array.from((s||'').trim().replace(/\s+/g,' ')).slice(0,n).join('');
+  // Give a designer a lead to check in the original page. Never save inline payloads,
+  // credentials, fragments or signed image parameters.
+  function imageSource(raw) {
+    if(!raw) return '';
+    try {
+      const u = new URL(raw, document.baseURI);
+      if(!['https:', 'http:'].includes(u.protocol) || u.username || u.password) return '';
+      return (u.origin + u.pathname).slice(0, 520);
+    } catch {return ''}
+  }
   function region(el){
     const group=el.closest("nav,header,aside,main,footer,article,dialog,[role=navigation],[role=main],[role=dialog]");
     return group?.getAttribute('role')||group?.localName||"body";
@@ -33,7 +43,11 @@
       const label=el.getAttribute('alt')||el.getAttribute('aria-label')||
         (type==='svg'?el.querySelector('title')?.textContent:'');
       const row={type,region:region(el),locator:locator(el),label:shorten(label,88),box:rect(b),inViewport:touching(b)};
-      if(type==='img')row.naturalPixels=[el.naturalWidth,el.naturalHeight];
+      if(type==='img'){
+        row.naturalPixels=[el.naturalWidth,el.naturalHeight];
+        const source=imageSource(el.currentSrc||el.src);
+        if(source)row.sourceHint=source;
+      }
       if(type==='svg'){
         row.viewBox=shorten(el.getAttribute('viewBox'),80);
         const colors=new Set();
@@ -71,9 +85,21 @@
   const selectors='body,header,nav,main,h1,h2,h3,h4,p,button,[role=button],[role=heading],a,small,label,blockquote,section,article,footer,li,figcaption,dt,dd';
   const scripts=['Latin','Han','Arabic','Cyrillic','Devanagari','Hangul','Greek','Hebrew','Thai','Hiragana','Katakana'].map(name=>
     [name,new RegExp('\\p{Script='+name+'}','u')]);
-  for(const el of document.querySelectorAll(selectors)){
+  // Short shifts inside a headline often disappear in a group of identical h2s.
+  // Keep the changed run and its surrounding line together as distinct evidence.
+  const heading='h1,h2,h3,h4,[role=heading]';
+  const emphasis=':is('+heading+') :is(span,i,em,b,strong,mark,small,a)';
+  for(const el of document.querySelectorAll(selectors+','+emphasis)){
     if(!visible(el))continue;
     const css=getComputedStyle(el), tag=el.localName, landmark=region(el);
+    const host=el.matches(emphasis)?el.closest(heading):null;
+    let accentOf='';
+    if(host && host!==el){
+      const base=getComputedStyle(host);
+      if(['fontFamily','fontWeight','fontStyle','color','fontVariationSettings'].some(k=>base[k]!==css[k])){
+        accentOf=shorten(host.innerText,100);
+      }else if(!el.matches(selectors))continue;
+    }
     const styles=Object.fromEntries(['fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing',
         'fontOpticalSizing','fontVariationSettings','fontFeatureSettings','direction','writingMode','textTransform',
         'color','backgroundColor','borderRadius','borderTopColor','borderTopWidth'].map(k=>[k,css[k]]));
@@ -83,13 +109,14 @@
     const language=shorten(el.closest("[lang]")?.lang,36);
     const layers=paint(el,b,styles);
     const role=shorten(el.getAttribute("role"),40);
-    const id=JSON.stringify([landmark,tag,role,language,writingSystems,styles,layers]);
+    const id=JSON.stringify([landmark,tag,role,language,writingSystems,styles,layers,!!accentOf]);
     const prior=seen.get(id);
     if(prior&&(prior.inViewport||!top)){prior.occurrences++;continue}
     seen.set(id,{tag,role,region:landmark,language,writingSystems,locator:locator(el),example,inViewport:top,
+        ...(accentOf?{accentOf}:{}),
         occurrences:(prior?.occurrences||0)+1,box:rect(b),styles,...layers});
   }
-  const rank=r=>(r.tag==="h1"?8:0)+(r.inViewport?4:0)+(r.example?2:0)+(r.tag==="h2"?1:0);
+  const rank=r=>(r.tag==="h1"?8:0)+(r.inViewport?4:0)+(r.example?2:0)+(r.tag==="h2"?1:0)+(r.accentOf?3:0);
   const samples=[...seen.values()].sort((a,b)=>rank(b)-rank(a)).slice(0,80);
   const links=[];
   for(const a of document.links){
