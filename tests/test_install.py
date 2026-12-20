@@ -65,6 +65,61 @@ class LocalCopy(unittest.TestCase):
         self.assertEqual(list(self.target.iterdir()), [info.parent])
         self.assertEqual(info.read_text(), "My changes")
 
+    def prior(self):
+        previous = self.root / "previous" / "skills"
+        for name in ["aura", "aura-board"]:
+            old = previous / name
+            old.mkdir(parents=True)
+            (old / "SKILL.md").write_text("old " + name)
+        install.install(self.target, source=previous)
+        return previous
+
+    def test_verified_upgrade(self):
+        previous = self.prior()
+        args = ["aura", "aura-board", "aura-type"]
+        self.assertEqual(
+            install.install(self.target, args, previous=previous, dry_run=True),
+            (args, []),
+        )
+        self.assertFalse((self.root / "aura-backups").exists())
+        install.install(self.target, args, previous=previous)
+        (backup,) = (self.root / "aura-backups").iterdir()
+        self.assertEqual(install.inventory(backup), install.inventory(previous))
+        self.assertEqual(install.install(self.target, args), ([], args))
+        self.assertEqual(
+            install.install(self.target, args, previous=previous), ([], args)
+        )
+        self.assertEqual(list(backup.parent.iterdir()), [backup])
+
+    def test_upgrade_preserves_edits_and_rejects_same_tree(self):
+        previous = self.prior()
+        (self.target / "aura-board/art.svg").write_text("a new draft")
+        before = install.inventory(self.target)
+        with self.assertRaisesRegex(ValueError, "Local changes"):
+            install.install(self.target, previous=previous)
+        with self.assertRaisesRegex(ValueError, "separate"):
+            install.install(self.target, previous=self.target)
+        self.assertEqual(install.inventory(self.target), before)
+        self.assertFalse((self.root / "aura-backups").exists())
+
+    def test_upgrade_partial_failure(self):
+        previous = self.prior()
+        rename = Path.rename
+
+        def fail(path, dest):
+            if dest == self.target / "aura-board" and path.parent.name.startswith(
+                ".install-aura-"
+            ):
+                raise OSError("simulated upgrade failure")
+            return rename(path, dest)
+
+        with (
+            patch.object(Path, "rename", fail),
+            self.assertRaisesRegex(OSError, "simulated"),
+        ):
+            install.install(self.target, ["aura", "aura-board"], previous=previous)
+        self.assertEqual(install.inventory(self.target), install.inventory(previous))
+
     def test_alias(self):
         self.target.mkdir()
         (self.target / "aura").symlink_to(self.root, target_is_directory=True)
