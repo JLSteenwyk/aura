@@ -2,8 +2,8 @@
 @font-face{font-family:DM;src:url('../examples/fonts/dm-sans-latin-standard-normal.woff2') format('woff2');font-weight:100 1000;font-display:swap}
 @font-face{font-family:Plex;src:url('../examples/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');font-display:swap}
 :root{--ink:#241e32;--muted:#554f62;--paper:#f8f6ef;--accent:#4834cb;--line:#241e3233;--display:Bricolage,DM,Arial,sans-serif;--mono:Plex,monospace;--gutter:clamp(22px,6.3vw,120px);--space:clamp(62px,7vw,110px);font:450 17px/1.48 DM,Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
-[data-tone=leaf]{--accent:#116558}
-[data-tone=ember]{--accent:#a52646}
+[data-tone=canopy]{--accent:#116558}
+[data-tone=afterglow]{--accent:#a52646}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body,figure,h1,h2,h3,p,blockquote{margin:0}
@@ -55,15 +55,15 @@ sup{font:11px var(--mono);color:var(--accent);margin:-.55em 0 0 -.28em}
 .dek{margin-top:16px;max-width:37ch}
 .intro .dek{max-width:39ch}
 .optics{position:relative;display:grid;place-items:center;min-width:0}
-.optics img{width:104%;max-width:none;margin:-3% -2% -1%;aspect-ratio:1;}
+.optics img{width:88%;max-width:none;margin:5% auto;aspect-ratio:1;object-fit:contain;}
 .optics figcaption,.optics [role=group]{display:flex;align-items:center;justify-content:center}
 .optics figcaption{position:absolute;bottom:-.95rem;gap:14px}
 .optics [role=group]{gap:1px}
 .optics .eyebrow{font-size:11px;letter-spacing:.075em}
 .tone{width:36px;height:40px;display:grid;place-items:center}
 .tone:after{content:'';width:22px;height:22px;border-radius:50%;background:linear-gradient(140deg,#1029c6 4%,#7573ff 40%,#ed6091 64%,#ffde69 87%)}
-.leaf:after{background:linear-gradient(140deg,#682489 4%,#2358b5 35%,#47bb6b 66%,#dbff54 91%)}
-.ember:after{background:linear-gradient(140deg,#5d165e,#d11358 48%,#ff9d18 84%)}
+.canopy:after{background:linear-gradient(140deg,#682489 4%,#2358b5 35%,#47bb6b 66%,#dbff54 91%)}
+.afterglow:after{background:linear-gradient(140deg,#5d165e,#d11358 48%,#ff9d18 84%)}
 .tone[aria-pressed=true]:after,.tone:hover:after{outline:1px solid;outline-offset:4px}
 .section,.related{border-top:1px solid var(--line);padding-block:var(--space)}
 #work{padding-top:clamp(36px,3.3vw,59px)}

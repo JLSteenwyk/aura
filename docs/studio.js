@@ -3,14 +3,14 @@
   const $=id=>document.getElementById(id);
   const all=selector=>Array.from(document.querySelectorAll(selector));
   const studies=[
-    ['light','Daylight','sapphire, violet and warm yellow'],
-    ['leaf','Canopy','peach, teal and lime'],
-    ['ember','Afterglow','pink, plum and gold']
+    ['swatches','Swatches','indigo, violet, coral and gold'],
+    ['canopy','Canopy','violet, teal and lime'],
+    ['afterglow','Afterglow','plum, pink and gold']
   ];
   all('.tone').forEach((button,i)=>button.addEventListener('click',()=>{
     const [name,label,colors]=studies[i];
-    $('halo').src='brand/'+name+'.webp';
-    $('halo').alt='A rounded A formed by bands of '+colors+' light';
+    $('swatches').src='brand/'+name+'.svg';
+    $('swatches').alt='A fan of seven swatches in '+colors;
     $('tone').textContent='0'+(i+1)+'  /  '+label;
     all('.tone').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
   }));

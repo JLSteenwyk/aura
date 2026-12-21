@@ -2,7 +2,7 @@
 
 > Design a brand with 28 open-source agent skills. Study a website, compare visual directions and make editable brand boards, guidelines, books and mockups.
 
-By Jacob L. Steenwyk. MIT license for original materials. Release 1.2.0. Third-party fonts retain their own licenses.
+By Jacob L. Steenwyk. MIT license for original materials. Release 1.2.1. Third-party fonts retain their own licenses.
 
 - [Install Aura](https://jlsteenwyk.com/aura/#install) with `npx skills@latest add JLSteenwyk/aura`.
 - [Source and license](https://github.com/JLSteenwyk/aura)

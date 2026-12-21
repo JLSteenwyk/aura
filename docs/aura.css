@@ -59,7 +59,7 @@ h1{font-size:clamp(8.2rem,20.7vw,20.5rem);font-weight:620;line-height:.86;letter
 .line,.case-links>*{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.29em}
 .line:hover,.case-links>*:hover{color:var(--accent);text-decoration-thickness:2px}
 .light{position:relative}
-#halo{display:block;width:104%;margin-left:-1.5%;max-width:none;aspect-ratio:1}
+#swatches{display:block;width:88%;margin:5% auto;aspect-ratio:1;object-fit:contain}
 .light figcaption{position:absolute;right:1%;bottom:-1rem;gap:.8rem;font:400 .78rem/1.1 var(--mono);text-transform:uppercase;letter-spacing:.01em}
 .switch{gap:.14rem}
 .tone{width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;border:1px solid transparent}
