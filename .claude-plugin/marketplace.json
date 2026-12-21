@@ -1,7 +1,7 @@
 {
   "name": "aura",
-  "owner": {"name": "Aura"},
-  "metadata": {"description": "Local brand identity tools and design skills."},
+  "owner": {"name": "Jacob L. Steenwyk"},
+  "metadata": {"description": "28 brand identity skills and browser tools for brand boards, guidelines and mockups."},
   "plugins": [
     {
       "name": "aura",

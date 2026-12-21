@@ -55,7 +55,7 @@ The browser tests use headless Chromium with fresh contexts, local files and an 
 - **Direction review.** Checks keep the recommendation hidden initially and notes bound to the right artwork after reordering. An undecided or revision-only response must never become a direction selection.
 - **Small logos.** The alternate Foldline F leaves a completely open pixel in the crease at 16 px. The test samples it and checks each alpha value in six magnifications. It also tries single and paired inputs, replacement, recovery and offline export.
 - **Mockups.** The cylinder trial maps a banded test image to known angles and measures the color reaching the center. It checks the visible-half guide, aspect-ratio warnings, SVG placement, recovery after a malformed file and whether the two flat labels survive a PNG round trip.
-- **Distribution.** The collection checks compare skills with gallery entries, follow local links and verify the example exports. Installer tests run in temporary directories. Validate Claude Code metadata locally with `claude plugin validate . --strict` if available. The public plugin directory has additional requirements including a project license. This edition is local.
+- **Distribution.** The collection checks compare skills with gallery entries, follow local links and verify the example exports. Installer tests run in temporary directories. Validate Claude Code metadata locally with `claude plugin validate . --strict` if available. See the [public site checks](https://github.com/JLSteenwyk/aura/blob/main/site/README.md) for the separate browser and metadata tests.
 
 ## Package a local copy
 

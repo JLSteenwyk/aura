@@ -1,6 +1,6 @@
 # Credits and materials
 
-Aura was developed with Codex as a local companion to Iris, Jacob L. Steenwyk’s scientific plotting skills. The request for comparable visual directions before a new identity is expanded comes from the project owner. The [research notes](RESEARCH.md) distinguish that preference from published evidence.
+Aura was developed with Codex as a companion to Iris, Jacob L. Steenwyk’s scientific plotting skills. The request for comparable visual directions before a new identity is expanded comes from the project owner. The [research notes](RESEARCH.md) distinguish that preference from published evidence.
 
 ## Identities
 
@@ -39,4 +39,6 @@ The two original SVG layouts were generated in Python 3.12.9 with Matplotlib 3.1
 
 The browser proofs use fresh headless Chromium contexts through Playwright. The PDF was printed from the same editable HTML, then independently rendered and inspected. The reader pages use markdown-it-py. Development libraries are installed separately. See [verification notes](tests/README.md) for what the checks cover.
 
-No public release, trademark clearance or permission for third-party assets follows from this local exercise. For an actual client, confirm the approved masters and their permitted uses with the owner.
+## License
+
+The [MIT license](LICENSE) applies to Aura’s original code, skills, documentation and fictional examples. The font licenses above and the terms for third-party materials continue to apply. Website observations do not confer rights to third-party artwork or imply an endorsement. For client work, confirm the approved masters and their permitted uses with the owner.

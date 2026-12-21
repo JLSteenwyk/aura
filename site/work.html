@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="shell study">
+<div class="trail"><a href="{{ home }}#work">Selected work</a> / {{ c.name }}</div>
+<section class="heading"><div><h1>{{ c.name }}</h1><p class="subtitle">{{ c.short }}</p></div>
+<div><p>{{ c.intro }}</p><a class="pill primary" href="{{ root }}{{ c.action[1] }}">{{ c.action[0] }} {{ arrow() }}</a></div></section>
+<a class="proof {{ c.id }}" href="{{ root }}{{ media[c.big].original }}" aria-label="View the full-size {{ c.name }} image">{{ picture(c.big,'eager') }}</a>
+<div class="caption"><span>Fictional project &nbsp; / &nbsp; {{ c.name }}</span><a href="{{ root }}{{ media[c.big].original }}">Full size {{ arrow() }}</a></div>
+<div class="section breakdown"><div><h2>{{ c.question }}</h2></div>
+<div class="notes">{% for name,body in c.notes %}<h3>{{ name }}</h3><p>{{ body }}</p>{% endfor %}</div></div>
+<div class="section prompt-section"><div><h2>Try the brief</h2><p>Adapt this prompt with <a href="{{ root }}skills/{{ c.skill }}/">${{ c.skill }}</a>.</p></div>{{ prompt(c.prompt) }}</div>
+<div class="related"><h2>Open the files</h2><div class="list">{% for label,href in c.links %}<a href="{{ root }}{{ href }}">{{ label }} {{ arrow() }}</a>{% endfor %}</div></div>
+<a class="next" href="../{{ nxt.id }}/"><span class="eyebrow">Next project</span>{{ nxt.name }} {{ arrow('right') }}</a>
+</div>
+{% endblock %}

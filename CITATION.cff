@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite Aura and the release used. Credit source artwork and fonts separately."
+type: software
+title: Aura
+version: 1.2.0
+authors:
+  - family-names: Steenwyk
+    given-names: Jacob L.
+repository-code: "https://github.com/JLSteenwyk/aura"
+url: "https://jlsteenwyk.com/aura/"
+license: MIT
+keywords:
+  - brand identity
+  - brand guidelines
+  - agent skills
+  - graphic design
+  - design systems

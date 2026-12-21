@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="shell detail">
+<div class="trail"><a href="{{ root }}skills/">All skills</a> / {{ s.phase }} / <code>${{ s.id }}</code></div>
+<section class="skill-head">
+<div><h1>{{ heading }}</h1><p class="dek">{{ s.summary }}</p><div class="actions"><a class="pill primary" href="#prompt">Try a prompt {{ arrow('down') }}</a><a href="{{ repo }}/tree/main/skills/{{ s.id }}">View source {{ arrow() }}</a></div></div>
+<aside><span class="eyebrow">Worked example</span><h2>{{ s.lesson }}</h2><p>{{ s.result }}</p><a href="{{ root }}{{ s.url }}">{{ s.link }} {{ arrow() }}</a></aside>
+</section>
+<section class="section prompt-section" id="prompt"><div><h2>Try this skill</h2><p><a href="{{ home }}#install">Install Aura</a> and adapt this prompt for your project. With the Claude Code plugin, use <code>/aura:{{ s.id }}</code>.</p></div>
+<div>{{ prompt(s.prompt) }}<p class="check"><strong>Check the result</strong> {{ s.check }}</p></div></section>
+{% if sample %}<a href="{{ root }}work/{{ sample.id }}/" class="sample">{{ picture(visual) }}<div><span class="eyebrow">Project · {{ sample.name }}</span><strong>{{ sample.question }} {{ arrow() }}</strong></div></a>{% endif %}
+<div class="article-grid section"><nav aria-label="On this page"><span class="eyebrow">Method</span>{{ toc|safe }}</nav>
+<article class="prose">{{ article|safe }}</article></div>
+<div class="related"><h2>Related skills</h2><div class="list">{% for page in related %}<a href="../{{ page.id }}/">{{ page.title }} {{ arrow() }}</a>{% endfor %}</div></div>
+</div>
+{% endblock %}

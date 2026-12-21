@@ -1,37 +1,57 @@
 # Aura
 
-Design a brand from a brief, document one from a website, or put existing artwork to work. Aura includes a project guide and 27 independent skills. A project can begin with a single question or a nearly finished identity.
+[![Aura · 28 agent skills for brand identity](brand/aura-preview.png)](https://jlsteenwyk.com/aura/)
 
-**[Open Board Studio](skills/aura-board/assets/studio/index.html)** · [Explore Aura](Start-here.html) · [Build a prompt](Start-here.html#brief) · [Browse the 28 skills](Start-here.html#skills) · [Install](INSTALL.md) · [Read the research](RESEARCH.md)
+**Aura is a collection of 28 open-source brand design skills for Claude Code, Codex and OpenCode.** Start with a website, a folder of artwork or a single idea. Compare visual directions, build an editable brand board and give your team practical guidelines for using it.
 
-[![Aura Board Studio with an editable Overtone brief, a six-panel identity and three layout studies](examples/overtone/studio.png)](skills/aura-board/assets/studio/index.html)
+[Explore Aura](https://jlsteenwyk.com/aura/) · [Try Board Studio](https://jlsteenwyk.com/aura/skills/aura-board/assets/studio/) · [Browse the skills](https://jlsteenwyk.com/aura/skills/) · [Download the offline kit](https://github.com/JLSteenwyk/aura/releases/latest)
 
 ## Try it in a minute
 
-Download or clone the project, then open `Start-here.html` locally. The pages work offline after extraction. In **Board Studio**, select **Try 3 directions**. Compare the same concert on a poster and ticket, then choose **Open B** and change the headline. Switch to **Pair** to inspect the two sheets together.
+[Open the Overtone comparison](https://jlsteenwyk.com/aura/skills/aura-board/assets/studio/#overtone). Look at the small tickets first. Which one would you recognize from its poster? Choose **Open B**, change the headline and switch to **Pair** to see the two sheets together. No sign-in or installation is required.
 
-**Save project** keeps an editable file with the selected originals. **Export** produces PNGs or a ZIP with a local viewer. Keep the project private when it contains restricted source material. The editor uses the files on your device. It needs no server or Python installation.
+[![Three Overtone posters with matching tickets for one concert](examples/overtone/directions.png)](https://jlsteenwyk.com/aura/work/overtone/)
 
-[Compare the three directions](skills/aura-board/assets/studio/index.html#overtone) · [Read the Overtone study](examples/overtone/README.md) · [View the portrait](examples/overtone/portrait.png) · [Editor and command reference](skills/aura-board/references/studio.md)
+**Save project** keeps an editable file with the selected originals. **Export** produces PNGs or a ZIP with a local viewer. The browser tools work on your device. Keep editable projects private when they contain restricted artwork or fonts.
+
+## Install
+
+Run the [Skills CLI](https://github.com/vercel-labs/skills) from your project. Choose your assistant and the skills you need.
+
+```sh
+npx skills@latest add JLSteenwyk/aura
+```
+
+Start a new session. Use `$aura` in Codex, `/aura` for a direct Claude Code installation or ask OpenCode to use the aura skill by name. The project guide and each of the 27 specialists can work independently.
+
+For the Claude Code plugin, use the marketplace command instead.
+
+```text
+/plugin install aura --marketplace JLSteenwyk/aura
+```
+
+Use `/aura:aura` with the plugin. See the [installation guide](INSTALL.md) for manual setup, updates and removal. To use the browser tools offline, extract the [full kit](https://github.com/JLSteenwyk/aura/releases/latest) and open `Start-here.html`.
 
 ## See how it works
 
 | Start with | Try | Look for |
 | --- | --- | --- |
-| A new idea | [Nightjar](examples/nightjar/review.html) | Compare three posters and their tickets. Reveal the design notes, ask for a revision or choose a direction. Inspect the [editable artwork](examples/nightjar/directions.html). |
-| An existing mark and two inks | [Print workshop](examples/foldline/studies/workshop.html) | Compare a roller and a paper flower on matching posters and counter passes. The original mark stays fixed. |
-| Some fixed assets | [Foldline](examples/foldline/board.html) | Change the inks on the [shop page](examples/foldline/shop.html). Find the same idea on the [flat artwork](examples/foldline/flat.html) and in the [manual](examples/foldline/manual.html). |
+| A new idea | [Nightjar](https://jlsteenwyk.com/aura/examples/nightjar/review.html) | Compare three posters and their tickets. Reveal the design notes, ask for a revision or choose a direction. Inspect the [editable artwork](https://jlsteenwyk.com/aura/examples/nightjar/directions.html). |
+| An existing mark and two inks | [Print workshop](https://jlsteenwyk.com/aura/examples/foldline/studies/workshop.html) | Compare a roller and a paper flower on matching posters and counter passes. The original mark stays fixed. |
+| Some fixed assets | [Foldline](https://jlsteenwyk.com/aura/examples/foldline/board.html) | Change the inks on the [shop page](https://jlsteenwyk.com/aura/examples/foldline/shop.html). Find the same idea on the [flat artwork](https://jlsteenwyk.com/aura/examples/foldline/flat.html) and in the [manual](https://jlsteenwyk.com/aura/examples/foldline/manual.html). |
 | A public brand | [Tacit Labs study](examples/website.md) | Compare the glyphs on a homepage and an article at two widths. Decide which conventions still need owner evidence. |
 
-**[Test a small logo](skills/aura-logo/assets/proof/index.html)**. Check the crease in the two Foldline marks at 16 pixels, then load your own files. Compare the [PNG proof](examples/foldline/studies/mark-proof.png) with the [live signatures](examples/foldline/studies/specimen.html#marks).
+**[Test a small logo](https://jlsteenwyk.com/aura/skills/aura-logo/assets/proof/index.html)**. Check the crease in the two Foldline marks at 16 pixels, then load your own files. Compare the [PNG proof](examples/foldline/studies/mark-proof.png) with the [live signatures](https://jlsteenwyk.com/aura/examples/foldline/studies/specimen.html#marks).
 
-**[Try an object with your own artwork](skills/aura-mockups/assets/wrap/index.html)**. Turn the Daymark tins to inspect the seam, switch to one tin and try a logo. You can open [the scene](examples/daymark/scene.png) or download the [first](examples/daymark/label-1.png) and [second](examples/daymark/label-2.png) labels as input examples. The editor works inside the standalone `aura-mockups` folder too.
+**[Try an object with your own artwork](https://jlsteenwyk.com/aura/skills/aura-mockups/assets/wrap/index.html)**. Turn the Daymark tins to inspect the seam, switch to one tin and try a logo. You can open [the scene](examples/daymark/scene.png) or download the [first](examples/daymark/label-1.png) and [second](examples/daymark/label-2.png) labels as input examples. The editor works inside the standalone `aura-mockups` folder too.
 
 Nightjar, Foldline, Overtone and Daymark are fictional. Tacit Labs is an independent, dated study. The [credits](CREDITS.md) identify the sources and limits of each example.
 
+Find the [12-page brand manual](output/pdf/Foldline.pdf), [interactive examples](https://jlsteenwyk.com/aura/#work) and [research notes](RESEARCH.md).
+
 ## Use the skills
 
-Open `Start-here.html` in a browser after extracting the full kit. It runs offline. Choose a starting point and output. For a website, specify whether it is the subject, creative inspiration or a layout reference, then paste the generated prompt into a conversation with the skills available. The builder keeps drafts only in the current page. Attach files or name their project folder in that conversation.
+Open the [brief builder](https://jlsteenwyk.com/aura/Start-here.html#brief) or use the extracted kit offline. Choose a starting point and output. For a website, specify whether it is the subject, creative inspiration or a layout reference, then paste the generated prompt into a conversation with the skills available. The builder keeps drafts only in the current page. Attach files or name their project folder in that conversation.
 
 If the skills are already installed, start a new session and type `$aura` in Codex. Otherwise, follow the [installation guide](INSTALL.md). At the Aura root the local installer takes two commands.
 
@@ -72,12 +92,12 @@ For a new identity, Aura presents two or three comparable visual directions and 
 
 | Need | Ask for | Inspect a finished example |
 | --- | --- | --- |
-| Show the look | `$aura-board` | [Six-panel PNG](examples/foldline/proof/board.png), separate panels and [editable layout](examples/foldline/board.html) |
-| Help someone use it | `$aura-guidelines` | [Working guide](examples/foldline/guidelines.md), [CSS](examples/foldline/system/tokens.css) and [visual reference](examples/foldline/system/reference.html) |
-| Teach the system | `$aura-book` | [Editable manual](examples/foldline/manual.html) and [12-page digital PDF](output/pdf/Foldline.pdf) |
+| Show the look | `$aura-board` | [Six-panel PNG](examples/foldline/proof/board.png), separate panels and [editable layout](https://jlsteenwyk.com/aura/examples/foldline/board.html) |
+| Help someone use it | `$aura-guidelines` | [Working guide](examples/foldline/guidelines.md), [CSS](examples/foldline/system/tokens.css) and [visual reference](https://jlsteenwyk.com/aura/examples/foldline/system/reference.html) |
+| Teach the system | `$aura-book` | [Editable manual](https://jlsteenwyk.com/aura/examples/foldline/manual.html) and [12-page digital PDF](output/pdf/Foldline.pdf) |
 | Produce all three | `$aura` with “all three” | One brief, shared masters and the three outputs above |
-| Apply an established system | One of the [specialists](Start-here.html#skills) | [Campaign](examples/foldline/studies/campaign.html), [print report with Iris](examples/foldline/studies/press.html) or [motion study](examples/foldline/studies/specimen.html#motion) |
-| Check a handoff | `$aura-audit` or `$aura-assets` | [Findings](examples/foldline/studies/audit.md), [placement guide](examples/foldline/handoff/index.html) and [contractor archive](examples/foldline/delivery/kit.zip) |
+| Apply an established system | One of the [specialists](https://jlsteenwyk.com/aura/skills/) | [Campaign](https://jlsteenwyk.com/aura/examples/foldline/studies/campaign.html), [print report with Iris](https://jlsteenwyk.com/aura/examples/foldline/studies/press.html) or [motion study](https://jlsteenwyk.com/aura/examples/foldline/studies/specimen.html#motion) |
+| Check a handoff | `$aura-audit` or `$aura-assets` | [Findings](examples/foldline/studies/audit.md), [placement guide](https://jlsteenwyk.com/aura/examples/foldline/handoff/index.html) and [contractor archive](examples/foldline/delivery/kit.zip) |
 
 An open-ended package defaults to a board, a short guide, editable sources and reusable values. A review stays a review. The full book, new logo, campaign and release are separate decisions.
 
@@ -102,3 +122,9 @@ Compare the result with the [project values](examples/foldline/system/tokens.jso
 - [Tests, reproduction steps and limits](tests/README.md)
 
 The skills are instructions for a capable assistant. They can work without the optional scripts. A rendered proof requires a renderer. Public website study requires browsing or supplied captures. Final print decisions require the intended production process.
+
+## Contributing and license
+
+Aura is by [Jacob L. Steenwyk](https://jlsteenwyk.com/), creator of [Iris](https://jlsteenwyk.com/iris/). See the [contribution guide](https://github.com/JLSteenwyk/aura/blob/main/CONTRIBUTING.md) and [citation](CITATION.cff).
+
+The [MIT license](LICENSE) covers Aura’s original code, skills, documentation and fictional examples. Fonts retain their own licenses. See [credits](CREDITS.md) for third-party materials and sources.

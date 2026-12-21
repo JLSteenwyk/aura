@@ -1,6 +1,26 @@
 # Install Aura
 
-Start with a local copy of the private repository or unzip one archive. With repository access, `gh repo clone JLSteenwyk/aura` creates the full project. Open the extracted `Aura` folder for the full kit or `Aura-skills` for the skills-only copy. The 28 folders in `skills/` contain one project guide and 27 specialists. Each works independently. Use the main `aura` folder to get the shared reference notes and optional command-line tools.
+## Choose an assistant
+
+Run the [Skills CLI](https://github.com/vercel-labs/skills) in your project. Select Codex, Claude Code or OpenCode, then choose your skills.
+
+```sh
+npx skills@latest add JLSteenwyk/aura
+```
+
+To install just the project guide, add `--skill aura`. For a specific task, use a name such as `--skill aura-board`. In OpenCode you can ask “Use the aura skill to interview me about a print shop, then show me two directions for an opening invitation.”
+
+For the Claude Code plugin, use this alternative. Avoid installing the same skills twice.
+
+```text
+/plugin install aura --marketplace JLSteenwyk/aura
+```
+
+If your version needs separate steps, run `/plugin marketplace add JLSteenwyk/aura` followed by `/plugin install aura@aura`. Use `/aura:aura` or `/aura:aura-board` for the plugin.
+
+## Offline kit or manual install
+
+Download [the full kit or the smaller skills archive](https://github.com/JLSteenwyk/aura/releases/latest) and unzip it. Open the folder containing `skills/`. You can also clone the project using `gh repo clone JLSteenwyk/aura`. The 28 folders include one project guide and 27 independent specialists.
 
 From this folder in Terminal, inspect the plan, then install. Python 3.9 or later suffices for the installer. There are no package downloads.
 

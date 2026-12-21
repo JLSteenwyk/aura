@@ -14,16 +14,25 @@
 <a href="../../Start-here.html" class="setup">← Studio</a>
 </header>
 <main class="page reader">
-<aside class="side"><div class="pin"><div class="label">Studio notes</div><nav aria-label="On this page" class="page-toc"><a href="#try-it-in-a-minute">Try it in a minute</a><a href="#see-how-it-works">See how it works</a><a href="#use-the-skills">Use the skills</a><a href="#a-website-to-an-identity-page">A website to an identity page</a><a href="#image-dimensions">Image dimensions</a><a href="#three-starting-prompts">Three starting prompts</a><a href="#choose-the-deliverable">Choose the deliverable</a><a href="#return-for-the-next-job">Return for the next job</a><a href="#go-deeper">Go deeper</a></nav><div class="doc-links"><a class="doc-action" href="install.html">Install Aura ↗</a><a class="doc-action" href="../../Start-here.html#brief">Build a brief ↗</a></div></div></aside>
+<aside class="side"><div class="pin"><div class="label">Studio notes</div><nav aria-label="On this page" class="page-toc"><a href="#try-it-in-a-minute">Try it in a minute</a><a href="#install">Install</a><a href="#see-how-it-works">See how it works</a><a href="#use-the-skills">Use the skills</a><a href="#a-website-to-an-identity-page">A website to an identity page</a><a href="#image-dimensions">Image dimensions</a><a href="#three-starting-prompts">Three starting prompts</a><a href="#choose-the-deliverable">Choose the deliverable</a><a href="#return-for-the-next-job">Return for the next job</a><a href="#go-deeper">Go deeper</a><a href="#contributing-and-license">Contributing and license</a></nav><div class="doc-links"><a class="doc-action" href="install.html">Install Aura ↗</a><a class="doc-action" href="../../Start-here.html#brief">Build a brief ↗</a></div></div></aside>
 <article id="text">
 <h1 id="aura">Aura</h1>
-<p>Design a brand from a brief, document one from a website, or put existing artwork to work. Aura includes a project guide and 27 independent skills. A project can begin with a single question or a nearly finished identity.</p>
-<p><strong><a href="../../skills/aura-board/assets/studio/index.html">Open Board Studio</a></strong> · <a href="../../Start-here.html">Explore Aura</a> · <a href="../../Start-here.html#brief">Build a prompt</a> · <a href="../../Start-here.html#skills">Browse the 28 skills</a> · <a href="install.html">Install</a> · <a href="research.html">Read the research</a></p>
-<p><a href="../../skills/aura-board/assets/studio/index.html"><img src="../../examples/overtone/studio.png" alt="Aura Board Studio with an editable Overtone brief, a six-panel identity and three layout studies" /></a></p>
+<p><a href="../../Start-here.html"><img src="../../brand/aura-preview.png" alt="Aura · 28 agent skills for brand identity" /></a></p>
+<p><strong>Aura is a collection of 28 open-source brand design skills for Claude Code, Codex and OpenCode.</strong> Start with a website, a folder of artwork or a single idea. Compare visual directions, build an editable brand board and give your team practical guidelines for using it.</p>
+<p><a href="../../Start-here.html">Explore Aura</a> · <a href="../../skills/aura-board/assets/studio/index.html">Try Board Studio</a> · <a href="../../Start-here.html#skills">Browse the skills</a> · <a href="https://github.com/JLSteenwyk/aura/releases/latest">Download the offline kit</a></p>
 <h2 id="try-it-in-a-minute">Try it in a minute</h2>
-<p>Download or clone the project, then open <code>Start-here.html</code> locally. The pages work offline after extraction. In <strong>Board Studio</strong>, select <strong>Try 3 directions</strong>. Compare the same concert on a poster and ticket, then choose <strong>Open B</strong> and change the headline. Switch to <strong>Pair</strong> to inspect the two sheets together.</p>
-<p><strong>Save project</strong> keeps an editable file with the selected originals. <strong>Export</strong> produces PNGs or a ZIP with a local viewer. Keep the project private when it contains restricted source material. The editor uses the files on your device. It needs no server or Python installation.</p>
-<p><a href="../../skills/aura-board/assets/studio/index.html#overtone">Compare the three directions</a> · <a href="overtone.html">Read the Overtone study</a> · <a href="../../examples/overtone/portrait.png">View the portrait</a> · <a href="board-studio.html">Editor and command reference</a></p>
+<p><a href="../../skills/aura-board/assets/studio/index.html#overtone">Open the Overtone comparison</a>. Look at the small tickets first. Which one would you recognize from its poster? Choose <strong>Open B</strong>, change the headline and switch to <strong>Pair</strong> to see the two sheets together. No sign-in or installation is required.</p>
+<p><a href="overtone.html"><img src="../../examples/overtone/directions.png" alt="Three Overtone posters with matching tickets for one concert" /></a></p>
+<p><strong>Save project</strong> keeps an editable file with the selected originals. <strong>Export</strong> produces PNGs or a ZIP with a local viewer. The browser tools work on your device. Keep editable projects private when they contain restricted artwork or fonts.</p>
+<h2 id="install">Install</h2>
+<p>Run the <a href="https://github.com/vercel-labs/skills">Skills CLI</a> from your project. Choose your assistant and the skills you need.</p>
+<pre tabindex="0"><code class="language-sh">npx skills@latest add JLSteenwyk/aura
+</code></pre>
+<p>Start a new session. Use <code>$aura</code> in Codex, <code>/aura</code> for a direct Claude Code installation or ask OpenCode to use the aura skill by name. The project guide and each of the 27 specialists can work independently.</p>
+<p>For the Claude Code plugin, use the marketplace command instead.</p>
+<pre tabindex="0"><code class="language-text">/plugin install aura --marketplace JLSteenwyk/aura
+</code></pre>
+<p>Use <code>/aura:aura</code> with the plugin. See the <a href="install.html">installation guide</a> for manual setup, updates and removal. To use the browser tools offline, extract the <a href="https://github.com/JLSteenwyk/aura/releases/latest">full kit</a> and open <code>Start-here.html</code>.</p>
 <h2 id="see-how-it-works">See how it works</h2>
 <div class="reader-table"><table aria-label="See how it works" role="table">
 <thead role="rowgroup">
@@ -71,8 +80,9 @@
 <p><strong><a href="../../skills/aura-logo/assets/proof/index.html">Test a small logo</a></strong>. Check the crease in the two Foldline marks at 16 pixels, then load your own files. Compare the <a href="../../examples/foldline/studies/mark-proof.png">PNG proof</a> with the <a href="../../examples/foldline/studies/specimen.html#marks">live signatures</a>.</p>
 <p><strong><a href="../../skills/aura-mockups/assets/wrap/index.html">Try an object with your own artwork</a></strong>. Turn the Daymark tins to inspect the seam, switch to one tin and try a logo. You can open <a href="../../examples/daymark/scene.png">the scene</a> or download the <a href="../../examples/daymark/label-1.png">first</a> and <a href="../../examples/daymark/label-2.png">second</a> labels as input examples. The editor works inside the standalone <code>aura-mockups</code> folder too.</p>
 <p>Nightjar, Foldline, Overtone and Daymark are fictional. Tacit Labs is an independent, dated study. The <a href="credits.html">credits</a> identify the sources and limits of each example.</p>
+<p>Find the <a href="../../output/pdf/Foldline.pdf">12-page brand manual</a>, <a href="../../Start-here.html#work">interactive examples</a> and <a href="research.html">research notes</a>.</p>
 <h2 id="use-the-skills">Use the skills</h2>
-<p>Open <code>Start-here.html</code> in a browser after extracting the full kit. It runs offline. Choose a starting point and output. For a website, specify whether it is the subject, creative inspiration or a layout reference, then paste the generated prompt into a conversation with the skills available. The builder keeps drafts only in the current page. Attach files or name their project folder in that conversation.</p>
+<p>Open the <a href="../../Start-here.html#brief">brief builder</a> or use the extracted kit offline. Choose a starting point and output. For a website, specify whether it is the subject, creative inspiration or a layout reference, then paste the generated prompt into a conversation with the skills available. The builder keeps drafts only in the current page. Attach files or name their project folder in that conversation.</p>
 <p>If the skills are already installed, start a new session and type <code>$aura</code> in Codex. Otherwise, follow the <a href="install.html">installation guide</a>. At the Aura root the local installer takes two commands.</p>
 <pre tabindex="0"><code class="language-sh">python3 tools/install.py --dry-run
 python3 tools/install.py
@@ -176,6 +186,9 @@ python3 skills/aura/scripts/aura.py build examples/foldline/brand.json --mode ap
 <li><a href="testing.html">Tests, reproduction steps and limits</a></li>
 </ul>
 <p>The skills are instructions for a capable assistant. They can work without the optional scripts. A rendered proof requires a renderer. Public website study requires browsing or supplied captures. Final print decisions require the intended production process.</p>
+<h2 id="contributing-and-license">Contributing and license</h2>
+<p>Aura is by <a href="https://jlsteenwyk.com/">Jacob L. Steenwyk</a>, creator of <a href="https://jlsteenwyk.com/iris/">Iris</a>. See the <a href="https://github.com/JLSteenwyk/aura/blob/main/CONTRIBUTING.md">contribution guide</a> and <a href="../../CITATION.cff">citation</a>.</p>
+<p>The <a href="../../LICENSE">MIT license</a> covers Aura’s original code, skills, documentation and fictional examples. Fonts retain their own licenses. See <a href="credits.html">credits</a> for third-party materials and sources.</p>
 
 <div class="closing"><a href="../../README.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
 </article>

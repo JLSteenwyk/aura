@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 LIST = "tools/contents.txt"
 RUNNABLE = {"tools/install.py", "skills/aura/scripts/aura.py"}
-EXTRA = {"INSTALL.md", "tools/install.py"}
+EXTRA = {"LICENSE", "INSTALL.md", "tools/install.py"}
 ARCHIVES = {"Aura-kit.zip": "Aura", "Aura-skills.zip": "Aura-skills"}
 
 

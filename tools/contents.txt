@@ -2,11 +2,14 @@
 .claude-plugin/marketplace.json
 .claude-plugin/plugin.json
 .gitignore
+CITATION.cff
 CREDITS.md
 INSTALL.md
+LICENSE
 README.md
 RESEARCH.md
 Start-here.html
+brand/aura-preview.png
 brand/bricolage-OFL.txt
 brand/bricolage-grotesque-latin-standard-normal.woff2
 brand/ember.webp

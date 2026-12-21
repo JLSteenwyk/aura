@@ -54,6 +54,14 @@ def relative(path):
 
 
 def link_from(source, link):
+    # Keep the downloadable guide useful offline even when GitHub needs absolute links.
+    public = "https://jlsteenwyk.com/aura/"
+    if source == ROOT / "README.md" and link.startswith(public):
+        local = link[len(public):]
+        local = {"": "Start-here.html", "skills/": "Start-here.html#skills",
+                 "#work": "Start-here.html#work", "work/overtone/": "examples/overtone/README.md"}.get(local, local)
+        local = local.replace("assets/studio/#", "assets/studio/index.html#")
+        link = local + "index.html" if local.endswith("/") else local
     url = urlsplit(link)
     if url.scheme or url.netloc or not url.path:
         return link

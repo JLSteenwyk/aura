@@ -14,10 +14,20 @@
 <a href="../../Start-here.html" class="setup">← Studio</a>
 </header>
 <main class="page reader">
-<aside class="side"><div class="pin"><div class="label">Studio notes</div><nav aria-label="On this page" class="page-toc"><a href="#updating-an-earlier-copy">Updating an earlier copy</a><a href="#first-project">First project</a></nav><div class="doc-links"><a class="doc-action" href="../../Start-here.html#brief">Build a brief ↗</a></div></div></aside>
+<aside class="side"><div class="pin"><div class="label">Studio notes</div><nav aria-label="On this page" class="page-toc"><a href="#choose-an-assistant">Choose an assistant</a><a href="#offline-kit-or-manual-install">Offline kit or manual install</a><a href="#updating-an-earlier-copy">Updating an earlier copy</a><a href="#first-project">First project</a></nav><div class="doc-links"><a class="doc-action" href="../../Start-here.html#brief">Build a brief ↗</a></div></div></aside>
 <article id="text">
 <h1 id="install-aura">Install Aura</h1>
-<p>Start with a local copy of the private repository or unzip one archive. With repository access, <code>gh repo clone JLSteenwyk/aura</code> creates the full project. Open the extracted <code>Aura</code> folder for the full kit or <code>Aura-skills</code> for the skills-only copy. The 28 folders in <code>skills/</code> contain one project guide and 27 specialists. Each works independently. Use the main <code>aura</code> folder to get the shared reference notes and optional command-line tools.</p>
+<h2 id="choose-an-assistant">Choose an assistant</h2>
+<p>Run the <a href="https://github.com/vercel-labs/skills">Skills CLI</a> in your project. Select Codex, Claude Code or OpenCode, then choose your skills.</p>
+<pre tabindex="0"><code class="language-sh">npx skills@latest add JLSteenwyk/aura
+</code></pre>
+<p>To install just the project guide, add <code>--skill aura</code>. For a specific task, use a name such as <code>--skill aura-board</code>. In OpenCode you can ask “Use the aura skill to interview me about a print shop, then show me two directions for an opening invitation.”</p>
+<p>For the Claude Code plugin, use this alternative. Avoid installing the same skills twice.</p>
+<pre tabindex="0"><code class="language-text">/plugin install aura --marketplace JLSteenwyk/aura
+</code></pre>
+<p>If your version needs separate steps, run <code>/plugin marketplace add JLSteenwyk/aura</code> followed by <code>/plugin install aura@aura</code>. Use <code>/aura:aura</code> or <code>/aura:aura-board</code> for the plugin.</p>
+<h2 id="offline-kit-or-manual-install">Offline kit or manual install</h2>
+<p>Download <a href="https://github.com/JLSteenwyk/aura/releases/latest">the full kit or the smaller skills archive</a> and unzip it. Open the folder containing <code>skills/</code>. You can also clone the project using <code>gh repo clone JLSteenwyk/aura</code>. The 28 folders include one project guide and 27 independent specialists.</p>
 <p>From this folder in Terminal, inspect the plan, then install. Python 3.9 or later suffices for the installer. There are no package downloads.</p>
 <pre tabindex="0"><code class="language-sh">python3 tools/install.py --dry-run
 python3 tools/install.py

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="author" content="Jacob L. Steenwyk">
+<meta name="theme-color" content="#f8f6ef">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="{{ url }}">
+<link rel="icon" type="image/svg+xml" href="{{ root }}brand/mark.svg">
+<link rel="preload" as="font" href="{{ root }}brand/bricolage-grotesque-latin-standard-normal.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ root }}assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aura">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ base }}brand/aura-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aura, 28 brand identity skills, beside a luminous triangular mark.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{{ schema | tojson }}</script>
+<script defer src="{{ root }}assets/site.js"></script>
+</head>
+<body id="top">
+{% macro arrow(dir='up') -%}<svg aria-hidden="true" class="arrow {{ dir }}" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M5 19 19 5M5 5h14v14"/></svg>{%- endmacro %}
+{% macro stamp() -%}<a class="brand" href="{{ root }}" aria-label="Aura home"><img src="{{ root }}brand/mark.svg" width="37" height="35" alt="">Aura</a>{%- endmacro %}
+{% macro copy(id, label='Copy prompt') -%}<button hidden type="button" data-copy="{{ id }}" class="copy"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">{{ label }}</span></button>{%- endmacro %}
+{% macro prompt(text) -%}<div class="prompt"><div class="assistants" role="group" aria-label="Prompt format" hidden>{% for agent in ['Codex','Claude Code','OpenCode'] %}<button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ agent }}</button>{% endfor %}</div><p id="try">{{ text }}</p>{{ copy("try") }}</div>{%- endmacro %}
+{% macro picture(key,loading='lazy') -%}<img src="{{ root }}assets/{{ key }}.webp" width="{{ media[key].width }}" height="{{ media[key].height }}" alt="{{ media[key].alt }}" loading="{{ loading }}" decoding="async">{%- endmacro %}
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell rail">{{ stamp() }}
+<nav aria-label="Main navigation" id="nav">
+<a href="{{ home }}#work">Work</a>
+<a href="{{ root }}skills/">Skills <sup>28</sup></a>
+<a href="{{ home }}#tools">Tools</a>
+<a href="{{ repo }}" class="gh"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.76 7.76 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.27.83 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.54.74.54 1.49v2.32c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+</nav>
+<a class="pill outline" href="{{ home }}#install">Install {{ arrow('down') }}</a>
+<button type="button" aria-controls="nav" aria-expanded="false" id="menu" hidden>Menu</button>
+</header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer class="shell"><div class="rail">{{ stamp() }}<nav aria-label="Resources"><a href="{{ root }}docs/read/research.html">Research</a><a href="{{ root }}docs/read/credits.html">Credits</a><a href="{{ root }}llms.txt">Text index</a><a href="{{ repo }}">GitHub {{ arrow() }}</a></nav></div>
+<div class="credit"><span>By <a href="https://jlsteenwyk.com/">Jacob L. Steenwyk</a> · Companion to <a href="https://jlsteenwyk.com/iris/">Iris</a></span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
