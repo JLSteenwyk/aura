@@ -157,10 +157,14 @@ def browsers(root, engines):
                         ):
                             issues.append((path, w, "overflow"))
                 p.goto(base)
-                p.locator(".leaf").click()
-                expect(p.locator("#halo")).to_have_attribute("src", "brand/leaf.webp")
-                p.locator(".ember").click()
-                p.evaluate("async()=>await document.querySelector('#halo').decode()")
+                mark = p.locator("#swatches")
+                expect(mark).to_have_attribute("src", "brand/swatches.svg")
+                for name in ("canopy", "afterglow", "swatches"):
+                    button = p.locator(f"button.{name}")
+                    button.click()
+                    expect(button).to_have_attribute("aria-pressed", "true")
+                    expect(mark).to_have_attribute("src", f"brand/{name}.svg")
+                    mark.evaluate("img => img.decode()")
                 p.set_viewport_size({"width": 375, "height": 812})
                 p.click("#menu")
                 p.locator("#nav a").nth(1).click()

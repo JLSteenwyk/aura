@@ -9,25 +9,26 @@
 <meta name="theme-color" content="#f8f6ef">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="{{ url }}">
-<link rel="icon" type="image/svg+xml" href="{{ root }}brand/mark.svg">
+<link rel="icon" type="image/svg+xml" href="{{ root }}brand/mark.svg?v={{ version }}">
+<link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href="{{ root }}brand/mark-light.svg?v={{ version }}">
 <link rel="preload" as="font" href="{{ root }}brand/bricolage-grotesque-latin-standard-normal.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ root }}assets/site.css">
+<link rel="stylesheet" href="{{ root }}assets/site.css?v={{ version }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aura">
 <meta property="og:url" content="{{ url }}">
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">
-<meta property="og:image" content="{{ base }}brand/aura-preview.png">
+<meta property="og:image" content="{{ preview }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aura, 28 brand identity skills, beside a luminous triangular mark.">
+<meta property="og:image:alt" content="Aura, 28 brand identity skills, beside a fan of seven color swatches.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{{ schema | tojson }}</script>
-<script defer src="{{ root }}assets/site.js"></script>
+<script defer src="{{ root }}assets/site.js?v={{ version }}"></script>
 </head>
 <body id="top">
 {% macro arrow(dir='up') -%}<svg aria-hidden="true" class="arrow {{ dir }}" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M5 19 19 5M5 5h14v14"/></svg>{%- endmacro %}
-{% macro stamp() -%}<a class="brand" href="{{ root }}" aria-label="Aura home"><img src="{{ root }}brand/mark.svg" width="37" height="35" alt="">Aura</a>{%- endmacro %}
+{% macro stamp() -%}<a class="brand" href="{{ root }}" aria-label="Aura home"><img src="{{ root }}brand/mark.svg?v={{ version }}" width="37" height="35" alt="">Aura</a>{%- endmacro %}
 {% macro copy(id, label='Copy prompt') -%}<button hidden type="button" data-copy="{{ id }}" class="copy"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">{{ label }}</span></button>{%- endmacro %}
 {% macro prompt(text) -%}<div class="prompt"><div class="assistants" role="group" aria-label="Prompt format" hidden>{% for agent in ['Codex','Claude Code','OpenCode'] %}<button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ agent }}</button>{% endfor %}</div><p id="try">{{ text }}</p>{{ copy("try") }}</div>{%- endmacro %}
 {% macro picture(key,loading='lazy') -%}<img src="{{ root }}assets/{{ key }}.webp" width="{{ media[key].width }}" height="{{ media[key].height }}" alt="{{ media[key].alt }}" loading="{{ loading }}" decoding="async">{%- endmacro %}

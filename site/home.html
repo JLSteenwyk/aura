@@ -9,10 +9,10 @@
 <div class="actions"><a class="pill primary" href="{{ studio }}">Open Board Studio {{ arrow() }}</a><a href="skills/">Explore skills {{ arrow('right') }}</a></div>
 </div>
 <figure class="optics">
-<img src="brand/light.webp" id="halo" width="1320" height="1320" fetchpriority="high" alt="Aura’s rounded triangular mark drawn in sapphire, violet and gold light">
-<figcaption hidden><span id="palette" class="eyebrow" aria-live="polite">01 / Daylight</span>
+<img src="brand/swatches.svg" id="swatches" width="1320" height="1320" fetchpriority="high" alt="Aura’s seven swatches in indigo, violet, coral and gold">
+<figcaption hidden><span id="palette" class="eyebrow" aria-live="polite">01 / Swatches</span>
 <div role="group" aria-label="Palette for the Aura mark">
-{% for name,id,desc in [('Daylight','light','sapphire, violet and gold'),('Canopy','leaf','teal, violet and lime'),('Afterglow','ember','coral, plum and gold')] %}<button type="button" class="tone {{ id }}" data-color="{{ id }}" data-description="{{ desc }}" aria-label="{{ name }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"></button>{% endfor %}
+{% for name,id,desc in [('Swatches','swatches','indigo, violet, coral and gold'),('Canopy','canopy','violet, teal and lime'),('Afterglow','afterglow','plum, pink and gold')] %}<button type="button" class="tone {{ id }}" data-color="{{ id }}" data-description="{{ desc }}" aria-label="{{ name }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"></button>{% endfor %}
 </div></figcaption>
 </figure></section>
 <section class="shell section" id="work">

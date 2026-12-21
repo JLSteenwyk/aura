@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite Aura and the release used. Credit source artwork and fonts separately."
 type: software
 title: Aura
-version: 1.2.0
+version: 1.2.1
 authors:
   - family-names: Steenwyk
     given-names: Jacob L.

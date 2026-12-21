@@ -27,6 +27,7 @@ BASE = "https://jlsteenwyk.com/aura/"
 REPO = "https://github.com/JLSteenwyk/aura"
 VERSION = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["version"]
 RELEASE = REPO + "/releases/download/v" + VERSION
+PREVIEW = BASE + "brand/aura-preview.png?v=" + VERSION
 TITLE = "Aura · Brand identity skills for Claude Code, Codex and OpenCode"
 DESC = "Design a brand with 28 open-source agent skills. Study a website, compare visual directions and make editable brand boards, guidelines, books and mockups."
 PERSON = {
@@ -99,7 +100,6 @@ def copy_kit(out):
                 "LICENSE",
                 "CITATION.cff",
                 "tests/README.md",
-                "tools/halos.js",
                 "tools/render_identity.py",
                 "tools/foldline_art.py",
                 "tools/press_figure.py",
@@ -264,7 +264,7 @@ def legacy(out, urls):
         end = html.index("</title>") + 8
         url = BASE + name.removesuffix("index.html")
         urls.add(url)
-        tags = f'<title>{escape(title)}</title><link rel="canonical" href="{url}"><meta name="description" content="{escape(desc)}"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:image" content="{BASE}brand/aura-preview.png"><meta property="og:url" content="{url}">'
+        tags = f'<title>{escape(title)}</title><link rel="canonical" href="{url}"><meta name="description" content="{escape(desc)}"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:image" content="{PREVIEW}"><meta property="og:url" content="{url}">'
         html = html[:start] + tags + html[end:]
         if name == STUDIO:
             html = html.replace(
@@ -320,6 +320,8 @@ def build(out):
         repo=REPO,
         base=BASE,
         release=RELEASE,
+        version=VERSION,
+        preview=PREVIEW,
         skills=list(CATALOG.values()),
         studio=STUDIO,
         tools=TOOLS,
@@ -348,7 +350,7 @@ def build(out):
             "url": url,
             "description": description,
             "isPartOf": {"@id": BASE + "#site"},
-            "image": BASE + "brand/aura-preview.png",
+            "image": PREVIEW,
             "inLanguage": "en",
         }
         graph = [SITE, item]

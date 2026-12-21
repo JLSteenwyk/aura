@@ -23,9 +23,9 @@
     tones.forEach((button,i) => button.onclick = () => {
       const color = button.dataset.color;
       document.body.dataset.tone = color;
-      const halo = $('#halo');
-      halo.src = 'brand/' + color + '.webp';
-      halo.alt = 'Aura’s rounded triangular mark drawn in ' + button.dataset.description + ' light';
+      const swatches = $('#swatches');
+      swatches.src = 'brand/' + color + '.svg';
+      swatches.alt = 'Aura’s seven swatches in ' + button.dataset.description;
       $('#palette').textContent = '0' + (i+1) + ' / ' + button.getAttribute('aria-label');
       tones.forEach(t => t.setAttribute('aria-pressed', String(t === button)));
     });

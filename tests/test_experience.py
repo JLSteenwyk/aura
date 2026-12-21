@@ -229,12 +229,12 @@ class Experience(unittest.TestCase):
 
     def test_identity_studies(self):
         p = self.open()
-        for color, file in [("pink", "ember"), ("green", "leaf"), ("blue", "light")]:
+        for color, file in [("pink", "afterglow"), ("green", "canopy"), ("blue", "swatches")]:
             p.click(".tone." + color)
-            p.locator("#halo").evaluate("e=>e.decode()")
-            self.assertEqual(p.get_attribute("#halo", "src"), f"brand/{file}.webp")
+            p.locator("#swatches").evaluate("e=>e.decode()")
+            self.assertEqual(p.get_attribute("#swatches", "src"), f"brand/{file}.svg")
             self.assertEqual(
-                p.evaluate("document.querySelector('#halo').naturalWidth"), 1320
+                p.evaluate("document.querySelector('#swatches').naturalWidth"), 1320
             )
             self.assertEqual(p.locator(".tone[aria-pressed=true]").count(), 1)
         p = self.open(BIRDS)
