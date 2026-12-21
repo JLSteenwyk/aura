@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aura Board Studio · Project format and commands</title><link rel="canonical" href="https://jlsteenwyk.com/aura/docs/read/board-studio.html"><meta name="description" content="Save an editable brand board, create a comparison and export layouts and panels with the Aura command line."><meta property="og:title" content="Aura Board Studio · Project format and commands"><meta property="og:description" content="Save an editable brand board, create a comparison and export layouts and panels with the Aura command line."><meta property="og:image" content="https://jlsteenwyk.com/aura/brand/aura-preview.png"><meta property="og:url" content="https://jlsteenwyk.com/aura/docs/read/board-studio.html">
+<link rel="icon" href="../../brand/mark.svg">
+<link rel="stylesheet" href="../aura.css"><link rel="stylesheet" href="../read.css">
+</head>
+<body id="top">
+<a class="skip" href="#text">Skip to text</a>
+<header class="page rail">
+<a href="../../" class="stamp"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Studio"><a href="setup.html">Guide</a><a href="../../#work">Examples</a><a href="../../skills/">Skills</a><a href="research.html">Research</a></nav>
+<a href="../../Start-here.html" class="setup">← Studio</a>
+</header>
+<main class="page reader">
+<aside class="side"><div class="pin"><div class="label">Studio notes</div><nav aria-label="On this page" class="page-toc"><a href="#choose-what-to-make">Choose what to make</a><a href="#in-the-editor">In the editor</a><a href="#make-a-project-in-code">Make a project in code</a></nav><div class="doc-links"><a class="doc-action" href="../../skills/aura-board/assets/studio/index.html">Open Board Studio ↗</a><a class="doc-action" href="../../skills/aura-board/assets/studio/index.html#overtone">Compare Overtone ↗</a></div></div></aside>
+<article id="text">
+<h1 id="board-studio">Board Studio</h1>
+<p><a href="../../skills/aura-board/assets/studio/index.html">Open the local editor</a> in a current browser. The editor works from the extracted folder, without a server. It opens a fictional concert example. Select <strong>Try 3 directions</strong> to compare a wave drawing, an illustrated stage and a graphic ticket. <strong>New</strong> starts a blank study. <strong>Open</strong> accepts a saved <code>.aura.json</code>. Save before closing. Undo and imported observations live only in the tab.</p>
+<h2 id="choose-what-to-make">Choose what to make</h2>
+<ul>
+<li><strong>For a known brand</strong>, open its editable project or make a fresh one. Place its own artwork and preserve the supplied copy. A poster and a card are useful only if those encounters fit the brand.</li>
+<li><strong>For a new brand</strong>, prepare two or three deliberate design systems. Use <strong>Compare → Compare files</strong> and select two or three saved projects together, or use the comparison command below. Use <strong>All</strong> and the letter tabs to inspect them. Rename the options for a reviewer, export their ZIP or open one to continue editing. The same event details must appear in each file. The editor's <strong>Compare</strong> mode and <code>--set directions</code> show three compositions of one set of ingredients. These are useful early sketches. Go beyond them when exploring a new identity.</li>
+<li><strong>For a custom layout</strong>, keep the native source. Use the gallery command below to package its exports without rerendering them.</li>
+</ul>
+<h2 id="in-the-editor">In the editor</h2>
+<ol>
+<li><strong>Content</strong> sets the name, headline, secondary copy, action, credit and physical concept. A line break shapes the headline where the composition allows it. The sound mark belongs to Overtone. Placing a logo or renaming the example removes it.</li>
+<li><strong>Palette</strong> sets four swatches in order of ink, paper, accent and tint. A swatch name is editable. The logo background can be the first or second swatch. The second face sets supporting text by default. Enter a complete <strong>Accent word</strong> in the headline to limit that face to the matching word. The first face then sets supporting text. Avoid synthetic substitutes for a documented italic.</li>
+<li><strong>Import values</strong> reads saved Aura <code>observations.json</code> and resolved <code>tokens.json</code>. Expand the headline and artwork clues. Use a captured headline only after checking the wording. Choosing one carries the accent word into the project when available. Inspect the source and role, then select a destination and a color. Look for utility colors and font fallback. Color samples found only on a dialog or possible consent notice are shown later. A face with at most one third of the observed glyphs in each retained page example has a small-share hint. It could still be an intentional accent. Inspect the exact word before deciding. A type name doesn't supply a font license or its bytes. Imported evidence stays outside the saved project.</li>
+<li><strong>Artwork</strong> accepts the logo, hero, existing physical mockup, desktop and phone captures and two local font files. Use <strong>Show full artwork</strong> for a transparent plate. Use <strong>Fill the crop</strong> with the focus controls for photography. A supplied capture stands alone if its partner is missing. Inspect tall captures and choose the intended viewport first.</li>
+<li>Check the preview sizes and <strong>360 px</strong> view. Choose <strong>Pair</strong> or <strong>Four</strong> for a combined 16∶9 preview. Exporting that view gives separate images at their intended sizes. The <strong>Reading check</strong> reports a review estimate for primary text after scaling and selected solid color pairs. The label and headline prompts at 8 and 11 px are heuristics. Zoom in on all supplied images and small mockup text. If the swatches cannot support the lettering, the renderer may add black or white for readability. Inspect these utility inks. A measured pair cannot validate overlays or an entire design.</li>
+<li><strong>Save project</strong> embeds all selected files, including the original fonts. Keep it private unless redistribution is cleared. <strong>Export</strong> gives a PNG or a ZIP with rendered images and a local gallery. Inspect the public labels and visible text. A ZIP excludes project JSON, private evidence, font files and history. Extract it before opening <code>index.html</code>.</li>
+</ol>
+<h2 id="make-a-project-in-code">Make a project in code</h2>
+<p>Run from the <code>aura-board</code> skill folder. Set <code>P</code> to an absolute project directory. Use Python 3.10+ with Playwright 1.64.0, or use uv as shown. The CLI uses a fresh offline Chromium context. If the browser is missing, first install it with <code>uv run --no-project --with playwright==1.64.0 playwright install chromium --only-shell</code>. Each command writes to a <strong>new</strong> folder.</p>
+<p>Here is a complete minimal input for <code>$P/concert.json</code>. It renders with the included fonts. Replace all illustrative content for a real assignment.</p>
+<pre tabindex="0"><code class="language-json">{
+  &quot;format&quot;: &quot;aura-board/1&quot;,
+  &quot;name&quot;: &quot;Overtone&quot;,
+  &quot;headline&quot;: &quot;Live at\nthe Lyric&quot;,
+  &quot;detail&quot;: &quot;Friday 18 June  /  8 PM&quot;,
+  &quot;action&quot;: &quot;Get tickets&quot;,
+  &quot;address&quot;: &quot;Overtone Live&quot;,
+  &quot;display&quot;: &quot;Bricolage Grotesque&quot;,
+  &quot;text&quot;: &quot;DM Sans&quot;,
+  &quot;object&quot;: &quot;record&quot;,
+  &quot;style&quot;: &quot;signal&quot;,
+  &quot;mark&quot;: true,
+  &quot;seed&quot;: 18,
+  &quot;colors&quot;: [
+    {&quot;name&quot;:&quot;Ink&quot;,&quot;hex&quot;:&quot;#19182A&quot;},
+    {&quot;name&quot;:&quot;Paper&quot;,&quot;hex&quot;:&quot;#F8F3E7&quot;},
+    {&quot;name&quot;:&quot;Vermilion&quot;,&quot;hex&quot;:&quot;#FF502B&quot;},
+    {&quot;name&quot;:&quot;Iris&quot;,&quot;hex&quot;:&quot;#BCB6FA&quot;}
+  ]
+}
+</code></pre>
+<pre tabindex="0"><code class="language-sh">uv run --script scripts/board.py render &quot;$P/concert.json&quot; --out &quot;$P/board-01&quot;
+</code></pre>
+<p>The result includes <code>images/index.html</code>, individual PNGs, <code>images.zip</code>, <code>proof.json</code> with dimensions, checksums and checks, and an editable <code>project.aura.json</code>. Open the last one in the editor even if the CLI input referenced external files. For an enforced per-image budget add, for example, <code>--max-bytes 5000000</code>. A failed check leaves the destination uncreated. A reading prompt is advisory.</p>
+<h3 id="optional-inputs">Optional inputs</h3>
+<p>A name and headline are required to render. Keep the name within 64 characters, headline within 90, detail within 70, action within 34 and address within 64. Omitted swatches and faces use neutral study defaults. Choose the subject's actual values. Use <code>#RRGGBB</code> for four opaque swatches in the order above. If the subject needs different roles, art-direct a custom sheet.</p>
+<div class="reader-table"><table aria-label="Make a project in code" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Property</th>
+<th role="columnheader" scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Property</span><code>style</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Meaning</span><code>signal</code> for left-led type and right-hand art, <code>fold</code> for a caption under art, <code>block</code> for capitals and a vertical split. <code>seed</code> is a variation from 1 through 99 for generated art.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Property</span><code>display</code>, <code>text</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Meaning</span>Bundled names are Bricolage Grotesque, DM Sans, Fraunces and IBM Plex Mono. Uploaded faces override the corresponding name. Use the correct cut of a family.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Property</span><code>emphasis</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Meaning</span>A single word in the headline, such as <code>&quot;of&quot;</code>. The second face renders its occurrences. Verify mixed styles and glyphs at full size.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Property</span><code>paper</code>, <code>object</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Meaning</span><code>light</code> or <code>dark</code> logo field. <code>print</code> for a print and cards, <code>record</code> for a sleeve and disc. A supplied <code>print</code> image replaces that staged scene.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Property</span><code>artFit</code>, <code>focus</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Meaning</span><code>cover</code> or <code>contain</code> for the hero. Each focus pair gives horizontal and vertical percentages of the available crop, from the top left. <code>[50,0]</code> centers horizontally and preserves the top.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Property</span><code>assets</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Meaning</span>Named attachments under the input's own directory. Use relative <code>path</code> objects for the CLI or embedded files saved by the editor. Omit unused slots.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, add these properties inside the project object when you have the corresponding authorized files. Use the actual face names. The browser <strong>Open</strong> dialog reads embedded projects only.</p>
+<pre tabindex="0"><code class="language-json">{
+  &quot;artFit&quot;: &quot;contain&quot;,
+  &quot;focus&quot;: {&quot;print&quot;:[60,50], &quot;screen&quot;:[50,0], &quot;phone&quot;:[50,0]},
+  &quot;assets&quot;: {
+    &quot;logo&quot;: {&quot;path&quot;:&quot;art/signature.svg&quot;},
+    &quot;visual&quot;: {&quot;path&quot;:&quot;art/plate.svg&quot;},
+    &quot;print&quot;: {&quot;path&quot;:&quot;art/still.webp&quot;},
+    &quot;screen&quot;: {&quot;path&quot;:&quot;art/home.png&quot;},
+    &quot;phone&quot;: {&quot;path&quot;:&quot;art/home-small.png&quot;},
+    &quot;display&quot;: {&quot;path&quot;:&quot;fonts/display.woff2&quot;,&quot;family&quot;:&quot;Display name&quot;},
+    &quot;text&quot;: {&quot;path&quot;:&quot;fonts/text.otf&quot;,&quot;family&quot;:&quot;Text name&quot;}
+  }
+}
+</code></pre>
+<p>Use PNG, JPEG, WebP or static self-contained SVG and WOFF2, WOFF, TTF or OTF. Supply outlined logos where exact letterforms matter. An image attachment may include an <code>alt</code> string of up to 320 characters. The editor calls this <strong>Public image description</strong>. Include only reviewer-facing content because it travels with the image gallery. Keep images within 50 megapixels and files within 10 MiB each. The saved project including base64 must fit 48 MiB. Only place assets cleared for their intended use.</p>
+<h3 id="review-evidence-or-compare-options">Review evidence or compare options</h3>
+<pre tabindex="0"><code class="language-sh">uv run --script scripts/board.py inspect &quot;$P/home/observations.json&quot; &quot;$P/about/observations.json&quot; --out &quot;$P/values&quot;
+uv run --script scripts/board.py compare &quot;$P/a.json&quot; &quot;$P/b.json&quot; --labels &quot;Soundcheck&quot; &quot;House lights&quot; --out &quot;$P/round-01&quot;
+</code></pre>
+<p><code>inspect</code> reads one to twelve saved observations or resolved token files and writes <code>candidates.json</code>. Read the context, locator, source, viewport, type samples and warnings. Check official assets first. HTML classes and counts alone do not determine a brand rule.</p>
+<p><code>compare</code> takes <strong>two or three</strong> different projects with the same name, headline, detail, address and action. A line break may vary. Supply one short, unique label per project. It rejects changed facts and identical rendered options. Deliver the shared comparison and the separate 1200 × 1350 poster-and-card proofs. Retain the lettered editables for the next step. Wait for selection on a new identity unless the user delegated that choice. Render the selected file to continue.</p>
+<h3 id="choose-a-set">Choose a set</h3>
+<p>Pass <code>--set</code> to <code>render</code>. Only the requested set is exported.</p>
+<div class="reader-table"><table aria-label="Make a project in code" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Set</th>
+<th role="columnheader" scope="col">Files</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Set</span><code>standard</code> (default)</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Files</span>Portrait, master and six individual panels.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Set</span><code>boards</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Files</span>Portrait, compact, wide, master and six panels.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Set</span><code>portrait</code>, <code>compact</code>, <code>wide</code> or <code>master</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Files</span>One PNG at 1600 × 2000, 1200 × 1350, 1600 × 900 or 2880 × 2482 respectively.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Set</span><code>pair</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Files</span>Two 1200 × 1350 sheets. The first holds the mark, headline, type and swatches. The second holds the physical and digital uses.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Set</span><code>four</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Files</span>Four 1600 × 900 sheets, identity, physical, system and digital.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Set</span><code>directions</code> or <code>compare</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Files</span>Three sketches from one project with a shared comparison, or the comparison alone.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Set</span><code>campaign</code>, <code>object</code>, <code>system</code>, <code>web</code>, <code>overview</code> or <code>applications</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Files</span>One selected detail sheet.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Set</span><code>cover</code> or <code>ticket</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Files</span>The flat front or small card used by the illustrated scene. These are visualizations. Confirm dimensions, stock and bleed with the producer before print.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="package-an-authored-layout">Package an authored layout</h3>
+<pre tabindex="0"><code class="language-sh">uv run --script scripts/board.py gallery &quot;$P/sheets/proof.json&quot; &quot;$P/master/proof.json&quot; --name &quot;Identity study&quot; --note &quot;Independent study with proposed applications.&quot; --out &quot;$P/review-01&quot;
+</code></pre>
+<p>Use proofs from the companion <code>aura/scripts/studio.py frames</code> or <code>render</code> commands, in reading order. The files must stay within their proof folders, or under a common explicit <code>--root</code> for relocated paths. The gallery uses the existing pixels and accessible descriptions. It checks the supplied dimensions, lengths and fingerprints when available, reopens every image and verifies the ZIP. Retain the original editable layout separately. Review the caption, alt text and public note before sharing.</p>
+
+<div class="closing"><a href="../../skills/aura-board/references/studio.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</article>
+</main>
+<footer class="page rail"><a class="stamp" href="../../Start-here.html"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Footer"><a href="install.html">Install</a><a href="testing.html">Testing</a><a href="credits.html">Credits</a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Design tokens"
+  short_description: "Export named brand decisions to JSON and CSS"
+  default_prompt: "Use $aura-tokens to export approved brand choices as design tokens and CSS. Check aliases and report any missing decisions."

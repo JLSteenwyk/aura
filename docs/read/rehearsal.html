@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rehearsal on an editable 16:9 layout · Aura</title>
+<link rel="icon" href="../../brand/mark.svg">
+<link rel="stylesheet" href="../aura.css"><link rel="stylesheet" href="../read.css">
+</head>
+<body id="top">
+<a class="skip" href="#text">Skip to text</a>
+<header class="page rail">
+<a href="../../" class="stamp"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Studio"><a href="setup.html">Guide</a><a href="../../#work">Examples</a><a href="../../skills/">Skills</a><a href="research.html">Research</a></nav>
+<a href="../../Start-here.html" class="setup">← Studio</a>
+</header>
+<main class="page reader">
+<aside class="side"><div class="pin"><div class="label">Example / Foldline</div><div class="doc-links"><a class="doc-action" href="../../examples/foldline/board.html">See the board ↗</a><a class="doc-action" href="../../output/pdf/Foldline.pdf">Open the PDF ↗</a></div></div></aside>
+<article id="text">
+<h1 id="rehearsal-on-an-editable-16-9-layout">Rehearsal on an editable 16:9 layout</h1>
+<p>A long title can cover the work it introduces. A longer job number can erase the label that gives it meaning. Here are two deliberately broken copy tests on the editable <a href="../../examples/foldline/manual.html">manual</a>. They use the screen layout at 1280 × 720 pixels. The page files and final PDF are untouched.</p>
+<div class="reader-table"><table aria-label="Rehearsal on an editable 16:9 layout" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Trial</th>
+<th role="columnheader" scope="col">Observation</th>
+<th role="columnheader" scope="col">Editorial decision</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Trial</span><a href="../../examples/foldline/studies/rehearsal/trial-01.png">Longer headline</a></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Observation</span>A second line runs through the first row of type.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Editorial decision</span>The page already shows the invitation. Lead with the shorter subject.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Trial</span><a href="../../examples/foldline/studies/rehearsal/trial-02.png">Shorter alternative</a></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Observation</span>The title clears the specimen at the same type size.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Editorial decision</span>Keep the one-line title. Use the body if additional context matters.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Trial</span><a href="../../examples/foldline/studies/rehearsal/trial-03.png">Nine-digit ID</a></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Observation</span>The number runs across “Collection.” The mark’s bounding box is flagged too. The visible letters are the critical collision.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Editorial decision</span>If nine digits are genuine, reserve a separate row or recompose the slip. Never remove digits.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Trial</span><a href="../../examples/foldline/studies/rehearsal/trial-04.png">Three-digit control</a></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Observation</span>Another identifier of the original length fits.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Editorial decision</span>This layout is reasonable for the three-digit example. A longer ID needs a different treatment.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Trial</span><a href="../../examples/foldline/studies/rehearsal/trial-05.png">Instruction revision</a></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Observation</span>A three-line version stays below the icon rail.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Editorial decision</span>Check voice and meaning as well as fit. “Display” describes the designer’s job. Keep “Start with both inks” on the page.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="../../examples/foldline/studies/rehearsal.json">trial inputs</a> name independent text elements, maximum lines and specific neighbors. <a href="../../examples/foldline/studies/rehearsal/rehearsal.json">Results</a> include original and replacement checks. The command deliberately exits 1 on these known failures. Run from Aura’s root in the <a href="tools.html#try-replacement-copy">browser environment</a> with a new local output path.</p>
+<pre tabindex="0"><code class="language-sh">uv run --script skills/aura/scripts/studio.py rehearse examples/foldline/manual.html examples/foldline/studies/rehearsal.json --width 1280 --out copy-test
+</code></pre>
+<p>Rehearsal estimates text bounds in Chromium. A bounding box can include whitespace and the tool checks only named neighbors. Inspect full pages. A native PowerPoint or Slides template needs its own placeholder replacement, speaker note and export tests. These trials make no claims about native rendering.</p>
+
+<div class="closing"><a href="../../examples/foldline/studies/slide-test.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</article>
+</main>
+<footer class="page rail"><a class="stamp" href="../../Start-here.html"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Footer"><a href="install.html">Install</a><a href="testing.html">Testing</a><a href="credits.html">Credits</a></nav>
+</footer>
+</body>
+</html>

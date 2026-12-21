@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Asset kit"
+  short_description: "Organize and verify a reusable brand handoff"
+  default_prompt: "Use $aura-assets to package the usable artwork into a checked handoff and flag any assets with unclear permission."

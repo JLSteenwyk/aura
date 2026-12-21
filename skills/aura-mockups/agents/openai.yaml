@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Mockups"
+  short_description: "Stage realistic branded applications and flat art"
+  default_prompt: "Use $aura-mockups to mock up this identity on two physical surfaces and include the underlying flat artwork."

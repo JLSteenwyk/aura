@@ -1,0 +1,24 @@
+{
+  "brand": "Nightjar",
+  "edition": "Round 01",
+  "task": "You’re at a busy trailhead. Which sign would you recognize from the ticket? Find the place and the time.",
+  "primary": "Poster",
+  "secondary": "Ticket",
+  "directions": [
+    {
+      "name": "Last light",
+      "idea": "The landscape gives the walk a setting.",
+      "cost": "The small ticket loses the trees.",
+      "primary": {"file": "proofs/01-poster.png", "alt": "A bird in flight across a moon over pines. Pine Ridge, 18 May at 20:30."},
+      "secondary": {"file": "proofs/01-ticket.png", "alt": "The bird silhouette on an apricot moon. Pine Ridge, 18 May at 20:30."}
+    },
+    {
+      "name": "The call",
+      "idea": "The bird and three arcs survive at pocket size.",
+      "cost": "The image conveys less about the landscape.",
+      "primary": {"file": "proofs/02-poster.png", "alt": "Black bird calling on a yellow poster. Pine Ridge, 18 May at 20:30."},
+      "secondary": {"file": "proofs/02-ticket.png", "alt": "Black bird and arcs on yellow paper. Pine Ridge, 18 May at 20:30."}
+    }
+  ],
+  "recommendation": {"number": 2, "why": "I would test the repeated arcs against the sign at the meeting point."}
+}

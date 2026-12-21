@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counter audit • Foldline · Aura</title>
+<link rel="icon" href="../../brand/mark.svg">
+<link rel="stylesheet" href="../aura.css"><link rel="stylesheet" href="../read.css">
+</head>
+<body id="top">
+<a class="skip" href="#text">Skip to text</a>
+<header class="page rail">
+<a href="../../" class="stamp"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Studio"><a href="setup.html">Guide</a><a href="../../#work">Examples</a><a href="../../skills/">Skills</a><a href="research.html">Research</a></nav>
+<a href="../../Start-here.html" class="setup">← Studio</a>
+</header>
+<main class="page reader">
+<aside class="side"><div class="pin"><div class="label">Example / Foldline</div><nav aria-label="On this page" class="page-toc"><a href="#reproduce">Reproduce</a></nav><div class="doc-links"><a class="doc-action" href="../../examples/foldline/board.html">See the board ↗</a><a class="doc-action" href="../../output/pdf/Foldline.pdf">Open the PDF ↗</a></div></div></aside>
+<article id="text">
+<h1 id="counter-audit-foldline">Counter audit • Foldline</h1>
+<p><strong>One change before proofing.</strong> The collection number 018 on the pickup slip uses coral <code>#FC5B42</code>. Change only the number to the counter role <code>counter.badge</code>, which resolves to pine <code>#0C3F32</code>. Keep the stock and measurements unchanged. View the <a href="../../examples/foldline/handoff/index.html">counter kit</a> and the correction on page 07 of the <a href="../../examples/foldline/manual.html">manual</a>.</p>
+<p>The <a href="../../examples/foldline/brand.json">project record</a> simulates the owner's decisions for this exercise. The scope is <code>counter</code>, edition 2. All four <a href="../../examples/foldline/counter.json">sample observations</a> are test inputs. No customer files were examined.</p>
+<div class="reader-table"><table aria-label="Counter audit • Foldline" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Observation</th>
+<th role="columnheader" scope="col">Basis</th>
+<th role="columnheader" scope="col">Decision</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Observation</span>Pickup number in coral</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Basis</span>An exact source value contradicts the <code>pickup</code> decision, which uses the approved primary ink.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Decision</span><strong>Change</strong> to pine. The screen pairing against oat rises from 2.89 to 1 to 10.93 to 1. Recheck on the actual stock.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Observation</span>Oat stock</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Basis</span>Source value <code>#FFF5DF</code> matches <code>role.surface</code> selected in <code>identity</code>.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Decision</span><strong>Keep.</strong> The digital value is confirmed for this example.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Observation</span>Pine sample in a JPEG</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Basis</span>Approximate <code>#0D3E34</code> differs slightly from the master. Compression and color handling can change pixels.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Decision</span><strong>Unverified.</strong> Obtain the source value before claiming drift.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Observation</span>Old announcement in blue</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Basis</span>The observed value matches the archive record but has no approval for this use.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Decision</span><strong>Unverified.</strong> Keep blue out of the contractor files.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The counter inherits 14 project values and adds one local choice. The audit samples three of those approved roles, one approximately. The other 12 approved roles were outside the sample. The <a href="../../examples/foldline/studies/findings.json">full report</a> lists them. This is not a verdict on the whole identity.</p>
+<h2 id="reproduce">Reproduce</h2>
+<p>From the Aura root, use a fresh destination. The first command deliberately exits 1 with the findings above. The build uses the same record, with approved decisions only.</p>
+<pre tabindex="0"><code class="language-sh">python3 skills/aura/scripts/aura.py audit examples/foldline/brand.json examples/foldline/counter.json --scope counter
+python3 skills/aura/scripts/aura.py build examples/foldline/brand.json --mode approved --scope counter --out counter-proof
+</code></pre>
+<p><a href="../../examples/foldline/delivery/kit.zip">Counter kit archive</a> · <a href="../../examples/foldline/delivery/files.json">File inventory</a> · <a href="../../examples/foldline/handoff/index.html">Placement guide</a></p>
+<p>The digital proof uses the counter decision. Before a real print run, confirm the identifier length, read the longest number at the pickup distance and inspect the paper.</p>
+
+<div class="closing"><a href="../../examples/foldline/studies/audit.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</article>
+</main>
+<footer class="page rail"><a class="stamp" href="../../Start-here.html"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Footer"><a href="install.html">Install</a><a href="testing.html">Testing</a><a href="credits.html">Credits</a></nav>
+</footer>
+</body>
+</html>

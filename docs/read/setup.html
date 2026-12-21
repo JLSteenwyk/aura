@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aura · Aura</title>
+<link rel="icon" href="../../brand/mark.svg">
+<link rel="stylesheet" href="../aura.css"><link rel="stylesheet" href="../read.css">
+</head>
+<body id="top">
+<a class="skip" href="#text">Skip to text</a>
+<header class="page rail">
+<a href="../../" class="stamp"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Studio"><a href="setup.html">Guide</a><a href="../../#work">Examples</a><a href="../../skills/">Skills</a><a href="research.html">Research</a></nav>
+<a href="../../Start-here.html" class="setup">← Studio</a>
+</header>
+<main class="page reader">
+<aside class="side"><div class="pin"><div class="label">Studio notes</div><nav aria-label="On this page" class="page-toc"><a href="#try-it-in-a-minute">Try it in a minute</a><a href="#install">Install</a><a href="#see-how-it-works">See how it works</a><a href="#use-the-skills">Use the skills</a><a href="#a-website-to-an-identity-page">A website to an identity page</a><a href="#image-dimensions">Image dimensions</a><a href="#three-starting-prompts">Three starting prompts</a><a href="#choose-the-deliverable">Choose the deliverable</a><a href="#return-for-the-next-job">Return for the next job</a><a href="#go-deeper">Go deeper</a><a href="#contributing-and-license">Contributing and license</a></nav><div class="doc-links"><a class="doc-action" href="install.html">Install Aura ↗</a><a class="doc-action" href="../../Start-here.html#brief">Build a brief ↗</a></div></div></aside>
+<article id="text">
+<h1 id="aura">Aura</h1>
+<p><a href="../../Start-here.html"><img src="../../brand/aura-preview.png" alt="Aura · 28 agent skills for brand identity" /></a></p>
+<p><strong>Aura is a collection of 28 open-source brand design skills for Claude Code, Codex and OpenCode.</strong> Start with a website, a folder of artwork or a single idea. Compare visual directions, build an editable brand board and give your team practical guidelines for using it.</p>
+<p><a href="../../Start-here.html">Explore Aura</a> · <a href="../../skills/aura-board/assets/studio/index.html">Try Board Studio</a> · <a href="../../skills/">Browse the skills</a> · <a href="https://github.com/JLSteenwyk/aura/releases/latest">Download the offline kit</a></p>
+<h2 id="try-it-in-a-minute">Try it in a minute</h2>
+<p><a href="../../skills/aura-board/assets/studio/index.html#overtone">Open the Overtone comparison</a>. Look at the small tickets first. Which one would you recognize from its poster? Choose <strong>Open B</strong>, change the headline and switch to <strong>Pair</strong> to see the two sheets together. No sign-in or installation is required.</p>
+<p><a href="overtone.html"><img src="../../examples/overtone/directions.png" alt="Three Overtone posters with matching tickets for one concert" /></a></p>
+<p><strong>Save project</strong> keeps an editable file with the selected originals. <strong>Export</strong> produces PNGs or a ZIP with a local viewer. The browser tools work on your device. Keep editable projects private when they contain restricted artwork or fonts.</p>
+<h2 id="install">Install</h2>
+<p>Run the <a href="https://github.com/vercel-labs/skills">Skills CLI</a> from your project. Choose your assistant and the skills you need.</p>
+<pre tabindex="0"><code class="language-sh">npx skills@latest add JLSteenwyk/aura
+</code></pre>
+<p>Start a new session. Use <code>$aura</code> in Codex, <code>/aura</code> for a direct Claude Code installation or ask OpenCode to use the aura skill by name. The project guide and each of the 27 specialists can work independently.</p>
+<p>For the Claude Code plugin, use the marketplace command instead.</p>
+<pre tabindex="0"><code class="language-text">/plugin install aura --marketplace JLSteenwyk/aura
+</code></pre>
+<p>Use <code>/aura:aura</code> with the plugin. See the <a href="install.html">installation guide</a> for manual setup, updates and removal. To use the browser tools offline, extract the <a href="https://github.com/JLSteenwyk/aura/releases/latest">full kit</a> and open <code>Start-here.html</code>.</p>
+<h2 id="see-how-it-works">See how it works</h2>
+<div class="reader-table"><table aria-label="See how it works" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Start with</th>
+<th role="columnheader" scope="col">Try</th>
+<th role="columnheader" scope="col">Look for</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Start with</span>A new idea</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Try</span><a href="../../examples/nightjar/review.html">Nightjar</a></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Look for</span>Compare three posters and their tickets. Reveal the design notes, ask for a revision or choose a direction. Inspect the <a href="../../examples/nightjar/directions.html">editable artwork</a>.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Start with</span>An existing mark and two inks</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Try</span><a href="../../examples/foldline/studies/workshop.html">Print workshop</a></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Look for</span>Compare a roller and a paper flower on matching posters and counter passes. The original mark stays fixed.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Start with</span>Some fixed assets</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Try</span><a href="../../examples/foldline/board.html">Foldline</a></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Look for</span>Change the inks on the <a href="../../examples/foldline/shop.html">shop page</a>. Find the same idea on the <a href="../../examples/foldline/flat.html">flat artwork</a> and in the <a href="../../examples/foldline/manual.html">manual</a>.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Start with</span>A public brand</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Try</span><a href="website.html">Tacit Labs study</a></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Look for</span>Compare the glyphs on a homepage and an article at two widths. Decide which conventions still need owner evidence.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><a href="../../skills/aura-logo/assets/proof/index.html">Test a small logo</a></strong>. Check the crease in the two Foldline marks at 16 pixels, then load your own files. Compare the <a href="../../examples/foldline/studies/mark-proof.png">PNG proof</a> with the <a href="../../examples/foldline/studies/specimen.html#marks">live signatures</a>.</p>
+<p><strong><a href="../../skills/aura-mockups/assets/wrap/index.html">Try an object with your own artwork</a></strong>. Turn the Daymark tins to inspect the seam, switch to one tin and try a logo. You can open <a href="../../examples/daymark/scene.png">the scene</a> or download the <a href="../../examples/daymark/label-1.png">first</a> and <a href="../../examples/daymark/label-2.png">second</a> labels as input examples. The editor works inside the standalone <code>aura-mockups</code> folder too.</p>
+<p>Nightjar, Foldline, Overtone and Daymark are fictional. Tacit Labs is an independent, dated study. The <a href="credits.html">credits</a> identify the sources and limits of each example.</p>
+<p>Find the <a href="../../output/pdf/Foldline.pdf">12-page brand manual</a>, <a href="../../#work">interactive examples</a> and <a href="research.html">research notes</a>.</p>
+<h2 id="use-the-skills">Use the skills</h2>
+<p>Open the <a href="../../Start-here.html#brief">brief builder</a> or use the extracted kit offline. Choose a starting point and output. For a website, specify whether it is the subject, creative inspiration or a layout reference, then paste the generated prompt into a conversation with the skills available. The builder keeps drafts only in the current page. Attach files or name their project folder in that conversation.</p>
+<p>If the skills are already installed, start a new session and type <code>$aura</code> in Codex. Otherwise, follow the <a href="install.html">installation guide</a>. At the Aura root the local installer takes two commands.</p>
+<pre tabindex="0"><code class="language-sh">python3 tools/install.py --dry-run
+python3 tools/install.py
+</code></pre>
+<p>Pick a single specialist with <code>--skill aura-board</code> or copy any skill folder intact. For a direct Claude Code installation, use <code>/aura</code>. To try the full kit as a local <a href="https://code.claude.com/docs/en/plugins">Claude Code plugin</a>, launch <code>claude --plugin-dir &quot;/path/to/Aura&quot;</code> and use <code>/aura:aura</code> or <code>/aura:aura-board</code>. Use one installation path per host. No hosted plugin or external account is required to browse the examples.</p>
+<h2 id="a-website-to-an-identity-page">A website to an identity page</h2>
+<ol>
+<li>Ask <code>$aura-extract</code> to identify the subject, inspect the page and document actual type, colors and artwork. The <a href="evidence.html">evidence workflow</a> keeps positions and examples alongside the findings.</li>
+<li>Choose <strong>New</strong> in Board Studio. Import the saved observations or resolved tokens under <strong>Palette</strong>. Assign a color after checking its source. Place the original logo, permitted fonts and relevant images under <strong>Artwork</strong>. The assistant can also construct this <a href="board-studio.html">project directly</a>.</li>
+<li>Ask <code>$aura-board</code> to carry one distinctive idea into a physical and a digital encounter. For a custom object or layout, author it in its native format and package the finished PNGs in an offline viewer. For a new identity, compare the options before selecting a direction.</li>
+</ol>
+<h2 id="image-dimensions">Image dimensions</h2>
+<p>For boards, the <a href="../../Start-here.html#brief">brief builder</a> keeps an editable master and adds a 1600 × 2000 px portrait image by default. Choose a wide sheet at 1600 × 900, a pair at 1200 × 1350 each, four images at 1600 × 900 each, or the master alone. You can also specify custom pixel dimensions directly. The <a href="tools.html#exact-image-dimensions">local renderer</a> checks the final image sizes.</p>
+<h2 id="three-starting-prompts">Three starting prompts</h2>
+<p><strong>Start fresh</strong></p>
+<blockquote>
+<p>$aura I'm opening a neighborhood print shop. Interview me one question at a time. Show me two or three different identities on the same invitation and pickup slip. Wait for my choice before making the board, guidelines and book.</p>
+</blockquote>
+<p><strong>Keep the existing identity</strong></p>
+<blockquote>
+<p>$aura Work from my logo, old guide and current site. Keep the logo intact. The other company's board is a layout reference. Show me any conflicts, then make a six-panel board and a practical guide for a new designer.</p>
+</blockquote>
+<p><strong>Study a public site</strong></p>
+<blockquote>
+<p>$aura-extract Study https://www.tacitlabs.co/ and an article from the same site on desktop and phone. Check the rendered fonts. Cite observations, separate inferences and flag gaps. Stop after the study.</p>
+</blockquote>
+<p>For a new identity, Aura presents two or three comparable visual directions and pauses for a choice. A known identity can go directly to the requested piece. A direction choice authorizes only the agreed work. The user can explicitly delegate selection for a proposed first draft.</p>
+<h2 id="choose-the-deliverable">Choose the deliverable</h2>
+<div class="reader-table"><table aria-label="Choose the deliverable" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Need</th>
+<th role="columnheader" scope="col">Ask for</th>
+<th role="columnheader" scope="col">Inspect a finished example</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Need</span>Show the look</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Ask for</span><code>$aura-board</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Inspect a finished example</span><a href="../../examples/foldline/proof/board.png">Six-panel PNG</a>, separate panels and <a href="../../examples/foldline/board.html">editable layout</a></td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Need</span>Help someone use it</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Ask for</span><code>$aura-guidelines</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Inspect a finished example</span><a href="guide.html">Working guide</a>, <a href="../../examples/foldline/system/tokens.css">CSS</a> and <a href="../../examples/foldline/system/reference.html">visual reference</a></td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Need</span>Teach the system</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Ask for</span><code>$aura-book</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Inspect a finished example</span><a href="../../examples/foldline/manual.html">Editable manual</a> and <a href="../../output/pdf/Foldline.pdf">12-page digital PDF</a></td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Need</span>Produce all three</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Ask for</span><code>$aura</code> with “all three”</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Inspect a finished example</span>One brief, shared masters and the three outputs above</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Need</span>Apply an established system</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Ask for</span>One of the <a href="../../skills/">specialists</a></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Inspect a finished example</span><a href="../../examples/foldline/studies/campaign.html">Campaign</a>, <a href="../../examples/foldline/studies/press.html">print report with Iris</a> or <a href="../../examples/foldline/studies/specimen.html#motion">motion study</a></td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Need</span>Check a handoff</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Ask for</span><code>$aura-audit</code> or <code>$aura-assets</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Inspect a finished example</span><a href="audit.html">Findings</a>, <a href="../../examples/foldline/handoff/index.html">placement guide</a> and <a href="../../examples/foldline/delivery/kit.zip">contractor archive</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>An open-ended package defaults to a board, a short guide, editable sources and reusable values. A review stays a review. The full book, new logo, campaign and release are separate decisions.</p>
+<h2 id="return-for-the-next-job">Return for the next job</h2>
+<p>Keep one folder per subject. Keep the current record, editable masters, evidence and previous editions there. On the next request, identify the brand and the item you need. Aura can read that local history without a service. An existing project convention works too.</p>
+<p>Try the difference between a project decision and an exception. This local example uses Python 3.10+ with no dependencies. Run from the Aura root. Use a new destination each time.</p>
+<pre tabindex="0"><code class="language-sh">python3 skills/aura/scripts/aura.py check examples/foldline/brand.json
+python3 skills/aura/scripts/aura.py build examples/foldline/brand.json --mode approved --scope counter --out scratch/counter
+</code></pre>
+<p>Compare the result with the <a href="../../examples/foldline/system/tokens.json">project values</a>. The counter inherits 14 project values and adds one. An older campaign blue stays out of both. Review builds include candidates and internal notes. Curate anything leaving the project separately.</p>
+<h2 id="go-deeper">Go deeper</h2>
+<ul>
+<li><a href="evidence.html">Evidence from a website or file set</a> and <a href="direction.html">choosing a direction</a></li>
+<li><a href="memory.html">Brand memory</a>, <a href="production.html">artwork and production</a> and <a href="tools.html">local tools</a></li>
+<li><a href="iris.html">Working with Iris</a> and the <a href="credits.html">plotting credits</a></li>
+<li><a href="testing.html">Tests, reproduction steps and limits</a></li>
+</ul>
+<p>The skills are instructions for a capable assistant. They can work without the optional scripts. A rendered proof requires a renderer. Public website study requires browsing or supplied captures. Final print decisions require the intended production process.</p>
+<h2 id="contributing-and-license">Contributing and license</h2>
+<p>Aura is by <a href="https://jlsteenwyk.com/">Jacob L. Steenwyk</a>, creator of <a href="https://jlsteenwyk.com/iris/">Iris</a>. See the <a href="https://github.com/JLSteenwyk/aura/blob/main/CONTRIBUTING.md">contribution guide</a> and <a href="../../CITATION.cff">citation</a>.</p>
+<p>The <a href="../../LICENSE">MIT license</a> covers Aura’s original code, skills, documentation and fictional examples. Fonts retain their own licenses. See <a href="credits.html">credits</a> for third-party materials and sources.</p>
+
+<div class="closing"><a href="../../README.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</article>
+</main>
+<footer class="page rail"><a class="stamp" href="../../Start-here.html"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Footer"><a href="install.html">Install</a><a href="testing.html">Testing</a><a href="credits.html">Credits</a></nav>
+</footer>
+</body>
+</html>

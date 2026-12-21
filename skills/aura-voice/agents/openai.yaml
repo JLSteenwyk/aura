@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Voice"
+  short_description: "Write copy that changes tone without losing character"
+  default_prompt: "Use $aura-voice to create a voice guide from these examples and demonstrate a welcome, a delay and a recovery."

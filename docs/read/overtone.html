@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overtone · Aura</title>
+<link rel="icon" href="../../brand/mark.svg">
+<link rel="stylesheet" href="../aura.css"><link rel="stylesheet" href="../read.css">
+</head>
+<body id="top">
+<a class="skip" href="#text">Skip to text</a>
+<header class="page rail">
+<a href="../../" class="stamp"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Studio"><a href="setup.html">Guide</a><a href="../../#work">Examples</a><a href="../../skills/">Skills</a><a href="research.html">Research</a></nav>
+<a href="../../Start-here.html" class="setup">← Studio</a>
+</header>
+<main class="page reader">
+<aside class="side"><div class="pin"><div class="label">Studio notes</div><nav aria-label="On this page" class="page-toc"><a href="#make-a-decision">Make a decision</a><a href="#try-the-selected-direction">Try the selected direction</a><a href="#rebuild-the-studies">Rebuild the studies</a></nav><div class="doc-links"><a class="doc-action" href="../../skills/aura-board/assets/studio/index.html">Open Board Studio ↗</a><a class="doc-action" href="../../skills/aura-board/assets/studio/index.html#overtone">Compare Overtone ↗</a></div></div></aside>
+<article id="text">
+<h1 id="overtone">Overtone</h1>
+<p>A fictional listening room is selling tickets to one show at the Lyric. The visitor sees an announcement, buys a ticket and takes home a record. Can they recognize the same night at each encounter?</p>
+<p><a href="../../skills/aura-board/assets/studio/index.html#overtone">Compare the three editable studies</a> · <a href="../../skills/aura-board/assets/studio/index.html">Open the board</a> · <a href="../../examples/overtone/portrait.png">View the portrait PNG</a></p>
+<p><img src="../../examples/overtone/directions.png" alt="Three posters and matching tickets for Live at the Lyric, Friday 18 June at 8 PM. Soundcheck uses vibrating lines, House lights shows a microphone under two lights, and Box office uses interleaved bands." /></p>
+<h2 id="make-a-decision">Make a decision</h2>
+<p>Look first at the small cards. Pick the one you would recognize from across the room. Then look at its poster. Can you find the date and read the name of the event?</p>
+<ul>
+<li><strong>A · Soundcheck.</strong> A stack of vibrating lines runs off the edge. The silhouette survives on a small ticket and the sleeve feels connected to the grooves of the disc. The finest lines can merge when reduced.</li>
+<li><strong>B · House lights.</strong> The microphone and the empty stage give the evening a setting. On a ticket the light narrows to one small figure. A change of venue may need a new illustration.</li>
+<li><strong>C · Box office.</strong> Sharp lettering and alternating bands borrow from admission graphics. The ticket is easy to distinguish by color. The event copy has to do more of the storytelling.</li>
+</ul>
+<p>For a recurring listening series, I would take <strong>Soundcheck</strong> into a sleeve proof and check the fine lines in print. For a single performance where the venue is the attraction, House lights has a stronger case. These are design judgments for a fictional brief.</p>
+<h2 id="try-the-selected-direction">Try the selected direction</h2>
+<p>Choose <strong>Open A</strong>, change the headline and switch between Portrait, Pair and Four. Watch where the type has to wrap. Use <strong>360 px</strong> and the reading check before export. The portable project keeps the exact artwork used for that direction.</p>
+<p><a href="../../skills/aura-board/assets/studio/index.html"><img src="../../examples/overtone/studio.png" alt="Board Studio showing a six-panel Overtone identity, an editable brief and three layout previews." /></a></p>
+<p>The <a href="../../examples/overtone/portrait.png">portrait</a> presents the chosen study. The display specimen uses Bricolage Grotesque. DM Sans sets ordinary text and IBM Plex Mono labels the hex values. The subtle grain, wave, emblem, sleeve, record, shadows and device mockups are drawn locally. The phone and desktop are proposed layouts.</p>
+<h2 id="rebuild-the-studies">Rebuild the studies</h2>
+<p>The inputs are <a href="../../examples/overtone/project.aura.json">Soundcheck</a>, <a href="../../examples/overtone/house-lights.json">House lights</a> with its original <a href="../../examples/overtone/stage.svg">stage illustration</a>, and <a href="../../examples/overtone/box-office.json">Box office</a>. The second input uses a relative artwork path. The editor's built-in demo and the CLI's saved project both embed that file. The <a href="board-studio.html">editor guide</a> explains the format and browser dependency.</p>
+<p>From the kit root, choose two new output directories. The comparison writes the editable studies beside a separate, flattened review ZIP. The second command continues with the example's working selection.</p>
+<pre tabindex="0"><code class="language-sh">BOARD=skills/aura-board/scripts/board.py
+P=examples/overtone
+uv run --script &quot;$BOARD&quot; compare &quot;$P/project.aura.json&quot; &quot;$P/house-lights.json&quot; &quot;$P/box-office.json&quot; --labels Soundcheck &quot;House lights&quot; &quot;Box office&quot; --out scratch/listening-room
+uv run --script &quot;$BOARD&quot; render scratch/listening-room/A-soundcheck.aura.json --set boards --out scratch/soundcheck
+</code></pre>
+<p>For a different kind of direction proof, <a href="../../examples/foldline/studies/workshop.html">Foldline</a> uses the same logo, inks and copy in two original poster and pass compositions. The editable HTML contains the vector artwork. <a href="../../examples/nightjar/review.html">Nightjar</a> adds a review page for discussing the tradeoffs.</p>
+
+<div class="closing"><a href="../../examples/overtone/README.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</article>
+</main>
+<footer class="page rail"><a class="stamp" href="../../Start-here.html"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Footer"><a href="install.html">Install</a><a href="testing.html">Testing</a><a href="credits.html">Credits</a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Brand book"
+  short_description: "Art-direct a multi-page identity manual"
+  default_prompt: "Use $aura-book to create an illustrated brand manual that a new teammate can use without a walkthrough."

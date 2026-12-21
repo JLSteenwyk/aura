@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Motion"
+  short_description: "Design branded transitions and a still alternative"
+  default_prompt: "Use $aura-motion to show how our original brand device moves and include a reduced-motion version."

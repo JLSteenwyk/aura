@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Logo"
+  short_description: "Build and proof marks, wordmarks and lockups"
+  default_prompt: "Use $aura-logo to design and test a logo family at real placements, including a tiny one-color version."

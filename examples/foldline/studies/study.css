@@ -1,0 +1,39 @@
+@import url('../base.css');
+*{scroll-margin-top:1.5rem}
+body{padding:0 clamp(1rem,5vw,5rem) 4rem;max-width:1390px;margin:auto}
+header{border-bottom:1px solid;margin-bottom:3rem;padding:2.2rem 0 1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;flex-wrap:wrap}
+header img{width:clamp(8rem,13vw,12rem)}
+nav,footer{display:flex;flex-wrap:wrap;gap:.85rem 1.5rem}
+nav a,footer a{font-weight:580;text-decoration-thickness:1px}
+footer{border-top:1px solid;margin-top:3rem;padding-top:1.5rem}
+h1{font-size:clamp(3.3rem,8.6vw,7.8rem);line-height:.94;margin:1.3rem 0}
+h2{font-size:clamp(2.4rem,4.3vw,4.45rem);line-height:.99;margin-bottom:1.1rem;letter-spacing:-.047em}
+h3{font:650 1.13rem/1.25 var(--text);letter-spacing:-.025em;margin-bottom:.64rem}
+p{font-size:clamp(1rem,1.42vw,1.3rem);max-width:56ch;letter-spacing:-.01em;line-height:1.43}
+p+p{margin-top:.9em}
+.lead{max-width:46ch;font-size:clamp(1.16rem,1.9vw,1.6rem)}
+.block{border-top:1px solid;margin-top:clamp(2.5rem,6vw,5.25rem);padding-top:clamp(1.75rem,3.4vw,3.5rem);display:grid;grid-template-columns:1fr 2fr;gap:clamp(2rem,5.6vw,6rem)}
+.block .explain,.block>div,.block>figure{min-width:0}
+.block .explain p, .remark,figcaption{font-size:1rem;letter-spacing:-.005em;line-height:1.48}
+.block .explain p+p{margin-top:.9rem}
+.label{font-size:.82rem;margin-bottom:1.55rem}
+figcaption{margin-top:.98rem;max-width:63ch}
+.control{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1.3rem 0 0}
+button,select{font:600 1rem/1.24 var(--text);color:var(--pine);border:1px solid;background:transparent;padding:.75em 1em;border-radius:.3rem;cursor:pointer}
+button:enabled:hover,select:hover{box-shadow:0 0 0 1.2px var(--pine)}
+button[aria-pressed=true],.primary{background:var(--pine);color:var(--oat);border-color:var(--pine);outline-color:var(--pine)}
+button:disabled{cursor:default;opacity:.63}
+details{margin-top:1.15rem;padding:.8rem 0;border-block:1px solid}
+summary{cursor:pointer;width:fit-content;font-weight:650}
+details p{margin:.8rem 0 .45rem;font-size:.98rem}
+strong{font-weight:700}
+code{overflow-wrap:anywhere;font:400 .9em var(--mono)}
+@media(max-width:875px){
+  .block{grid-template-columns:1fr;gap:1.7rem}
+  header{margin-bottom:2rem}
+  header nav{gap:.74rem 1.1rem;font-size:.94rem}
+  .block .explain p{max-width:55ch}
+  .label{margin-bottom:.9rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-4px}}

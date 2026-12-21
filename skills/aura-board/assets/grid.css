@@ -1,0 +1,52 @@
+/* Optional board geometry only. Supply your own art direction, color and type.
+   For six edge-to-edge sections at 1440 × 1241 CSS px, with no body margin,
+   export a single [data-board] containing six direct [data-panel] children.
+   Use --width 1440 --scale 2 in Aura's renderer. */
+body { margin: 0; }
+[data-board] {
+  box-sizing: border-box;
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 1.388889vw 1.527778vw;
+  gap: 1.388889vw;
+  background: var(--mat, #222320);
+}
+[data-board] > [data-panel] {
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+}
+@media (max-width: 740px) {
+  [data-board] { grid-template-columns: 1fr; padding: 3vw; gap: 3vw; }
+}
+@media (width: 1440px) {
+  [data-board] { padding: 20px 22px; gap: 20px; }
+}
+
+/* Optional exact-size sheet. Add data-frame="identity" to the board.
+   One viewport equals one finished image. Use container units inside each
+   panel to adapt the artwork when the grid changes shape. */
+[data-board][data-frame] {
+  width: 100vw;
+  height: 100vh;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter, 1.25vmin);
+  padding: var(--gutter, 1.25vmin);
+}
+[data-board][data-frame] > [data-panel] {
+  aspect-ratio: auto;
+  min-height: 0;
+  container-type: size;
+}
+@media (min-aspect-ratio: 5/4) {
+  [data-board][data-frame] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "aura-board/1",
+  "name": "Overtone",
+  "headline": "Live at\nthe Lyric",
+  "detail": "Friday 18 June  /  8 PM",
+  "action": "Get tickets",
+  "address": "Overtone Live",
+  "emphasis": "",
+  "artFit": "cover",
+  "style": "signal",
+  "display": "Bricolage Grotesque",
+  "text": "DM Sans",
+  "paper": "light",
+  "object": "record",
+  "seed": 18,
+  "mark": true,
+  "colors": [
+    {
+      "name": "Ink",
+      "hex": "#19182A"
+    },
+    {
+      "name": "Paper",
+      "hex": "#F8F3E7"
+    },
+    {
+      "name": "Vermilion",
+      "hex": "#FF502B"
+    },
+    {
+      "name": "Iris",
+      "hex": "#BCB6FA"
+    }
+  ],
+  "focus": {
+    "visual": [
+      50,
+      50
+    ],
+    "print": [
+      50,
+      50
+    ],
+    "screen": [
+      50,
+      0
+    ],
+    "phone": [
+      50,
+      0
+    ]
+  },
+  "assets": {}
+}

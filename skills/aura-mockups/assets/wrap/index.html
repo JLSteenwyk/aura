@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Aura Label Studio · Packaging mockup tool</title><link rel="canonical" href="https://jlsteenwyk.com/aura/skills/aura-mockups/assets/wrap/"><meta name="description" content="Wrap a label around a tea tin, adjust the angle and inspect the seam in a browser."><meta property="og:title" content="Aura Label Studio · Packaging mockup tool"><meta property="og:description" content="Wrap a label around a tea tin, adjust the angle and inspect the seam in a browser."><meta property="og:image" content="https://jlsteenwyk.com/aura/brand/aura-preview.png"><meta property="og:url" content="https://jlsteenwyk.com/aura/skills/aura-mockups/assets/wrap/">
+<link rel="stylesheet" href="wrap.css">
+<script src="scene.js" defer></script><script src="art.js" defer></script><script src="editor.js" defer></script>
+</head>
+<body>
+<header>
+<a class="stamp" href="../../../../" title="Aura home" style="color:inherit;text-decoration:none"><svg aria-hidden="true" width="36" height="34" viewBox="0 0 96 90"><path fill="currentColor" fill-rule="evenodd" d="M48 2C63 2 72 18 81 32C90 46 100 62 90 77C80 91 65 86 48 86C27 86 11 92 4 74C-3 58 8 42 17 29C27 14 33 2 48 2ZM48 27C42 27 39 32 34 40C28 49 26 54 30 60C33 65 40 64 48 64C57 64 62 65 66 59C70 54 67 47 62 39C57 31 55 27 48 27Z"/></svg>Aura</a>
+<span class="tag">Packaging study &nbsp; / &nbsp; 01</span>
+<a href="#notes">How to use it ↓</a>
+</header>
+<main>
+<div class="intro"><h1>Wrap a label</h1><p>Turn the tin to check the edges. Try your own logo or a full wrap, then save the scene and the flat label.</p></div>
+<noscript>This local editor requires JavaScript.</noscript>
+<div class="studio">
+<section aria-label="Scene" class="stage">
+<div class="preview">
+<canvas id="scene" width="1400" height="1120" role="img" aria-label="Two Daymark tea tins. First Light and Late Sun."></canvas>
+</div>
+<div class="options">
+<div role="group" aria-label="Composition" class="seg">
+<button id="pair" type="button" aria-pressed="true">Pair</button>
+<button id="one" type="button" aria-pressed="false">One tin</button>
+</div>
+<div class="grounds" role="group" aria-label="Background">
+<span>Surface</span>
+<button type="button" data-ground="chalk" aria-pressed="true" aria-label="Chalk"></button>
+<button type="button" data-ground="mist" aria-pressed="false" aria-label="Mist"></button>
+<button type="button" data-ground="moss" aria-pressed="false" aria-label="Moss"></button>
+<button type="button" data-ground="apricot" aria-pressed="false" aria-label="Apricot"></button>
+</div>
+<button id="save-scene" type="button" class="solid">Save scene PNG ↓</button>
+</div>
+<p id="render-status" role="status">Preparing the scene…</p>
+</section>
+<section class="controls" aria-labelledby="section-label">
+<div class="control-head"><h2 id="section-label">Your artwork</h2>
+<div class="seg" role="group" aria-label="Select a tin">
+<button type="button" id="tin-a" aria-pressed="true">Tin 1</button>
+<button type="button" id="tin-b" aria-pressed="false">Tin 2</button>
+</div></div>
+<h3 id="label-name">First Light</h3>
+<div class="flat-box">
+<canvas id="flat" width="2000" height="1000" role="img" aria-label="Unwrapped Daymark design"></canvas>
+<div id="guide" hidden aria-hidden="true"></div>
+</div>
+<div class="flat-info">
+<label><input type="checkbox" id="guides"> Mark visible half</label>
+<button type="button" id="save-label" class="link">Save label PNG ↓</button>
+</div>
+<div class="rotation">
+<div class="row"><label for="angle">Rotation</label><output id="degrees" for="angle">0°</output></div>
+<input type="range" min="-180" max="180" step="1" value="0" id="angle">
+<div class="row turns"><button type="button" id="front" class="link">Face front</button><button type="button" id="back" class="link">Show seam</button></div>
+</div>
+<div class="upload">
+<div class="row">
+<label for="kind">Place as</label>
+<select id="kind"><option value="logo">A centered mark</option><option value="wrap">A full label</option></select>
+</div>
+<div class="row" id="paper-line"><label for="paper">Paper</label><div><span id="sample">#FFF5DF</span><input type="color" id="paper" value="#fff5df"></div></div>
+<div class="row" id="scale-line"><label for="size">Mark size</label><input type="range" min="35" max="145" value="100" id="size"><output for="size" id="percent">100%</output></div>
+<div class="row choose"><button type="button" id="pick">Choose artwork ↑</button><button type="button" class="link" id="restore" disabled>Restore demo</button></div>
+<input id="file" type="file" hidden accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml">
+<p class="hint" id="file-note">Use PNG, JPEG, WebP or a self-contained SVG. Files stay in this page. Reloading clears both tins.</p>
+<p id="art-status" role="status"></p>
+</div>
+</section>
+</div>
+<section id="notes">
+<h2>From flat art to the shelf</h2>
+<div class="notes">
+<div><h3>01 &nbsp; Place the artwork</h3><p>Choose a tin and import a file. A centered mark keeps its proportions. A full label fits a 2∶1 field without cropping. Extra space shows the selected paper color. Use an outlined SVG with embedded assets or a high-resolution PNG for exact lettering.</p></div>
+<div><h3>02 &nbsp; Check the turn</h3><p>Put the front at the center of the flat file and the seam at the edges. Drag the scene or use Rotation. The guide marks the half facing the viewer. The ends compress sharply. Inspect both edges and compare the actual label with a paper proof.</p></div>
+<div><h3>03 &nbsp; Save both views</h3><p>The scene is a 2250 × 1800 PNG. The label is a 2000 × 1000 PNG without guides. Keep the editable original. This is a simulated paper wrap and metal lid. The light, texture, dimensions and color are illustrative. Get the supplier drawing for print.</p></div>
+</div>
+</section>
+</main>
+<footer><span>Daymark is a fictional tea brand. All package details are demonstration copy.</span><a href="bricolage-OFL.txt">Bricolage Grotesque license</a></footer>
+</body></html>

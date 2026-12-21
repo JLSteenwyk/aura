@@ -1,0 +1,19 @@
+{
+  "format": "aura-board/1",
+  "name": "Overtone",
+  "headline": "Live at the Lyric",
+  "detail": "Friday 18 June  /  8 PM",
+  "action": "Get tickets",
+  "address": "Overtone Live",
+  "display": "Fraunces",
+  "text": "DM Sans",
+  "object": "record",
+  "style": "fold",
+  "colors": [
+    {"name": "Velvet", "hex": "#281638"},
+    {"name": "Ivory", "hex": "#FFF3D9"},
+    {"name": "Copper", "hex": "#EA775C"},
+    {"name": "Apricot", "hex": "#FFC798"}
+  ],
+  "assets": {"visual": {"path": "stage.svg", "alt": "A microphone stands in two cones of light between burgundy curtains."}}
+}

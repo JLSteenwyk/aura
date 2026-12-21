@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Competitive review"
+  short_description: "Compare brand signals in the same buying situation"
+  default_prompt: "Use $aura-competitive to compare these brands at the same point in the customer journey and identify one opportunity we can test."

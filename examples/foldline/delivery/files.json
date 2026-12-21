@@ -1,0 +1,45 @@
+{
+  "format": "aura-files/1",
+  "files": [
+    {
+      "path": "art/foldline-reverse.svg",
+      "bytes": 7885,
+      "sha256": "fa96ce56c45c61731a96c95c6e1fa8b17c2296c7563530ea3c40c04c8f02b339"
+    },
+    {
+      "path": "art/foldline.svg",
+      "bytes": 7885,
+      "sha256": "d013242558a70cac144f7c500f6b47d742a1928cfa2527df283cbcd8f710c28f"
+    },
+    {
+      "path": "art/mark-reverse.svg",
+      "bytes": 218,
+      "sha256": "b2d91c6df3e2aeb6a62029607f2f860ce6620531a6764d890569f45d69417126"
+    },
+    {
+      "path": "art/mark-small.svg",
+      "bytes": 207,
+      "sha256": "c436646c15f2a3630401f8396897b82d1676eccda53b26c13a50bcfd0489feba"
+    },
+    {
+      "path": "art/mark.svg",
+      "bytes": 218,
+      "sha256": "54c598d7414d6d46718d9b670fc7670f9135f4b5eb686902aaae52f00cd26b82"
+    },
+    {
+      "path": "index.html",
+      "bytes": 4428,
+      "sha256": "e681d2fa0afdafe1cac39c04e019bbbb02bdf3ff5c5f3325520bbfe15d4b237d"
+    },
+    {
+      "path": "tokens.css",
+      "bytes": 531,
+      "sha256": "f92ef67cd0a53bdb93b8fe69b0d7156a7f83b19382e6ab12fb2f6daa0f296a01"
+    },
+    {
+      "path": "tokens.json",
+      "bytes": 2705,
+      "sha256": "fece9f71f221fa5058a3b8f76a9103da52b6d2049c32e5493462994c43859174"
+    }
+  ]
+}

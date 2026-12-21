@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Audit"
+  short_description: "Check finished work against documented rules"
+  default_prompt: "Use $aura-audit to check this artifact against the brand guide. Locate violations and give reproducible fixes."

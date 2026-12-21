@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Social"
+  short_description: "Size branded images for single posts, pairs and sets"
+  default_prompt: "Use $aura-social to prepare the board and its application sheet as two 1200 × 1350 px PNGs and check them side by side."

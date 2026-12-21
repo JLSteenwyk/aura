@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura"
+  short_description: "Guide a brand project from first brief to finished work"
+  default_prompt: "Use $aura to turn my existing materials or idea into a brand project. Start with the part that needs a decision."

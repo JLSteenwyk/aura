@@ -1,0 +1,200 @@
+{
+  "id": "foldline",
+  "edition": "2",
+  "scope": "project",
+  "mode": "review",
+  "values": {
+    "campaign.blue": {
+      "effective": "#3659E6",
+      "origin": "observed",
+      "approval": null,
+      "via": [
+        "campaign.blue"
+      ]
+    },
+    "color.coral": {
+      "effective": "#FC5B42",
+      "origin": "supplied",
+      "approval": "identity",
+      "via": [
+        "color.coral"
+      ]
+    },
+    "color.oat": {
+      "effective": "#FFF5DF",
+      "origin": "supplied",
+      "approval": "identity",
+      "via": [
+        "color.oat"
+      ]
+    },
+    "color.pine": {
+      "effective": "#0C3F32",
+      "origin": "supplied",
+      "approval": "identity",
+      "via": [
+        "color.pine"
+      ]
+    },
+    "counter.badge": {
+      "effective": "#0C3F32",
+      "origin": "proposed",
+      "approval": null,
+      "via": [
+        "counter.badge",
+        "role.ink",
+        "color.pine"
+      ]
+    },
+    "duration.press": {
+      "effective": {
+        "value": 220,
+        "unit": "ms"
+      },
+      "origin": "proposed",
+      "approval": "identity",
+      "via": [
+        "duration.press"
+      ]
+    },
+    "font.label": {
+      "effective": [
+        "IBM Plex Mono",
+        "monospace"
+      ],
+      "origin": "proposed",
+      "approval": "identity",
+      "via": [
+        "font.label"
+      ]
+    },
+    "font.text": {
+      "effective": [
+        "DM Sans",
+        "Arial",
+        "sans-serif"
+      ],
+      "origin": "proposed",
+      "approval": "identity",
+      "via": [
+        "font.text"
+      ]
+    },
+    "font.title": {
+      "effective": [
+        "Fraunces",
+        "Georgia",
+        "serif"
+      ],
+      "origin": "proposed",
+      "approval": "identity",
+      "via": [
+        "font.title"
+      ]
+    },
+    "line.reading": {
+      "effective": 1.45,
+      "origin": "proposed",
+      "approval": "identity",
+      "via": [
+        "line.reading"
+      ]
+    },
+    "role.accent": {
+      "effective": "#FC5B42",
+      "origin": "proposed",
+      "approval": "identity",
+      "via": [
+        "role.accent",
+        "color.coral"
+      ]
+    },
+    "role.copy": {
+      "effective": "#0C3F32",
+      "origin": "proposed",
+      "approval": "identity",
+      "via": [
+        "role.copy",
+        "role.ink",
+        "color.pine"
+      ]
+    },
+    "role.ink": {
+      "effective": "#0C3F32",
+      "origin": "proposed",
+      "approval": "identity",
+      "via": [
+        "role.ink",
+        "color.pine"
+      ]
+    },
+    "role.surface": {
+      "effective": "#FFF5DF",
+      "origin": "proposed",
+      "approval": "identity",
+      "via": [
+        "role.surface",
+        "color.oat"
+      ]
+    },
+    "space.unit": {
+      "effective": {
+        "value": 8,
+        "unit": "px"
+      },
+      "origin": "proposed",
+      "approval": "identity",
+      "via": [
+        "space.unit"
+      ]
+    },
+    "weight.text": {
+      "effective": 500,
+      "origin": "proposed",
+      "approval": "identity",
+      "via": [
+        "weight.text"
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "id": "copy",
+      "fg": "role.copy",
+      "bg": "role.surface",
+      "role": "text",
+      "use": "Body on paper",
+      "foreground": "#0C3F32",
+      "background": "#FFF5DF",
+      "ratio": 10.931675504052349,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "id": "reverse",
+      "fg": "role.surface",
+      "bg": "role.ink",
+      "role": "text",
+      "use": "Reverse lettering",
+      "foreground": "#FFF5DF",
+      "background": "#0C3F32",
+      "ratio": 10.931675504052349,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "id": "badge",
+      "fg": "counter.badge",
+      "bg": "role.surface",
+      "role": "text",
+      "use": "Pickup badge",
+      "foreground": "#0C3F32",
+      "background": "#FFF5DF",
+      "ratio": 10.931675504052349,
+      "threshold": 4.5,
+      "pass": true
+    }
+  ],
+  "excludedTokenCount": 0,
+  "excludedPairCount": 0
+}

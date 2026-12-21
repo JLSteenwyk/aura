@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Imagery"
+  short_description: "Direct photographs and illustration across crops"
+  default_prompt: "Use $aura-imagery to translate the brand into a shoot brief and proof a hero image in two very different crops."

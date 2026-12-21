@@ -1,0 +1,57 @@
+# Aura
+
+> Design a brand with 28 open-source agent skills. Study a website, compare visual directions and make editable brand boards, guidelines, books and mockups.
+
+By Jacob L. Steenwyk. MIT license for original materials. Release 1.2.0. Third-party fonts retain their own licenses.
+
+- [Install Aura](https://jlsteenwyk.com/aura/#install) with `npx skills@latest add JLSteenwyk/aura`.
+- [Source and license](https://github.com/JLSteenwyk/aura)
+- [Offline kit and skills](https://github.com/JLSteenwyk/aura/releases/latest)
+- [Design research](https://jlsteenwyk.com/aura/docs/read/research.html)
+- [Credits](https://jlsteenwyk.com/aura/docs/read/credits.html)
+
+## Browser tools
+
+- [Board Studio](https://jlsteenwyk.com/aura/skills/aura-board/assets/studio/index.html) — Compare three posters, edit an identity board and export the artwork.
+- [Brief builder](https://jlsteenwyk.com/aura/Start-here.html#brief) — Describe a new idea, an existing identity or a site to study. Copy a tailored prompt.
+- [Logo test](https://jlsteenwyk.com/aura/skills/aura-logo/assets/proof/index.html) — Check a mark at 16 pixels and inspect which details survive.
+- [Label studio](https://jlsteenwyk.com/aura/skills/aura-mockups/assets/wrap/index.html) — Wrap a flat label around a tin and turn it to inspect the seam.
+
+## Worked examples
+
+- [Foldline](https://jlsteenwyk.com/aura/work/foldline/) — Visual identity & brand guidelines
+- [Daymark](https://jlsteenwyk.com/aura/work/daymark/) — Packaging & label mockups
+- [Nightjar](https://jlsteenwyk.com/aura/work/nightjar/) — Art direction & event posters
+- [Overtone](https://jlsteenwyk.com/aura/work/overtone/) — Identity board & concert graphics
+- [Tacit Labs](https://jlsteenwyk.com/aura/docs/read/website.html) — Independent study of typography on two public pages.
+
+## Skills
+
+- [aura](https://jlsteenwyk.com/aura/skills/aura/) — Choose the next step from your brief, website or existing materials. Pick up where the last session left off.
+- [aura-discover](https://jlsteenwyk.com/aura/skills/aura-discover/) — Turn an interview into a brief that gives the designer something specific to solve.
+- [aura-extract](https://jlsteenwyk.com/aura/skills/aura-extract/) — Find the visual and verbal cues in a real identity. Separate published rules from observed choices.
+- [aura-competitive](https://jlsteenwyk.com/aura/skills/aura-competitive/) — Compare alternatives at the same point in someone’s decision, including what they might do themselves.
+- [aura-position](https://jlsteenwyk.com/aura/skills/aura-position/) — Choose a promise and check whether the brand can back it up.
+- [aura-moodboard](https://jlsteenwyk.com/aura/skills/aura-moodboard/) — Give each reference a job. Show which visual operation will transfer to the subject.
+- [aura-directions](https://jlsteenwyk.com/aura/skills/aura-directions/) — Compare two or three distinct ideas on identical content, then pause for your choice.
+- [aura-rebrand](https://jlsteenwyk.com/aura/skills/aura-rebrand/) — Plan a refresh around what should survive and what changing it costs.
+- [aura-logo](https://jlsteenwyk.com/aura/skills/aura-logo/) — Develop or preserve a mark, its lettering and its small-size variants.
+- [aura-palette](https://jlsteenwyk.com/aura/skills/aura-palette/) — Assign roles to ink and surface colors. Test the pairs where they actually meet.
+- [aura-type](https://jlsteenwyk.com/aura/skills/aura-type/) — Test the brand’s type on actual words, numerals and a deliberate missing-font case.
+- [aura-voice](https://jlsteenwyk.com/aura/skills/aura-voice/) — Find a consistent way to speak across an invitation, a task and a problem.
+- [aura-imagery](https://jlsteenwyk.com/aura/skills/aura-imagery/) — Specify the subject, framing, light or illustration method, and the detail a crop must protect.
+- [aura-patterns](https://jlsteenwyk.com/aura/skills/aura-patterns/) — Turn a small graphic idea into a repeatable motif, with rules for busy surfaces and quiet ones.
+- [aura-icons](https://jlsteenwyk.com/aura/skills/aura-icons/) — Make a family of symbols legible at their actual sizes and alongside one another.
+- [aura-motion](https://jlsteenwyk.com/aura/skills/aura-motion/) — Express one change with movement, prove it frame by frame and keep the final state useful on its own.
+- [aura-mockups](https://jlsteenwyk.com/aura/skills/aura-mockups/) — Show how real artwork fits a physical object and keep the flat design beside the scene.
+- [aura-web](https://jlsteenwyk.com/aura/skills/aura-web/) — Translate identity into a responsive page with real states and working interactions.
+- [aura-social](https://jlsteenwyk.com/aura/skills/aura-social/) — Recompose one message for precise pixel sizes, pairs or four-image sets.
+- [aura-slides](https://jlsteenwyk.com/aura/skills/aura-slides/) — Give editable presentations a recognizable layout family. Rehearse real changes before handoff.
+- [aura-publications](https://jlsteenwyk.com/aura/skills/aura-publications/) — Place dense text, figures and citations in a branded report for the intended reading size.
+- [aura-board](https://jlsteenwyk.com/aura/skills/aura-board/) — Turn a selected identity into an editable board, exact-size PNGs and an offline viewer.
+- [aura-guidelines](https://jlsteenwyk.com/aura/skills/aura-guidelines/) — Give a teammate enough rules to make the next piece. Link the rules to masters, examples and usable values.
+- [aura-book](https://jlsteenwyk.com/aura/skills/aura-book/) — Build an illustrated manual with a sequence of decisions, applications and a checked PDF.
+- [aura-tokens](https://jlsteenwyk.com/aura/skills/aura-tokens/) — Translate chosen roles into typed values and CSS without promoting unresolved observations.
+- [aura-assets](https://jlsteenwyk.com/aura/skills/aura-assets/) — Choose the files a recipient can use. Verify the extracted package and explain each asset’s placement.
+- [aura-audit](https://jlsteenwyk.com/aura/skills/aura-audit/) — Check an actual artifact against explicit rules. Keep uncertain evidence and design advice separate.
+- [aura-critique](https://jlsteenwyk.com/aura/skills/aura-critique/) — Diagnose a design in its actual setting. Recommend the smallest change with the greatest effect.

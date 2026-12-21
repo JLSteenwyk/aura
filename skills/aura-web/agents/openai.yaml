@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Web"
+  short_description: "Apply a visual identity to a responsive web page"
+  default_prompt: "Use $aura-web to translate this brand into a responsive home page and test the main action on a phone and desktop."

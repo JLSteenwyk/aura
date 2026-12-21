@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand memory · Aura</title>
+<link rel="icon" href="../../brand/mark.svg">
+<link rel="stylesheet" href="../aura.css"><link rel="stylesheet" href="../read.css">
+</head>
+<body id="top">
+<a class="skip" href="#text">Skip to text</a>
+<header class="page rail">
+<a href="../../" class="stamp"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Studio"><a href="setup.html">Guide</a><a href="../../#work">Examples</a><a href="../../skills/">Skills</a><a href="research.html">Research</a></nav>
+<a href="../../Start-here.html" class="setup">← Studio</a>
+</header>
+<main class="page reader">
+<aside class="side"><div class="pin"><div class="label">Reference</div><nav aria-label="On this page" class="page-toc"><a href="#resume-or-revise">Resume or revise</a><a href="#record-format">Record format</a><a href="#token-subset">Token subset</a></nav><div class="doc-links"><a class="doc-action" href="../../Start-here.html#brief">Build a brief ↗</a></div></div></aside>
+<article id="text">
+<h1 id="brand-memory">Brand memory</h1>
+<p>This is a local file convention. It works across sessions when the project is available and a skill reads it. It does not install a background service or send private work elsewhere.</p>
+<p>Use a client's existing system where one exists. For a new reusable brand, keep <strong>one subject per folder</strong>. The optional interchange record below supports a precise chain from source through choice to applied value. Short interviews and one-off assets can use plain language. Do not fill a form for its own sake.</p>
+<h2 id="resume-or-revise">Resume or revise</h2>
+<ol>
+<li>Read <code>brand.json</code>, the human brief, prior decisions, active assets and the actual request. Check that the subject and edition match. If a generated summary disagrees, inspect the record and the underlying authority. Do not merge unrelated brands.</li>
+<li>Preserve the prior edition before a change. Capture the request and its scope. Mark ideas still under discussion as proposals. A yes to a direction does not automatically approve every type size or a release. Do not record silence, an agent recommendation, a stakeholder hypothesis or sample data as a user decision.</li>
+<li>When the owner explicitly approves exact choices, append the decision with its date, source and scope. Bind only the relevant values. Retire an invalidated approval in the next edition and preserve what it used to cover. Record any surviving values in a new entry with genuine supporting evidence. Never silently rewrite approved snapshots to make validation pass.</li>
+<li>Compare editions, identify dependent applications, regenerate the requested outputs, inspect them and report the changes. Keep earlier versions out of live token files and rejected routes out of the active artwork.</li>
+</ol>
+<h2 id="record-format">Record format</h2>
+<p>Start with <code>python scripts/aura.py init /path/to/project --id foldline --name Foldline</code> from the main skill folder. Use a new location. <a href="../../skills/aura/assets/example.json">A complete fictional record</a> shows the actual shape, including one scoped approval. <a href="tools.html">Commands</a> describe the workflow. Tools require Python 3.10 or later.</p>
+<p>Top-level <code>format</code> is <code>aura/1</code>. Keep <code>id</code> stable across editions. Use lowercase ASCII with internal hyphens and numbers, beginning with a letter. Use strings for <code>name</code> and <code>edition</code>. Dates are calendar dates formatted YYYY-MM-DD.</p>
+<div class="reader-table"><table aria-label="Record format" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Field</th>
+<th role="columnheader" scope="col">Contents</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Field</span><code>brief</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Contents</span>Optional strings <code>audience</code>, <code>encounter</code>, <code>promise</code>, <code>proof</code>. Optional text lists <code>constraints</code>, <code>avoid</code>, <code>applications</code>, <code>questions</code>. Leave unknowns open.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Field</span><code>sources</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Contents</span>Named objects with <code>kind</code>, <code>locator</code>, <code>date</code> and optional <code>note</code>. Use <code>owner</code>, <code>guide</code>, <code>website</code>, <code>asset</code>, <code>study</code>, <code>reference</code> or <code>hypothesis</code>. Include the real page, scope or file location. <code>reference</code> is inspiration only.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Field</span><code>tokens</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Contents</span>Current values keyed by dotted path. Every entry needs <code>type</code>, <code>value</code>, <code>origin</code>, <code>source</code> ID and <code>use</code>. Describe its actual placement. Origins are <code>published</code>, <code>supplied</code>, <code>observed</code>, <code>inferred</code> and <code>proposed</code>. Keep origin unchanged after approval.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Field</span><code>decisions</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Contents</span>List of entries with <code>id</code>, <code>source</code> ID, <code>scope</code>, <code>on</code> date, <code>state</code>, <code>note</code> and optional <code>values</code>. The note says what changed, who decided and why. Use <code>pending</code>, <code>approved</code>, <code>declined</code> or <code>retired</code>. Approval and rejection need owner evidence.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Field</span><code>pairs</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Contents</span>List of intended simultaneous color uses. Each needs <code>id</code>, <code>fg</code> and <code>bg</code> token paths, <code>role</code> of <code>text</code>, <code>large</code> or <code>graphic</code> and <code>use</code>. Omit untested image-based or composited states and identify them elsewhere.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Field</span><code>assets</code></td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">Contents</span>Map names to <code>source</code> ID, <code>location</code>, <code>usage</code> and <code>sharing</code> of <code>include</code>, <code>link</code> or <code>restricted</code>. For inclusion, use a path inside the project and a lower-case <code>sha256</code> digest. Only mark for inclusion with permission. Inclusion validates local identity, it does not distribute the file.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Scoped decisions.</strong> The special scope <code>project</code> applies everywhere. A scope such as <code>counter</code> adds choices only for that context. It does not override or subtract project choices. Give variants distinct role paths. An approval's <code>values</code> maps each chosen path to an exact raw snapshot with <code>type</code> and <code>value</code>. An empty map binds no tokens. A declined snapshot may remain in history but not active with the same value. Check the owner's intent independently. This is a local consistency check, not proof of consent.</p>
+<pre tabindex="0"><code class="language-json">{
+  &quot;id&quot;: &quot;counter-rule&quot;,
+  &quot;source&quot;: &quot;desk&quot;,
+  &quot;on&quot;: &quot;2026-12-11&quot;,
+  &quot;scope&quot;: &quot;counter&quot;,
+  &quot;state&quot;: &quot;approved&quot;,
+  &quot;note&quot;: &quot;The fictional studio chose pine for numbered pickup labels.&quot;,
+  &quot;values&quot;: {
+    &quot;counter.badge&quot;: {&quot;type&quot;:&quot;color&quot;,&quot;value&quot;:&quot;{role.ink}&quot;}
+  }
+}
+</code></pre>
+<h2 id="token-subset">Token subset</h2>
+<p>A literal color is opaque sRGB <code>#RRGGBB</code>. A dimension is an object such as <code>{&quot;value&quot;:8,&quot;unit&quot;:&quot;px&quot;}</code> using px or rem. A duration uses ms or s. A <code>number</code> is unitless. A numeric <code>fontWeight</code> spans 1 through 1000. A <code>fontFamily</code> is one family or an ordered array of separate family names. A whole typed value can alias another token with <code>&quot;{role.ink}&quot;</code>. Use lowercase dotted names and avoid collisions after converting dots to hyphens.</p>
+<p>The export is a limited <a href="https://www.designtokens.org/tr/2025.10/format/">DTCG 2025.10</a> style output with <a href="https://www.designtokens.org/tr/2025.10/color/">sRGB color objects</a> and CSS properties. It is not a general DTCG importer, resolver or full validator. It does not support arbitrary expressions, composite types, automatic environment switching, alpha or print conversions. Preserve richer project data in its native format.</p>
+<p><strong>Review</strong> contains all active values, including candidates. Its internal notes can include private source locations. <strong>Approved</strong> includes only values bound to an explicit owner decision for the effective scope, including all alias dependencies. It rejects a failing declared pair among included tokens. Pairs outside that subset are excluded and counted. Never treat an empty list of checks as a pass. Inspect any omissions before delivery. Check the output against the rendered artifact and review the approved descriptions for private details.</p>
+
+<div class="closing"><a href="../../skills/aura/references/memory.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</article>
+</main>
+<footer class="page rail"><a class="stamp" href="../../Start-here.html"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Footer"><a href="install.html">Install</a><a href="testing.html">Testing</a><a href="credits.html">Credits</a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Icons"
+  short_description: "Draw a coherent, legible icon family"
+  default_prompt: "Use $aura-icons to create a small original icon family and compare every glyph at its intended size."

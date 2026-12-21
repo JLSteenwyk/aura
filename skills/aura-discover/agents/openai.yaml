@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Discovery"
+  short_description: "Turn a founder interview into a design brief"
+  default_prompt: "Use $aura-discover to interview me about my new brand and turn my answers into a short creative brief."

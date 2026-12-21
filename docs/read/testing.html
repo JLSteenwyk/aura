@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Aura is tested · Aura</title>
+<link rel="icon" href="../../brand/mark.svg">
+<link rel="stylesheet" href="../aura.css"><link rel="stylesheet" href="../read.css">
+</head>
+<body id="top">
+<a class="skip" href="#text">Skip to text</a>
+<header class="page rail">
+<a href="../../" class="stamp"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Studio"><a href="setup.html">Guide</a><a href="../../#work">Examples</a><a href="../../skills/">Skills</a><a href="research.html">Research</a></nav>
+<a href="../../Start-here.html" class="setup">← Studio</a>
+</header>
+<main class="page reader">
+<aside class="side"><div class="pin"><div class="label">Studio notes</div><nav aria-label="On this page" class="page-toc"><a href="#local-checks-on-20-december-2026">Local checks on 20 December 2026</a><a href="#board-studio-checks">Board Studio checks</a><a href="#five-independent-trials">Five independent trials</a><a href="#run-locally">Run locally</a><a href="#package-a-local-copy">Package a local copy</a><a href="#reproduce-the-artwork">Reproduce the artwork</a><a href="#manual-review-by-a-second-person">Manual review by a second person</a></nav><div class="doc-links"><a class="doc-action" href="../../Start-here.html#brief">Build a brief ↗</a></div></div></aside>
+<article id="text">
+<h1 id="how-aura-is-tested">How Aura is tested</h1>
+<p>A good result uses the right evidence, makes a visible choice and survives a real application. A passing script tells us only about the conditions it measures. The examples are here so another designer can challenge the judgment.</p>
+<h2 id="local-checks-on-20-december-2026">Local checks on 20 December 2026</h2>
+<p>The complete and skills-only packages were unpacked into fresh directories. Codex CLI 0.179.0 reported all 28 skills enabled with interface metadata in a clean user directory and in the working installation. Claude Code 2.1.345 recognized all 28 in its strict local plugin check. These checks demonstrate discovery and loading of descriptions. Actual routing depends on the request and the host.</p>
+<p>The Foldline board and the small-logo raster were rebuilt from an extracted kit. Both matched the supplied PNGs byte for byte on the same system. An additional offline Playwright WebKit 27.2 check covered the front page, mobile skill navigation, all six Nightjar detail views, the Foldline board, manual and guide, the press report and local SVG imports in the two editors. This is a sample on a second engine. It does not predict every browser or device.</p>
+<h2 id="board-studio-checks">Board Studio checks</h2>
+<ul>
+<li>The <a href="../../tests/test_board.py">editor tests</a> open a fresh offline browser, load a logo, illustration and face, import evidence, edit a color, undo and redo, save a project, start again and reopen the selected files. They exercise keyboard controls and narrow screens, compare the master's six regions against the individual renderings and inspect the actual browser ZIP contents.</li>
+<li>The comparison window is checked with the full set and an individual study from 320 × 568 to 1440 × 900, including short laptop screens. Editing the labels must produce the same PNG as drawing the full comparison again. Duplicate names keep export disabled until corrected.</li>
+<li>Two and three project comparisons check copy consistency and reject duplicate proofs. The tests confirm a selected file can be reopened separately. A requested byte ceiling, an invalid path or a changed source fingerprint must stop delivery without leaving a partial folder.</li>
+<li>The <a href="../../tests/test_studio.py">custom layout tests</a> check stretched images on the master and explicit lettering samples on multiple artboards. Transformed text, gradient grounds and photos still require inspection. The optional accessibility run covers the editor, project comparison, export controls and viewer.</li>
+<li>The <a href="../../tests/test_install.py">installer tests</a> exercise a verified upgrade, local edits, an interrupted update and readback. They use disposable copies only.</li>
+</ul>
+<p>Manual checks included a 360 px review of the demo, a second identity with a supplied lockup, mixed headline and separate desktop and phone screenshots, and packaging existing exports from four independent website studies. The first desktop placement cropped the leading characters on a wide capture. The revised version gives each device its own space and preserves the capture's width. The 33 source PNGs used to check gallery packaging remain outside the kit.</p>
+<h2 id="five-independent-trials">Five independent trials</h2>
+<p>These were formative AI trials with isolated inputs, separate from the authoring conversation. They test how another assistant interpreted the skill and the files it received. They cannot measure customer outcomes, taste or future automatic skill activation.</p>
+<div class="reader-table"><table aria-label="Five independent trials" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Starting material</th>
+<th role="columnheader" scope="col">What happened</th>
+<th role="columnheader" scope="col">What to watch next</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Starting material</span>A fictional print workshop, existing logo and resolved tokens. Only <code>aura-board</code> available.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">What happened</span>The <a href="../../examples/foldline/studies/workshop.html">two resulting studies</a> preserved the original artwork and workshop copy. The assistant drew a roller and a folded-edge flower, tested them on passes and stopped for selection.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">What to watch next</span>Rehearse real production limits before calling the proposal printable.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Starting material</span>A new intergenerational workshop, locked navy wordmark, a coffee roaster's guide admired for its captions. Only <code>aura</code> available.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">What happened</span>The assistant kept the wordmark, treated the guide as presentation inspiration, asked one decision-changing question and stopped.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">What to watch next</span>Continue the interview with a different answer. The next question should change.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Starting material</span>Twelve short briefs and skill descriptions, including a generic file rename and a data-only scatter plot.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">What happened</span>The proposed routes distinguished faithful extraction, audit, critique, new design, small applications, guide and book. Both unrelated tasks were left outside Aura.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">What to watch next</span>This was a routing judgment by an assistant. Check the host's actual skill selection separately.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Starting material</span>Foldline source files, the four counter observations and a request for CSS without internal history.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">What happened</span>The audit isolated one exact correction. The assistant kept the approximate image and archive color unverified. Its CSS matched a separate scoped build byte for byte. Input files stayed unchanged.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">What to watch next</span>Try the same observation in a different scope. Absence of approval is insufficient evidence of a rule violation.</td>
+</tr>
+<tr role="row">
+<td role="cell">
+<span aria-hidden="true" class="col-label">Starting material</span>Foldline logo, artwork, colors and fonts, with just <code>aura-board</code> available.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">What happened</span>A six-panel editable board and separate images were produced. A swatch label on the accent color became risky at reduced size, about 3.79 to 1. The skill now calls for a check at reading size and a quiet label area.</td>
+<td role="cell">
+<span aria-hidden="true" class="col-label">What to watch next</span>A big export can conceal a fragile decision. Repeat with different content and a different visual style.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The portfolio board is a separate authored example. The <a href="website.html">evidence study</a> documents another real finding. A fast screenshot of a live homepage missed a late background. The observer now waits within a time limit and flags some compositing risks. A separate export check caught fractional panel edges that admitted a strip of the gutter. The renderer records actual PNG dimensions and warns when an edge lands between pixels. The final check remains visual.</p>
+<h2 id="run-locally">Run locally</h2>
+<p>Use a disposable copy of the full kit and Python 3.12. From its root, create an isolated environment. Dependencies support development and browser checks. The skills themselves are plain files.</p>
+<pre tabindex="0"><code class="language-sh">python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r tests/requirements.txt
+python -m playwright install chromium --only-shell
+python -B tools/build_readers.py --check
+python -B tools/check_collection.py
+python -B -m unittest discover -s tests -v
+</code></pre>
+<p>The browser tests use headless Chromium with fresh contexts, local files and an ephemeral loopback fixture. They do not visit Tacit Labs. For the optional automated accessibility scan, point <code>AURA_AXE</code> to a trusted local <code>axe.min.js</code>. Development used axe-core 4.14.1. Automated checks sample specific rendered states. They do not certify accessibility.</p>
+<ul>
+<li><strong>Decisions and output.</strong> The record tests cover typed values, scope, alias chains, stale selections, owner evidence, changed artwork, malformed observations, proof differences, exact contrast thresholds, safe output folders and a reopened handoff.</li>
+<li><strong>Browser proofs.</strong> The render tests exercise sizes, clipping, named collisions, missing assets, actual font use, offline rendering and page-count checks. The studio tests interact with prompts and examples at several widths.</li>
+<li><strong>Image dimensions.</strong> The exact-size exporter renders a six-panel sheet and a second image at three common sizes and a custom width. Tests reopen each PNG, compare dimensions and bytes, and verify that a bad second size, stretched asset or exceeded byte limit leaves no partial output. The brief builder keeps a different size choice for each starting point and hides it when the request excludes a board.</li>
+<li><strong>Scientific figure.</strong> Tests invert the scale on both SVGs and recover the values of all 11 plotted observations. They check shapes, row labels, units, the absent second measurement, the table and caption against the CSV.</li>
+<li><strong>Direction review.</strong> Checks keep the recommendation hidden initially and notes bound to the right artwork after reordering. An undecided or revision-only response must never become a direction selection.</li>
+<li><strong>Small logos.</strong> The alternate Foldline F leaves a completely open pixel in the crease at 16 px. The test samples it and checks each alpha value in six magnifications. It also tries single and paired inputs, replacement, recovery and offline export.</li>
+<li><strong>Mockups.</strong> The cylinder trial maps a banded test image to known angles and measures the color reaching the center. It checks the visible-half guide, aspect-ratio warnings, SVG placement, recovery after a malformed file and whether the two flat labels survive a PNG round trip.</li>
+<li><strong>Distribution.</strong> The collection checks compare skills with gallery entries, follow local links and verify the example exports. Installer tests run in temporary directories. Validate Claude Code metadata locally with <code>claude plugin validate . --strict</code> if available. See the <a href="https://github.com/JLSteenwyk/aura/blob/main/site/README.md">public site checks</a> for the separate browser and metadata tests.</li>
+</ul>
+<h2 id="package-a-local-copy">Package a local copy</h2>
+<p>The <a href="../../tools/contents.txt">contents list</a> is explicit. Review paths there when adding new files. Keep project work outside the kit. A missing input, duplicate name or redirected path stops the build. A new file beside the examples stays out unless added to the list. Content edits inside a listed file are included. Review them before sharing.</p>
+<pre tabindex="0"><code class="language-sh">python -B tools/bundle.py --out scratch/edition
+</code></pre>
+<p>The command writes <code>Aura-kit.zip</code>, <code>Aura-skills.zip</code> and <code>SHA256SUMS</code> into a new directory. It compares every archived member to the source. The tests also extract the skills-only package into a clean folder, run the installer twice and check all 28 skill directories. The full archive includes the sources and test suite. Neither archive contains the original presentation references or raw website captures.</p>
+<h2 id="reproduce-the-artwork">Reproduce the artwork</h2>
+<p>The following commands create new proof directories using the browser environment. They assume the current working directory is the Aura root.</p>
+<pre tabindex="0"><code class="language-sh">python skills/aura-directions/scripts/compare.py examples/nightjar/round.json --out scratch/review.html
+python skills/aura-logo/scripts/logo_proof.py examples/foldline/art/mark.svg --second examples/foldline/art/mark-small.svg --out scratch/mark-proof.png
+python skills/aura-mockups/scripts/wrap.py --demo --out scratch/tins
+python skills/aura/scripts/studio.py render examples/foldline/board.html --width 1440 --scale 2 --out scratch/board
+python skills/aura/scripts/studio.py render examples/nightjar/directions.html --width 1440 --scale 2 --out scratch/nightjar
+python skills/aura/scripts/studio.py render examples/foldline/studies/campaign.html --width 1600 --scale 1 --out scratch/social
+python skills/aura/scripts/studio.py render examples/foldline/manual.html --book --width 1280 --scale 1 --out scratch/book
+</code></pre>
+<p>For a fresh PDF, use an independent renderer such as <code>pdftoppm -png -scale-to 1200 scratch/book/book.pdf scratch/book/page</code>. Read the copy, compare all 12 pages against the source and check type, reading order, links, clipping and scaling. The included edition was visually checked from rasterized PDF pages. It is a screen proof. A physical run or formal accessibility certification needs separate review.</p>
+<p>The <a href="audit.html">counter audit</a> and <a href="rehearsal.html">copy rehearsal</a> deliberately return 1 on the sample inputs. Keep those cases. Changing a report to silence the finding invalidates the exercise.</p>
+<p>These optional development commands <strong>regenerate tracked example files</strong>. Run in a disposable copy with <code>uv</code> and the corresponding Chromium build installed. Check the brand asset digests against the saved masters after regeneration. Review differences before updating a record.</p>
+<pre tabindex="0"><code class="language-sh">uv run --script tools/render_identity.py
+uv run --script tools/foldline_art.py
+uv run --script tools/press_figure.py
+uv run --script tools/build_readers.py
+</code></pre>
+<p>The reader pages are generated from the Markdown in the kit. Edit those sources first. A different browser, platform or font renderer can change rasterization. Compare meaning, layout and actual glyphs alongside file checks.</p>
+<h2 id="manual-review-by-a-second-person">Manual review by a second person</h2>
+<p>Try to break the work in a realistic way. Pick a second brand from a different industry, give only the primary logo and one short brief, and change one decision halfway through. Can the designer show where that change belongs and where it should stop? Then hand the result to someone unfamiliar with the project. Ask them to make the next small piece, find the correct master and explain a constraint in their own words. Record what they actually do. This reader study is a recommendation for future evaluation. It has not been run.</p>
+
+<div class="closing"><a href="../../tests/README.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</article>
+</main>
+<footer class="page rail"><a class="stamp" href="../../Start-here.html"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Footer"><a href="install.html">Install</a><a href="testing.html">Testing</a><a href="credits.html">Credits</a></nav>
+</footer>
+</body>
+</html>

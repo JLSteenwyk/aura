@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local tools · Aura</title>
+<link rel="icon" href="../../brand/mark.svg">
+<link rel="stylesheet" href="../aura.css"><link rel="stylesheet" href="../read.css">
+</head>
+<body id="top">
+<a class="skip" href="#text">Skip to text</a>
+<header class="page rail">
+<a href="../../" class="stamp"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Studio"><a href="setup.html">Guide</a><a href="../../#work">Examples</a><a href="../../skills/">Skills</a><a href="research.html">Research</a></nav>
+<a href="../../Start-here.html" class="setup">← Studio</a>
+</header>
+<main class="page reader">
+<aside class="side"><div class="pin"><div class="label">Reference</div><nav aria-label="On this page" class="page-toc"><a href="#check-decisions">Check decisions</a><a href="#observe-a-public-page">Observe a public page</a><a href="#from-evidence-to-an-editable-board">From evidence to an editable board</a><a href="#render">Render</a><a href="#exact-image-dimensions">Exact image dimensions</a><a href="#optional-specialist-tools">Optional specialist tools</a><a href="#try-replacement-copy">Try replacement copy</a></nav><div class="doc-links"><a class="doc-action" href="../../Start-here.html#brief">Build a brief ↗</a></div></div></aside>
+<article id="text">
+<h1 id="local-tools">Local tools</h1>
+<p>Run commands from the main <code>aura</code> skill folder. Use absolute paths for project inputs and <strong>new output directories</strong> in the working project. The tools do not replace previous exports. Adapt to the host's available tooling. The examples below assume the shell variable <code>P</code> points to the chosen project.</p>
+<h2 id="check-decisions">Check decisions</h2>
+<p>The local record helper uses Python 3.10+ with the standard library. <a href="memory.html">Brand memory</a> describes the format. Read <code>--help</code> on each command for details.</p>
+<pre tabindex="0"><code class="language-sh">python scripts/aura.py check &quot;$P/brand.json&quot;
+python scripts/aura.py contrast '#0C3F32' '#FFF5DF' --role text
+python scripts/aura.py build &quot;$P/brand.json&quot; --mode review --out &quot;$P/review-01&quot;
+python scripts/aura.py build &quot;$P/brand.json&quot; --mode approved --scope counter --out &quot;$P/counter-01&quot;
+python scripts/aura.py diff &quot;$P/earlier.json&quot; &quot;$P/brand.json&quot; --scope counter
+python scripts/aura.py audit &quot;$P/brand.json&quot; &quot;$P/counter.json&quot; --scope counter
+</code></pre>
+<p>The build creates <code>tokens.json</code>, <code>tokens.css</code>, <code>reference.html</code> and <code>report.json</code>. Review mode also writes an internal <code>BRAND.md</code>. This output is a starting specimen. Author the client-facing rules and artwork separately. <code>diff</code> compares the active graph, including changes through aliases, plus affected sections. It does not compare arbitrary rendered files.</p>
+<p>Audit inputs have <code>brand</code> ID, <code>edition</code>, <code>scope</code> and a nonempty <code>observations</code> list. Each row needs <code>token</code> path, <code>at</code> locator, <code>method</code> of <code>source</code>, <code>computed</code> or <code>approximate</code> and <code>value</code> in the declared type and units. <code>audit</code> checks those observations only. Exact differences flag possible deviations. Unapproved values and approximate observations stay unverified. Review units, exceptions and applicability before declaring a violation. The check, contrast and audit commands return nonzero for issues. Review builds can include failing pairs.</p>
+<p>For handoff, first select permissible files into a clean folder. <code>pack</code> includes every file in that folder. It creates <code>kit.zip</code> plus <code>files.json</code> in a new destination and verifies a clean extraction. Write the inventory <strong>outside</strong> that folder. It rejects hidden files, symbolic links and case collisions and records relative paths, byte counts and SHA-256. Verify the extracted copy against the original manifest. It cannot decide permissions or identify every kind of embedded metadata.</p>
+<pre tabindex="0"><code class="language-sh">python scripts/aura.py pack &quot;$P/kit&quot; --out &quot;$P/delivery&quot;
+python scripts/aura.py inventory &quot;$P/kit&quot; &gt; &quot;$P/files.json&quot;
+python scripts/aura.py inventory &quot;$P/reopened-kit&quot; --verify &quot;$P/files.json&quot;
+</code></pre>
+<h2 id="observe-a-public-page">Observe a public page</h2>
+<p>Optional browser helpers use <code>uv run --script</code> with pinned dependencies. With the user's network policy and available tools, use a fresh headless Playwright context. If Chromium is missing, use <code>uv run --no-project --with playwright==1.64.0 playwright install chromium --only-shell</code> where appropriate. In another environment install the script's listed dependencies and invoke with its Python. Follow project-specific browser rules. If unavailable, perform the <a href="evidence.html">evidence checks</a> manually.</p>
+<pre tabindex="0"><code class="language-sh">uv run --script scripts/studio.py observe 'https://example.org/' --out &quot;$P/evidence/home&quot;
+</code></pre>
+<p>One public URL per run. No existing browser profile. Do not supply private links containing tokens. This is a normal browser visit, including page resources. It is not a crawler or an isolation boundary for hostile pages. The report contains visible text snippets and page locators. Keep it internal. Open <code>evidence.html</code> locally. Choose a role, then follow a measurement to its row. <strong>Locate</strong> outlines the sampled element in the original viewport. Rows outside the crop need a separate look. The two images and <code>observations.json</code> preserve the underlying sample grouped by role, language and style. The first sample in any group may differ from its neighbors. Compare individual text nodes before generalizing. Inspect actual text, overlays, <code>notices</code>, <code>glyphFonts</code> and the saved images. An empty glyph list or unavailable font data is inconclusive. <code>surfaceHint</code> can be wrong. <code>complexSurface</code> flags some image overlaps and compositing conditions, including false positives. Always inspect the rendered pair.</p>
+<p>To compare two page captures, put them under a common folder and build a new index there. This reads the local files without visiting the site again. Keep the relative paths together. Check that each automatic match serves the same job. A homepage title and an article heading may have different roles even when their tags agree. Images, approximate dimensions and SVG paint hints require interpretation.</p>
+<pre tabindex="0"><code class="language-sh">uv run --script scripts/studio.py observe 'https://example.org/article' --out &quot;$P/evidence/article&quot;
+python scripts/evidence.py &quot;$P/evidence/home&quot; &quot;$P/evidence/article&quot; --out &quot;$P/evidence/index.html&quot;
+</code></pre>
+<p>Substitute a real first-party page and article in these commands. URLs saved in the observations omit query strings and fragments. Note any meaningful state or locale separately in a private record.</p>
+<h2 id="from-evidence-to-an-editable-board">From evidence to an editable board</h2>
+<p>With <code>aura-board</code> installed next to <code>aura</code>, see <a href="board-studio.html">Board Studio</a>. Run these examples from the <code>aura</code> folder. <code>P</code> is an absolute path to the project. The first command reads local evidence, the second renders a project you have prepared, and the third packages separate custom layouts and a master. Each has a different purpose.</p>
+<pre tabindex="0"><code class="language-sh">uv run --script ../aura-board/scripts/board.py inspect &quot;$P/evidence/home/observations.json&quot; &quot;$P/evidence/article/observations.json&quot; --out &quot;$P/candidates&quot;
+uv run --script ../aura-board/scripts/board.py render &quot;$P/project.json&quot; --out &quot;$P/review&quot;
+uv run --script ../aura-board/scripts/board.py gallery &quot;$P/images/proof.json&quot; &quot;$P/board-01/proof.json&quot; --name &quot;Independent study&quot; --out &quot;$P/gallery&quot;
+</code></pre>
+<p>Read <code>candidates.json</code> for the role, source, headline context and glyphs. Select the values manually and supply permitted artwork. The board and gallery folder each contain a checked viewer and <code>images.zip</code>. A project saved by Board Studio can embed original files. Keep that separate from a shareable image export.</p>
+<h2 id="render">Render</h2>
+<p>For trusted, locally authored HTML use local files, relative paths and <code>data-panel</code> on each independent section. Do not run untrusted input code. External requests are disabled. Keep independent panels unnested. The renderer adds <code>data-aura-export</code> to the root HTML element after the page loads. Use <code>html[data-aura-export]</code> in CSS for exact artboard sizes or to hide controls outside the artwork. Keep a shared source for the preview and export. A single <code>data-board</code> wrapper can define the composite crop. Use <code>data-zone</code> on sibling groups that must stay disjoint. For intentionally cropped type only, mark that specific element <code>data-bleed</code>. Avoid sticky elements, in-page scrollers, dynamic dates and autoplay animations. Keep meaningful static states under reduced motion.</p>
+<pre tabindex="0"><code class="language-sh">uv run --script scripts/studio.py render &quot;$P/board.html&quot; --out &quot;$P/board-01&quot; --width 1440 --scale 2
+uv run --script scripts/studio.py render &quot;$P/manual.html&quot; --book --width 1280 --scale 1 --out &quot;$P/book-01&quot;
+</code></pre>
+<p><code>--width</code> controls CSS viewport pixels. <code>--scale</code> affects PNG density. The tool checks missing resources, common text bounds, marked overlaps and document width. It saves the composite or book, numbered PNGs and <code>proof.json</code>. Compare each <code>pixelSize</code> with its intended size and read <code>notices</code>. Fractional panel edges can admit gutter pixels as a browser rounds the crop outward. Use whole CSS pixel positions and sizes at the export width, choose a compatible scale, then inspect the four edges of each PNG. For print, match the CSS <code>@page</code> size to one fixed panel, zero margins and no outer gutters. Set page breaks between sections. The helper checks count and page geometry. Print-style screenshots are not PDF renders. Inspect the actual PDF pages independently, for example with <code>pdftoppm -png -scale-to 1200 book.pdf page</code>. See <a href="production.html">production</a> for visual review.</p>
+<h3 id="inspect-the-smallest-lettering">Inspect the smallest lettering</h3>
+<p>Mark critical text with <code>data-read=&quot;headline&quot;</code> or <code>data-read=&quot;label&quot;</code>. The browser records the local CSS size and estimates its size on a 360 px wide composite in <code>readings</code> within the corresponding panel or frame. It flags headlines under 11 px and labels under 8 px for review. These thresholds are working prompts. A transformed run requires a visual check. Contrast is reported only for simple opaque text on its own solid fill. A null value means inspect the painted result. Mark the text itself, especially when a child uses a different font.</p>
+<p>The custom renderer checks stretched image boxes, including on master panels. Use the original proportions or a deliberate fit. New PNG proofs include SHA-256 values and file lengths to catch stale assets during packaging.</p>
+<h2 id="exact-image-dimensions">Exact image dimensions</h2>
+<p>Use <code>frames</code> for one finished image or an ordered set. It renders trusted local HTML at each requested width and height. One CSS pixel maps to one output pixel. Keep the existing master and use a separate responsive layout. Start with the original text, artwork and real fonts. Use a short lowercase <code>data-frame</code> name with hyphens. Describe each image in <code>data-alt</code> or <code>aria-label</code> for the handoff.</p>
+<pre tabindex="0"><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Study&lt;/title&gt;
+&lt;style&gt;
+  body { margin: 0 }
+  [data-frame] {
+    width: 100vw; height: 100vh; box-sizing: border-box;
+    position: relative; overflow: hidden; container-type: size;
+  }
+  h1 { font: 600 11cqw/1 system-ui; margin: 8cqw }
+  @media (orientation: landscape) { h1 { font-size: 9cqw } }
+&lt;/style&gt;
+&lt;section data-frame=&quot;cover&quot; data-alt=&quot;2026 index cover&quot;&gt;
+  &lt;h1 data-zone=&quot;title&quot;&gt;2026 Index&lt;/h1&gt;
+&lt;/section&gt;&lt;/html&gt;
+</code></pre>
+<pre tabindex="0"><code class="language-sh">uv run --script scripts/studio.py frames &quot;$P/layouts.html&quot; --size 1600x2000 --size 1600x900 --out &quot;$P/images&quot;
+</code></pre>
+<p>Repeat <code>--size</code> for the same sequence at several dimensions. Use separate runs when the number or order changes. A pair has two sibling frames at <code>--size 1200x1350</code>. A set of four has four siblings at <code>--size 1600x900</code>. Each is its own file. A six-panel board is <strong>one</strong> frame. On a copy of the board with the updated <code>aura-board/assets/grid.css</code>, set <code>&lt;main data-board data-frame=&quot;identity&quot;&gt;</code>, keep the six <code>data-panel</code> children and adapt their contents using container units. The ordinary <code>render</code> command remains available for the original master.</p>
+<p>Each size folder holds numbered PNGs. <code>proof.json</code> records their order, relative paths, pixel sizes, bytes and descriptions. Add <code>--max-bytes</code> with a positive integer to enforce a known per-image limit. The command checks frame geometry, obvious image stretching, unavailable assets, clipped text and overlapping <code>data-zone</code> groups. An error leaves the destination uncreated. Inspect every result around 360 px across and at full size. A deliberate <code>object-fit: cover</code> crop still needs a person to judge what it hides.</p>
+<h2 id="optional-specialist-tools">Optional specialist tools</h2>
+<p>With the corresponding specialist installed, open its <code>SKILL.md</code> for inputs and commands. Each runs independently.</p>
+<ul>
+<li><code>aura-directions</code> embeds matched visual alternatives in a portable review page.</li>
+<li><code>aura-logo</code> compares marks in a local browser and exports a 1× raster proof.</li>
+<li><code>aura-board</code> supplies a six-panel CSS grid for the 1440 px master and separate sized layouts.</li>
+<li><code>aura-mockups</code> curves a flat label around a tin and exports both views.</li>
+</ul>
+<h2 id="try-replacement-copy">Try replacement copy</h2>
+<p>Use this optional check on trusted, locally authored screen layouts with <code>data-panel</code>. It works with the screen layout, without the export attribute. Select a real text element and separately identify the neighbors that need clearance. In a local <code>trials.json</code>, give each selector a unique match on its page.</p>
+<pre tabindex="0"><code class="language-json">[
+  {
+    &quot;label&quot;: &quot;Long venue name&quot;,
+    &quot;target&quot;: &quot;#ticket .venue&quot;,
+    &quot;replacement&quot;: &quot;Central Printmaking Workshop&quot;,
+    &quot;maxLines&quot;: 1,
+    &quot;avoid&quot;: [&quot;#ticket .time&quot;, &quot;#ticket .stub&quot;]
+  }
+]
+</code></pre>
+<pre tabindex="0"><code class="language-sh">uv run --script scripts/studio.py rehearse &quot;$P/board.html&quot; &quot;$P/trials.json&quot; --width 1280 --out &quot;$P/rehearsal-01&quot;
+</code></pre>
+<p>This replaces the selected element's content with plain text in an isolated browser. Select the smallest relevant node to retain other styling. It resets the page before each trial, checks the original and replacement against the specified line limit, clipping ancestors, panel bounds and named neighbors, and saves trial PNGs with <code>rehearsal.json</code>. A flagged trial exits 1 and retains the review images. Recheck fixes at the same size. Keep tests out of the deliverable.</p>
+<p>It estimates horizontal line counts from text rectangles. It cannot assess kerning, every collision, vertical writing, contrast or actual PowerPoint, Keynote or Slides rendering. Validate native files in the target application.</p>
+
+<div class="closing"><a href="../../skills/aura/references/tools.md">Markdown source</a><a href="#top">Back to top ↑</a></div>
+</article>
+</main>
+<footer class="page rail"><a class="stamp" href="../../Start-here.html"><img src="../../brand/mark.svg" width="44" height="42" alt="">Aura</a>
+<nav aria-label="Footer"><a href="install.html">Install</a><a href="testing.html">Testing</a><a href="credits.html">Credits</a></nav>
+</footer>
+</body>
+</html>

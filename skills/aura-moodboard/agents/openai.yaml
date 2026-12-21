@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Moodboard"
+  short_description: "Curate annotated visual references for a brand"
+  default_prompt: "Use $aura-moodboard to build an annotated moodboard from my references and tell me what to borrow, adapt and avoid."

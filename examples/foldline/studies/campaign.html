@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foldline · A Saturday at the press</title>
+<link rel="stylesheet" href="study.css">
+<style>
+.campaign{display:grid;grid-template-columns:1fr .7fr 1.26fr;gap:1.7vw;align-items:start;margin-top:3.4rem}
+.campaign article{min-width:0}
+.campaign article>p{font-size:1rem}
+.campaign article>h2{font:650 1.25rem/1.2 var(--text);letter-spacing:-.025em;margin:1rem 0 .5rem}
+.post{position:relative;container-type:inline-size;overflow:hidden;isolation:isolate;line-height:1;background:var(--oat);color:var(--pine)}
+.post>*{position:absolute}
+.post .display{word-spacing:.015em;font-weight:560;font-size:14cqw}
+.when,.where{font:500 4.1cqw/1.15 var(--text);letter-spacing:-.013em}
+.feed{aspect-ratio:4/5;background:#f3e5c6}
+.feed .display{left:6%;top:11.6%;font-size:13.65cqw}
+.feed .when{left:6%;bottom:11.6%}
+.feed .where{right:6%;bottom:11.6%}
+.feed .bloom{width:73%;top:35.25%;left:31%;mix-blend-mode:multiply;transform:rotate(8deg)}
+.feed .symbol{left:6%;top:49%;width:14%}
+.feed .foot{left:0;right:0;bottom:0;height:20.5%;background:var(--pine);color:var(--oat)}
+.feed .when,.feed .where{color:var(--oat)}
+.story{aspect-ratio:9/16;background:var(--pine);color:var(--oat)}
+.story .blossom{position:absolute;top:2%;width:92%;left:10%;max-width:none}
+.story .display{left:9%;top:52%;font-size:16.25cqw}
+.story .when{left:10%;top:75%;font-size:5cqw}
+.story .where{left:10%;top:79.2%;font-size:5cqw}
+.story .symbol{width:18%;right:12%;top:74.4%}
+.wide{aspect-ratio:16/9;background:var(--oat);box-shadow:inset 0 0 0 1px var(--pine)}
+.wide .symbol{width:18%;left:5%;top:9%}
+.wide .display{left:4.75%;top:32%;font-size:10cqw}
+.wide .when,.wide .where{font-size:2.72cqw;bottom:9.45%}
+.wide .when{left:5%}.wide .where{left:30.5%}
+.wide .tile{top:0;right:0;bottom:0;width:45%;background:url(../art/tile.svg) center / 28cqw}
+.crop{overflow:hidden;position:absolute;inset:0;z-index:10;pointer-events:none}
+.guides .feed .crop{box-shadow:inset 0 12.5cqw #0d0b237d,inset 0 -12.5cqw #0d0b237d}
+.guides .story .crop{box-shadow:inset 0 25cqw #0d0b239c,inset 0 -25cqw #0d0b239c}
+.guides .wide .crop{box-shadow:inset 5cqw 0 #0d0b237d,inset -5cqw 0 #0d0b237d}
+.download{display:inline-block;margin-top:1rem}
+.copy{display:grid;grid-template-columns:1fr 1.15fr;gap:4vw;margin:3rem 0 0;border-top:1px solid;padding:2.1rem 0 0}
+.copy p{font-size:1.08rem}
+.copy h2{font-size:2.2rem}
+.testnote{margin-top:1rem;max-width:69ch;font-size:.95rem}
+@media(max-width:1000px){
+  .campaign{grid-template-columns:1fr 1fr;gap:2.6rem 5vw}
+  .campaign article:last-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .campaign,.copy{grid-template-columns:1fr;gap:2.4rem}
+  .campaign{margin-top:2.5rem}
+}
+html[data-aura-export] body{padding:0;width:1600px;margin:0;max-width:none}
+html[data-aura-export] .campaign{width:1600px;display:grid;grid-template-columns:1600px;gap:40px;margin:0}
+html[data-aura-export] .campaign article,html[data-aura-export] .campaign article:last-child{grid-column:1}
+html[data-aura-export] header,html[data-aura-export] main>:not(.campaign),html[data-aura-export] footer,html[data-aura-export] article>:not(.post){display:none}
+html[data-aura-export] .feed,html[data-aura-export] .story{width:1080px}
+html[data-aura-export] .wide{width:1600px}
+</style>
+<body><header>
+<a href="../board.html"><img src="../art/foldline.svg" alt="Foldline board"></a><nav><a href="#art">Artwork</a><a href="#caption">Caption</a><a href="../shop.html#visit">Event details</a></nav></header>
+<main>
+<div class="label">Social campaign &nbsp; / &nbsp; Fictional event</div>
+<h1>Saturday at <em>the press.</em></h1>
+<p class="lead">Three ways to invite a first-time poster maker. A flower fills the feed, a burst leads into the vertical invitation and the pattern holds the right edge of a link preview.</p>
+<div class="control"><button type="button" id="guide" aria-pressed="false">Preview crop guides</button></div>
+<p class="testnote">These are sample placements. The guides test a square center crop, top and bottom overlays, and a narrow edge trim. Confirm the actual channel before production.</p>
+<div class="campaign" id="art">
+<article>
+<div class="post feed paper" data-panel="Feed 4 by 5" role="img" aria-label="Foldline open press. Saturday at 10:30 in Studio 4. A two-ink flower shows dark overlapping petals.">
+<div class="display">Open<br><em>press.</em></div><img src="../art/flower.svg" alt="" class="bloom"><img class="symbol" src="../art/mark.svg" alt="">
+<div class="foot"></div><span class="when"></span><span class="where"></span><div class="crop"></div></div>
+<h2>Feed &nbsp; / &nbsp; 4 × 5</h2>
+<p>Keep the words in the center square. The petals can crop at the edge.</p>
+<a class="download" href="social/feed.png" download>Save feed PNG</a>
+<details><summary>Alt text</summary><p></p></details>
+</article>
+<article>
+<div class="post story paper" data-panel="Story 9 by 16" role="img" aria-label="A coral flower on pine above the invitation. Foldline open press, Saturday at 10:30 in Studio 4.">
+<img class="blossom" src="../art/plate-coral.svg" alt=""><div class="display">Open<br><em>press.</em></div>
+<img class="symbol" src="../art/mark-reverse.svg" alt="">
+<span class="when"></span><span class="where"></span><div class="crop"></div></div>
+<h2>Vertical &nbsp; / &nbsp; 9 × 16</h2>
+<p>Move the invitation lower than the flower and above the bottom controls.</p>
+<a class="download" href="social/story.png" download>Save story PNG</a>
+<details><summary>Alt text</summary><p></p></details>
+</article>
+<article>
+<div class="post wide" data-panel="Link 16 by 9" role="img" aria-label="Foldline open press. Saturday at 10:30 in Studio 4. A strip of green and coral flowers borders the invitation.">
+<img class="symbol" src="../art/foldline.svg" alt=""><div class="display">Open<br><em>press.</em></div>
+<span class="when"></span><span class="where"></span><div class="tile"></div><div class="crop"></div></div>
+<h2>Link preview &nbsp; / &nbsp; 16 × 9</h2>
+<p>Lead with the name beyond the studio’s own account. The flower becomes a field. All the event information fits on the left.</p>
+<a class="download" href="social/link.png" download>Save wide PNG</a>
+<details><summary>Alt text</summary><p></p></details>
+</article>
+</div>
+<div class="copy" id="caption">
+<div><h2>Caption</h2><p>Bring a sketch to Foldline’s open press. We’ll put one ink over another and see where a third color appears. Meet us on Saturday at 10:30 in Studio 4.</p></div>
+<div><h2>Check before posting</h2><p>This is a fictional event with no booking link. For a real invitation, confirm the calendar date, local time, address, access and capacity. Replace the schedule, caption and alt text together. Check the live placement in a draft.</p></div></div>
+</main>
+<footer><a href="../flat.html">Ticket proof</a><a href="specimen.html#imagery">Crop studies</a><a href="../manual.html">Manual</a></footer>
+<script src="../paper.js"></script><script>
+const schedule={when:'Saturday · 10:30',where:'Studio 4'}
+for(const [key,value] of Object.entries(schedule)){
+  document.querySelectorAll('.'+key).forEach(el=>el.textContent=value)
+}
+for(const article of document.querySelectorAll('article')){
+  article.querySelector('details p').textContent=article.querySelector('.post').getAttribute('aria-label')
+}
+const guide=document.getElementById('guide')
+guide.addEventListener('click',()=>guide.setAttribute('aria-pressed',document.body.classList.toggle('guides')))
+</script>
+</body></html>

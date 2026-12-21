@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' file: data: blob:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Aura Board Studio · Editable brand board maker</title><link rel="canonical" href="https://jlsteenwyk.com/aura/skills/aura-board/assets/studio/"><meta name="description" content="Edit a brand board, compare three poster and ticket designs and export PNGs in your browser."><meta property="og:title" content="Aura Board Studio · Editable brand board maker"><meta property="og:description" content="Edit a brand board, compare three poster and ticket designs and export PNGs in your browser."><meta property="og:image" content="https://jlsteenwyk.com/aura/brand/aura-preview.png"><meta property="og:url" content="https://jlsteenwyk.com/aura/skills/aura-board/assets/studio/">
+    <link rel="icon" type="image/svg+xml" href="mark.svg" />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <script defer src="demo.js"></script>
+    <script defer src="project.js"></script>
+    <script defer src="signals.js"></script>
+    <script defer src="drawing.js"></script>
+    <script defer src="art.js"></script>
+    <script defer src="objects.js"></script>
+    <script defer src="board.js"></script>
+    <script defer src="gallery.js"></script>
+    <script defer src="export.js"></script>
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="mark.svg" width="31" height="30" alt="" />
+        <strong><a href="../../../../" title="Aura home" style="color:inherit;text-decoration:none">Aura</a></strong>
+        <h1>Board Studio</h1>
+      </div>
+      <div class="actions">
+        <button id="fresh" type="button">New</button>
+        <button id="open" type="button">Open</button>
+        <input type="file" id="load" accept=".json" aria-label="Project file" hidden />
+        <button id="save" type="button">Save project</button>
+        <button id="export" type="button" class="primary">
+          Export
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18">
+            <path d="M9 1v11m-5-5 5 5 5-5M2 12v4h14v-4" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <noscript>Open the local studio in a browser with JavaScript enabled.</noscript>
+    <main>
+      <aside class="inspector" aria-label="Project settings">
+        <div class="switcher" role="group" aria-label="Edit">
+          <button data-tab="copy" aria-pressed="true">Content</button>
+          <button data-tab="style" aria-pressed="false">Palette</button>
+          <button data-tab="files" aria-pressed="false">Artwork</button>
+        </div>
+        <div class="scroll">
+          <section id="copy">
+            <div class="row head">
+              <h2>Identity</h2>
+              <button type="button" class="example" id="overtone">Try 3 directions</button>
+            </div>
+            <label for="name">Brand name</label>
+            <input id="name" autocomplete="off" maxlength="64" />
+            <label for="headline">Headline</label>
+            <textarea
+              id="headline"
+              rows="2"
+              maxlength="90"
+              placeholder="Use a new line to control the break."
+            ></textarea>
+            <label for="detail">Supporting line</label>
+            <input id="detail" maxlength="70" placeholder="A date, place or short description" />
+            <label for="action">Website action</label>
+            <input id="action" maxlength="34" placeholder="View the collection" />
+            <label for="address">Short credit</label>
+            <input id="address" maxlength="64" placeholder="Optional imprint or domain" />
+            <hr />
+            <label for="object">Physical application</label>
+            <select id="object">
+              <option value="print">Print and cards</option>
+              <option value="record">Record sleeve</option>
+            </select>
+            <p class="hint" id="custom-note">Use Artwork to replace the mockup with your own image.</p>
+            <div class="choice">
+              <input type="checkbox" id="mark" />
+              <label for="mark">Overtone sound symbol</label>
+            </div>
+            <p class="hint" id="mark-note">This symbol belongs to the fictional example.</p>
+          </section>
+          <section id="style" hidden>
+            <div class="row head">
+              <h2>Palette</h2>
+              <button class="minor" id="import">Import values</button>
+            </div>
+            <input
+              type="file"
+              id="evidence"
+              multiple
+              accept=".json"
+              aria-label="Site observations or resolved tokens"
+              hidden
+            />
+            <p class="hint">
+              Use Aura observations or resolved tokens. Imported values stay separate until you pick
+              one.
+            </p>
+            <div id="colors"></div>
+            <button id="sources" class="outline" hidden>Review sources</button>
+            <hr />
+            <h2>Type</h2>
+            <label for="display">Display</label>
+            <select id="display"></select>
+            <label for="text" id="second">Text</label>
+            <select id="text"></select>
+            <p class="hint">Load WOFF2, WOFF, OTF or TTF faces in Artwork.</p>
+            <label for="emphasis">Accent word</label>
+            <input
+              id="emphasis"
+              autocomplete="off"
+              maxlength="32"
+              placeholder="Optional word in the headline"
+            />
+            <p class="hint">
+              Use the second face just for this word. The first face will carry the rest of the text.
+            </p>
+            <label for="paper">Logo background</label>
+            <select id="paper">
+              <option value="light">Paper · color 2</option>
+              <option value="dark">Ink · color 1</option>
+            </select>
+          </section>
+          <section id="files" hidden>
+            <h2>Place artwork</h2>
+            <p class="hint">
+              Use PNG, JPEG, WebP or static SVG. Files stay on your device. The gallery includes your
+              image descriptions. Save a project to keep your changes.
+            </p>
+            <div id="assets"></div>
+          </section>
+        </div>
+        <div class="foot">
+          <button id="undo" disabled aria-label="Undo" title="Undo">
+            <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M7 4 2 9l5 5M3 9h10a5 5 0 0 1 5 5v1" />
+            </svg>
+          </button>
+          <button id="redo" disabled aria-label="Redo" title="Redo">
+            <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M13 4l5 5-5 5M17 9H7a5 5 0 0 0-5 5v1" />
+            </svg>
+          </button>
+          <button id="demo" class="minor">Load example</button>
+        </div>
+      </aside>
+      <section class="workspace" aria-label="Artwork preview">
+        <div class="toolbar">
+          <div role="group" aria-label="Mode" class="segment">
+            <button id="single" aria-pressed="true">Board</button>
+            <button id="compare" aria-pressed="false">Compare</button>
+          </div>
+          <select id="format" aria-label="Preview format">
+            <option value="portrait">Portrait · 1600 × 2000</option>
+            <option value="compact">Compact · 1200 × 1350</option>
+            <option value="wide">Wide · 1600 × 900</option>
+            <option value="master">Master · 2880 × 2482</option>
+            <option value="pair">Pair · 1200 × 1350 each</option>
+            <option value="four">Four · 1600 × 900 each</option>
+            <option value="applications">Applications · 1200 × 1350</option>
+            <option value="cover">Print artwork · 1200 × 1200</option>
+            <option value="ticket">Small card · 1380 × 600</option>
+          </select>
+          <button type="button" id="chooseStudies" class="outline" hidden>Compare files…</button>
+          <input
+            type="file"
+            id="studyFiles"
+            multiple
+            accept=".json"
+            aria-label="Two or three saved projects"
+            hidden
+          />
+          <button
+            id="phoneView"
+            class="outline"
+            aria-pressed="false"
+            title="Preview at 360 pixels wide"
+          >
+            <svg width="16" height="17" viewBox="0 0 18 20" aria-hidden="true">
+              <rect x="4" y="1.5" width="10" height="17" rx="2" />
+              <path d="M8 16h2" />
+            </svg>
+            360 px
+          </button>
+        </div>
+        <div class="stage" id="stage">
+          <div class="sheet" id="sheet">
+            <canvas id="art" width="1600" height="2000" role="img" aria-label="Board preview"></canvas>
+          </div>
+        </div>
+        <div class="under">
+          <span id="size"></span>
+          <button id="checks">
+            <i aria-hidden="true"></i>
+            <span>Review</span>
+          </button>
+        </div>
+      </section>
+      <aside class="routes" aria-label="Artwork direction">
+        <h2>Direction</h2>
+        <div id="routes" role="group" aria-label="Direction"></div>
+        <div class="variation">
+          <div class="row">
+            <label for="seed">Variation</label>
+            <output for="seed" id="number"></output>
+          </div>
+          <input type="range" id="seed" min="1" max="99" step="1" />
+        </div>
+        <p id="caption" class="hint"></p>
+      </aside>
+    </main>
+    <dialog id="evidenceBox" aria-labelledby="source-title">
+      <div class="row head">
+        <h2 id="source-title">Source values</h2>
+        <button class="close" aria-label="Close">×</button>
+      </div>
+      <div id="records"></div>
+    </dialog>
+    <dialog id="proof" aria-labelledby="proof-title">
+      <div class="row head">
+        <h2 id="proof-title">Reading check</h2>
+        <button class="close" aria-label="Close">×</button>
+      </div>
+      <div id="notes"></div>
+    </dialog>
+    <dialog id="round" aria-labelledby="round-title">
+      <div class="round-toolbar">
+        <h2 id="round-title">Compare directions</h2>
+        <div id="round-views" class="segment" role="group" aria-label="Inspect a direction"></div>
+        <div class="round-actions">
+          <button id="round-download" type="button" class="primary">Export ZIP</button>
+          <button class="close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div id="round-art"></div>
+      <div id="round-choices"></div>
+      <p id="round-note" class="hint" role="status"></p>
+    </dialog>
+    <dialog id="download" aria-labelledby="export-title">
+      <div class="row head">
+        <h2 id="export-title">Export</h2>
+        <button class="close" aria-label="Close">×</button>
+      </div>
+      <p id="export-text" class="hint"></p>
+      <div id="options"></div>
+      <p class="hint">
+        The ZIP includes PNGs and an offline viewer. Use Save project for an editable file with your
+        original artwork and fonts.
+      </p>
+    </dialog>
+    <p id="status" role="status" hidden></p>
+  </body>
+</html>

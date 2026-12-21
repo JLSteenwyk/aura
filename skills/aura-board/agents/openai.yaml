@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura · Identity board"
+  short_description: "Create an editable identity page and exact-size exports"
+  default_prompt: "Use $aura-board to make a six-panel identity page from my brand materials. Preserve the real artwork and include an editable source, portrait PNG, master and individual panels."

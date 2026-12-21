@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foldline · The specimen drawer</title>
+<link rel="stylesheet" href="study.css">
+<style>
+.signatures{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.signatures div{display:grid;place-items:center;padding:13% 8%;background:#f1e4c6}
+.signatures div+div{background:var(--pine)}
+.signatures img{width:88%}
+.sizes{margin-top:.65rem;padding:2.25rem 1.5rem 1.2rem;background:#f1e4c6;display:flex;gap:.85rem;align-items:end;justify-content:space-around}
+.sizes img{margin:auto}
+.sizes figcaption{font:400 .82rem var(--mono);text-align:center}
+.quiet{background:#f0e3c5;padding:clamp(1.2rem,3vw,2.6rem)}
+.live{overflow-wrap:anywhere;position:relative}
+.live .display{font-size:clamp(2.6rem,5.5vw,5.3rem);padding-bottom:.23em}
+.live p{max-width:32ch;font:500 clamp(1.18rem,1.95vw,1.75rem)/1.45 var(--text);letter-spacing:normal}
+.live .job{font:400 clamp(.85rem,1.72vw,1.25rem)/1.4 var(--mono);margin-top:2em}
+.live.fallback{--title:Georgia,serif;--text:Arial,sans-serif;--mono:monospace}
+p.outcome{margin-top:1rem;font-size:1rem}
+.pairs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin-top:1rem}
+.pairs article div{height:3.4rem}
+.pairs article{font-size:1.06rem;font-weight:640}
+.pairs span{display:block;font:400 .88rem var(--mono)}
+.pairs p{margin-top:.44em;line-height:1.22}
+.paper-color{border:1px solid}
+#placard{border:1px solid var(--pine);padding:1.5rem;display:flex;gap:.8rem;align-items:center;justify-content:space-between;min-height:10rem}
+#placard span{font-size:clamp(1.1rem,2.5vw,1.95rem);letter-spacing:-.035em}
+#placard b{font:500 clamp(4rem,9vw,8rem)/1 var(--text);letter-spacing:-.08em}
+#contrast-result{font:500 1.03rem/1.45 var(--text);margin:1rem 0 0}
+.control label{display:grid;gap:.4rem}
+.control.change{align-items:end}
+.iconwall{display:grid;grid-template-columns:repeat(6,1fr);background:#f1e4c6;padding:2rem .65rem;gap:2.3rem .33rem}
+.iconwall div{text-align:center;display:grid;justify-items:center;gap:1.17rem;align-items:center;font-size:.94rem}
+.iconwall div img{height:auto}
+.passages{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.passages figure>div{aspect-ratio:1}
+.field,.strip{background:url('../art/tile.svg') 0 0 / 33.333333% 33.333333%}
+.strip{width:21%;align-self:stretch;background-size:155% auto;background-position:center}
+.plain{background:#f1e4c6;display:flex;justify-content:space-between;align-items:center;container-type:inline-size}
+.plain p{font:500 13cqw/.97 var(--title);padding-left:6%;letter-spacing:-.044em}
+.plain span{display:block;margin-top:1.35em;font:400 5cqw var(--mono);letter-spacing:0}
+.crops{display:grid;grid-template-columns:1.91fr 1fr;gap:.65rem;align-items:end}
+.crops .wide{aspect-ratio:1.91}
+.crops .tall{aspect-ratio:4/5}
+.crops figure>div{position:relative;background:#f2e7ca;overflow:hidden;isolation:isolate}
+.crops img{position:absolute;mix-blend-mode:multiply}
+.wide img{width:74%;left:12%;top:-12%;transform:rotate(19deg)}
+.tall img{width:88%;left:6%;top:11%}
+.plate{aspect-ratio:1.98;position:relative;overflow:hidden;isolation:isolate;background:#f1e4c6;container-type:inline-size}
+.plate img{position:absolute;top:-5%;left:27%;width:47%;mix-blend-mode:multiply}
+.plate .registration{left:6%;top:8%}
+.plate .registration:last-child{top:unset;left:unset;right:6%;bottom:8%}
+.time{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.2rem}
+.time label{display:flex;gap:1rem;align-items:center;flex:1}
+.time output{display:inline-block;min-width:6em;font:400 .9rem var(--mono)}
+input[type=range]{accent-color:var(--pine);cursor:ew-resize;flex:1;min-width:0;height:2rem;width:100%}
+@media(max-width:590px){
+  .sizes{padding:1.5rem .85rem 1rem}.sizes figcaption{font-size:.73rem}
+  .signatures{grid-template-columns:1fr}.signatures div{padding:9%}
+  .iconwall{grid-template-columns:repeat(3,1fr)}
+  #placard{padding:1rem}
+  .change button{width:100%}
+  .passages,.crops{grid-template-columns:1fr;align-items:start;gap:1.55rem}
+  .crops .tall{width:80%}
+  .time{gap:.55rem;margin-bottom:.7rem}
+  .time label{gap:.44rem}
+  .time output{min-width:5.2em;text-align:right}
+}
+</style>
+<body>
+<header>
+<a href="../board.html"><img src="../art/foldline.svg" alt="Foldline board"></a>
+<nav aria-label="Specimens"><a href="#marks">Marks</a><a href="#type">Type</a><a href="#color">Color</a><a href="#icons">Icons</a><a href="#imagery">Images</a><a href="#pattern">Pattern</a><a href="#motion">Motion</a></nav>
+</header>
+<main>
+<div class="label">Workshop tests &nbsp; / &nbsp; Fictional studio</div>
+<h1>The specimen <em>drawer.</em></h1>
+<p class="lead">Try a different typeface, put a number on the wrong paper or stop the press halfway through a print.</p>
+
+<section id="marks" class="block">
+<div class="explain"><div class="label">01 &nbsp; / &nbsp; The folded F</div>
+<h2>Mind the <em>crease.</em></h2>
+<p>On a wide sign, the word carries the name. A corner icon has to carry the fold. At 16 pixels the opening between the stem and the bars becomes one clean pixel in the small drawing.</p>
+<p>Compare at normal zoom. Each example uses the actual vector master.</p></div>
+<div>
+<div class="signatures"><div><img src="../art/foldline.svg" alt="Foldline in pine"></div><div><img src="../art/foldline-reverse.svg" alt="Foldline in oat on pine"></div></div>
+<div class="sizes">
+<figure><img src="../art/foldline.svg" alt="The full signature is illegible at 16 pixels wide" width="16"><figcaption>Avoid<br>16 px</figcaption></figure>
+<figure><img src="../art/mark-small.svg" alt="Small cut" width="16"><figcaption>Small<br>16 px</figcaption></figure>
+<figure><img src="../art/mark.svg" alt="Normal mark" width="24"><figcaption>Normal<br>24 px</figcaption></figure>
+<figure><img src="../art/mark.svg" alt="Normal mark" width="52"><figcaption>Normal<br>52 px</figcaption></figure>
+</div>
+<p class="outcome">For a first visit, give the small icon a visible name alongside it. Keep other artwork at least one upright stem width away.</p>
+</div></section>
+<section id="type" class="block">
+<div class="explain"><div class="label">02 &nbsp; / &nbsp; Typography</div>
+<h2>Take the fonts <em>away.</em></h2>
+<p>Watch the headline, line endings and numerals as you switch stacks. The live fallback depends on this device. Check the longest actual language before publishing.</p>
+<div class="control"><button type="button" aria-pressed="false" id="substitute">Use fallback fonts</button></div>
+</div>
+<div>
+<div class="quiet live" id="example">
+<div class="display">Bring a <em>sketch.</em></div>
+<p>Try two inks on one sheet of paper. Bring your own drawing or pick a shape from the studio drawer.</p>
+<div class="job">STUDIO 4 &nbsp; / &nbsp; 10:30 &nbsp; / &nbsp; Nº&nbsp;018</div>
+</div><p id="faces" class="outcome" role="status">Fraunces, DM Sans and IBM Plex Mono. Local Latin web fonts.</p></div>
+</section>
+<section id="color" class="block">
+<div class="explain"><div class="label">03 &nbsp; / &nbsp; Ink &amp; stock</div><h2>Which number <em>can you read?</em></h2>
+<p>Change either side of a pickup slip. A screen test for ordinary text compares the exact, unrounded ratio with 4.5 to 1. Each test uses solid colors.</p>
+<p>The counter edition calls for pine on oat. Other pairings are experiments, even if they meet the threshold.</p></div>
+<div>
+<div id="placard" role="img" aria-label="Pickup slip for number 018"><span>Collection<br>Counter A</span><b>018</b></div>
+<div class="control change">
+<label>Lettering<select id="ink"><option>Pine</option><option>Coral</option><option>Oat</option></select></label>
+<label>Paper<select id="stock"><option>Oat</option><option>Pine</option><option>Coral</option></select></label>
+<button type="button" id="fix">Use counter rule</button>
+</div>
+<p id="contrast-result" role="status"></p>
+<div class="pairs">
+<article><div style="background:var(--pine)"></div><p>Pine</p><span>#0C3F32</span></article>
+<article><div style="background:var(--coral)"></div><p>Coral</p><span>#FC5B42</span></article>
+<article><div class="paper-color" style="background:var(--oat)"></div><p>Oat</p><span>#FFF5DF</span></article>
+</div></div>
+</section>
+<section id="icons" class="block">
+<div class="explain"><div class="label">04 &nbsp; / &nbsp; Tool symbols</div>
+<h2>Keep the <em>label.</em></h2>
+<p>Six 24-unit drawings share a 1.75-unit stroke and rounded joins. Compare them by row at 16, 20, 24 and 40 pixels. Are the carton and bag still distinct at 16?</p>
+<p>Keep action names visible at the point of use. These are size proofs. Give a real control more room to tap.</p></div>
+<div><div class="iconwall"></div>
+<p class="outcome"><a href="../art/icon-stock.svg">Inspect the box</a> &nbsp; / &nbsp; <a href="../art/icon-pickup.svg">Inspect the bag</a></p></div>
+</section>
+<section id="imagery" class="block">
+<div class="explain"><div class="label">05 &nbsp; / &nbsp; Illustration</div><h2>Protect <em>the center.</em></h2>
+<p>Keep a dark overlap and at least one petal edge in each crop. Let the stem move out of the frame first. Place detailed information beside the art.</p>
+<p>The two crops use one <a href="../art/flower.svg">flower drawing</a>. Both are simulated overprints.</p></div>
+<div class="crops">
+<figure><div class="wide"><img alt="Horizontal crop around dark overlap" src="../art/flower.svg"></div><figcaption>Wide · 1.91 to 1</figcaption></figure>
+<figure><div class="tall"><img alt="A whole bloom on a stem" src="../art/flower.svg"></div><figcaption>Tall · 4 to 5</figcaption></figure>
+</div></section>
+<section id="pattern" class="block">
+<div class="explain"><div class="label">06 &nbsp; / &nbsp; The repeat</div><h2>Full field, <em>small strip.</em></h2>
+<p>The master puts four quarter flowers around a central flower. Match opposite edges. Save a full repeat for an empty surface. On a sign, leave the instruction intact.</p>
+<p><a href="../art/tile.svg">Open the 240-unit tile</a></p></div>
+<div class="passages">
+<figure><div class="field" role="img" aria-label="A three by three repeat of the two-color flower tile"></div><figcaption>Nine tiles. Inspect the joins along the pine petals.</figcaption></figure>
+<figure><div class="plain"><p>Pick up<br><em>here.</em><span>COUNTER A</span></p><div class="strip"></div></div><figcaption>One strip. Cover it and the message still works.</figcaption></figure>
+</div></section>
+<section id="motion" class="block">
+<div class="explain"><div class="label">07 &nbsp; / &nbsp; Motion</div><h2>The second <em>pass.</em></h2>
+<p>Start with the leaves. Bring the coral layer into register, then hold the completed print. Try the timeline, pause midway or compare the <a href="../art/flower.svg">still drawing</a>.</p>
+<p>This 1.6-second demonstration explains a process. The <a href="../shop.html">shop control</a> responds much faster, with a 220 ms fade.</p></div>
+<div>
+<div class="plate riso" role="img" id="print" aria-label="Finished coral flower in two inks">
+<span class="registration"></span><img src="../art/plate-pine.svg" alt=""><img id="coral" src="../art/plate-coral.svg" alt=""><span class="registration"></span>
+</div>
+<div class="control"><button class="primary" id="play" type="button">Play impression</button><button id="rest" type="button">Final print</button><span id="phase" role="status"></span></div>
+<div class="time"><label>Time <input id="time" type="range" min="0" max="1600" step="10" value="1600" aria-valuetext="1600 milliseconds"></label><output for="time" aria-hidden="true">1600 ms</output></div>
+<details><summary>Timing and motion preferences</summary><p>Hold pine for 320 ms. Over the next 880 ms move the petal layer left from 13% of its width to zero, with cubic ease-out. Its opacity rises during the first 300 ms of travel. Hold the result for 400 ms. The timeline opens on the completed print. Reduced motion uses still states with a single switch.</p></details>
+</div></section>
+</main><footer><a href="../manual.html">Identity manual</a><a href="../flat.html">Flat proofs</a><a href="press.html">Press log</a></footer>
+<script src="../paper.js"></script><script src="specimen.js"></script>
+</body></html>

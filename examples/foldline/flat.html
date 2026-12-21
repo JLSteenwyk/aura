@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foldline · Three flat proofs</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="board.css">
+<style>
+body{background:#efece5;padding:4vw 5vw 5vw}
+main{display:block;max-width:1160px;margin:auto;padding:0}
+header,.notes{display:grid;grid-template-columns:1.02fr 1fr;gap:6%;align-items:start}
+header{padding:1.8rem 0 2rem;border-block:1px solid;margin-bottom:3rem}
+h1{font-size:clamp(3rem,7vw,7rem)}
+header p{font-size:clamp(1rem,1.83vw,1.4rem);letter-spacing:-.02em}
+.sheet{width:100%;container-type:inline-size}
+.sheet>div{position:static;transform:none;box-shadow:none}
+.sheet .zine:after{display:none}
+.sheet .zine,.sheet .ticket,.sheet .sample{position:relative;inset:auto}
+.cover{width:33%}.pieces{width:49%}
+.spi{display:flex;align-items:start;gap:9%;justify-content:center}
+figcaption{margin-top:1rem;font-size:.94rem}
+figure+figure{margin-top:2.5rem}
+.holder{width:100%;overflow:hidden}
+.cover .sheet{width:312.5%}
+.swatch .sheet{width:333.333333%}
+.admit .sheet{width:316.455696%}
+.notes{margin-top:3.5rem;border-top:1px solid;padding-top:1.5rem}
+.notes p{max-width:50ch}
+.notes b{display:block;margin-bottom:.4rem}
+footer{padding:2.5rem 0 0;font-size:.92rem;display:flex;gap:1.75em;flex-wrap:wrap}
+@media(max-width:680px){body{padding-block:2rem}header,.notes,.spi{display:block}header p,.notes p+p{margin-top:1.45rem}.cover,.pieces{width:100%}.cover{width:84%;margin:auto auto 2rem}.notes{margin-top:2rem}}
+</style>
+<body><main>
+<header><h1>Flat <em>proofs</em></h1><p>The booklet, sample card and ticket share their artwork with the <a href="board.html">desk scene</a>. These digital studies show the proposed trim. A printer still needs to confirm the stock, inks and finishing.</p></header>
+<div class="spi">
+<figure class="cover"><div class="holder"><div class="sheet"><div data-piece="cover"></div></div></div>
+<figcaption>01 &nbsp; Booklet front · 96 × 127.5 mm</figcaption></figure>
+<div class="pieces">
+<figure class="swatch"><div class="holder"><div class="sheet"><div data-piece="card"></div></div></div>
+<figcaption>02 &nbsp; Swatch back · 90 × 51 mm</figcaption></figure>
+<figure class="admit"><div class="holder"><div class="sheet"><div data-piece="ticket"></div></div></div>
+<figcaption>03 &nbsp; Entry ticket · 94.8 × 50.7 mm</figcaption></figure>
+</div></div>
+<div class="notes">
+<p><b>Check before cutting</b>All dimensions are assumptions for this study. On a trimmed proof, keep text at least 4 mm from each edge. Check the cover title beside the binding. Extend the flower, repeat and solids to the printer’s bleed requirement.</p>
+<p><b>Try the tear</b>The stub takes the last 19.5 mm on the right. The dotted line shows its proposed position. Test the tear on real paper. The retained section should still give the event, start time and location. If re-entry requires a number, repeat it on that side.</p>
+</div>
+<footer><a href="objects.js">Edit the shared artwork</a><a href="board.css">Placement and sizing</a><a href="manual.html">See the manual</a></footer>
+</main>
+<script src="objects.js"></script>
+<script>
+document.querySelectorAll('.sheet>div').forEach(el=>{el.dataset.panel=el.className})
+</script>
+</body></html>

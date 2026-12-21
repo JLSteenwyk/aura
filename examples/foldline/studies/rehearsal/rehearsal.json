@@ -1,0 +1,111 @@
+{
+  "source": "manual.html",
+  "width": 1280,
+  "note": "Internal copy trials. Only declared neighbors checked. Inspect actual proofs.",
+  "trials": [
+    {
+      "label": "Longer training title",
+      "target": ".type h2",
+      "replacement": "A practical guide to setting type for every invitation and pickup slip",
+      "maxLines": 1,
+      "avoid": [
+        ".type .lines"
+      ],
+      "index": 4,
+      "before": {
+        "lines": 1,
+        "issues": []
+      },
+      "after": {
+        "lines": 2,
+        "issues": [
+          "line budget exceeded",
+          "text touches .type .lines"
+        ]
+      },
+      "image": "trial-01.png"
+    },
+    {
+      "label": "Short training title",
+      "target": ".type h2",
+      "replacement": "Type for a first visit",
+      "maxLines": 1,
+      "avoid": [
+        ".type .lines"
+      ],
+      "index": 4,
+      "before": {
+        "lines": 1,
+        "issues": []
+      },
+      "after": {
+        "lines": 1,
+        "issues": []
+      },
+      "image": "trial-02.png"
+    },
+    {
+      "label": "A label with more digits",
+      "target": ".fix article:last-child strong",
+      "replacement": "018491743",
+      "maxLines": 1,
+      "avoid": [
+        ".fix article:last-child .slip span",
+        ".fix article:last-child .slip img"
+      ],
+      "index": 7,
+      "before": {
+        "lines": 1,
+        "issues": []
+      },
+      "after": {
+        "lines": 1,
+        "issues": [
+          "text touches .fix article:last-child .slip span",
+          "text touches .fix article:last-child .slip img"
+        ]
+      },
+      "image": "trial-03.png"
+    },
+    {
+      "label": "A short collection code",
+      "target": ".fix article:last-child strong",
+      "replacement": "492",
+      "maxLines": 1,
+      "avoid": [
+        ".fix article:last-child .slip span",
+        ".fix article:last-child .slip img"
+      ],
+      "index": 7,
+      "before": {
+        "lines": 1,
+        "issues": []
+      },
+      "after": {
+        "lines": 1,
+        "issues": []
+      },
+      "image": "trial-04.png"
+    },
+    {
+      "label": "New instructional sentence",
+      "target": ".digital .columns article:first-child p",
+      "replacement": "Display both ink layers on the first visit. Label each color and announce the choice.",
+      "maxLines": 5,
+      "avoid": [
+        ".digital .tools"
+      ],
+      "index": 9,
+      "before": {
+        "lines": 4,
+        "issues": []
+      },
+      "after": {
+        "lines": 3,
+        "issues": []
+      },
+      "image": "trial-05.png"
+    }
+  ],
+  "flagged": 2
+}
