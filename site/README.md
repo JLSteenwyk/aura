@@ -21,7 +21,7 @@ Use a fresh destination for each build. Inspect the homepage, installation links
 ## Sources
 
 - `docs/catalog.js` supplies the skill inventory, sample brief and checks. `docs/read/` supplies the generated methods. The public pages preserve the original sources and named examples.
-- `site/content.py` supplies four project walkthroughs, tool links and common questions. Templates render visible HTML with no remote font, tracking or API dependency.
+- `site/content.py` supplies four project walkthroughs, tool links and common questions. Templates render visible HTML using local fonts and assets. On jlsteenwyk.com the public build loads the shared GA4 script. Offline copies, local previews and the three network-restricted editors stay independent of analytics.
 - `site/build.py` creates the canonical URLs, structured data, sitemap and text index. It copies only reviewed paths from the kit manifest. The build version comes from the plugin manifest.
 - `site/check.py` follows internal links including fragments, checks metadata, tests five viewport widths, tries all three prompt formats and opens the browser tools. It replaces the clipboard with a test object. Check the public release downloads separately.
 

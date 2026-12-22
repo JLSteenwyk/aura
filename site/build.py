@@ -309,6 +309,25 @@ def legacy(out, urls):
     )
 
 
+def add_analytics(out):
+    """Tag the published HTML only. The three local editors prohibit network access."""
+    loader = """<script>
+if (location.hostname === 'jlsteenwyk.com') {
+  const tag = document.createElement('script');
+  tag.src = 'https://jlsteenwyk.com/assets/js/analytics.js';
+  document.head.appendChild(tag);
+}
+</script>"""
+    for path in out.rglob("*.html"):
+        if path.relative_to(out).as_posix() in {STUDIO, WRAP, PROOF}:
+            continue
+        html = path.read_text(encoding="utf-8")
+        # Some standalone examples use an implicit head.
+        if "</title>" not in html or "assets/js/analytics.js" in html:
+            raise ValueError(f"Unexpected page markup in {path}")
+        path.write_text(html.replace("</title>", "</title>\n" + loader, 1), encoding="utf-8")
+
+
 def build(out):
     out.mkdir(parents=True, exist_ok=False)
     env = Environment(
@@ -474,6 +493,7 @@ def build(out):
             nxt=CASES[(i + 1) % len(CASES)],
         )
     index(out, urls)
+    add_analytics(out)
     print("Built", len(urls), "sitemap URLs in", out)
 
 
