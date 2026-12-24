@@ -265,6 +265,19 @@ def legacy(out, urls):
         url = BASE + name.removesuffix("index.html")
         urls.add(url)
         tags = f'<title>{escape(title)}</title><link rel="canonical" href="{url}"><meta name="description" content="{escape(desc)}"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:image" content="{PREVIEW}"><meta property="og:url" content="{url}">'
+        schema = {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": url + "#page",
+            "name": title,
+            "description": desc,
+            "url": url,
+            "author": PERSON,
+            "isPartOf": {"@id": BASE + "#site"},
+            "inLanguage": "en",
+        }
+        data = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
+        tags += f'<script type="application/ld+json">{data}</script>'
         html = html[:start] + tags + html[end:]
         if name == STUDIO:
             html = html.replace(
